@@ -1,0 +1,102 @@
+# Findings: RT trimming, overlapping guesses, free drift, and the Dutilh data
+
+Δt₀ is accuracy minus speed non-decision time. Detection thresholds are each method's 95th percentile of |Δt₀| on the clean null calibration datasets (Haesung's procedure). All numbers come from `benchmark_initial/summary.csv`, `dutilh_results/summary.csv` and `dutilh_null/null_summary.csv`.
+
+## Methods added
+
+| Method | What it does |
+|---|---|
+| `ez_trim200`, `mle_trim200`, `ez_trim250`, `mle_trim250` | Drop every response faster than 200 or 250 ms in both conditions, then fit EZ or standard MLE |
+| `mle_freev`, `em_freev` | Drift, boundary and t₀ (and guess rate) free in each condition. The conditions then share no parameter, so each condition is fitted alone by copying its trials into both slots of the existing shared-drift estimator |
+| Dutilh only: `em` | Mixture EM with the 150–250 ms window; responses under 150 ms dropped as anticipations |
+| Dutilh only: `em_wide`, `em_wide_freev` | Mixture EM with a 1–300 ms window on all trials |
+
+## 1. Haesung's design: trimming at 250 ms equals EM
+
+With 5% guesses at 150–250 ms in the speed condition and a true Δt₀ of 0:
+
+| n per condition | Method | Bias (ms) | False positives |
+|---:|---|---:|---:|
+| 100 | Standard MLE | +172.3 | 100% |
+| 100 | MLE, trim 200 | +109.4 | 93% |
+| 100 | MLE, trim 250 | +1.6 | 10% |
+| 100 | Mixture EM | +1.6 | 10% |
+| 400 | Standard MLE | +175.1 | 100% |
+| 400 | MLE, trim 200 | +118.8 | 100% |
+| 400 | MLE, trim 250 | −0.7 | 5% |
+| 400 | Mixture EM | −0.7 | 5% |
+
+Every simulated guess is under 250 ms and every genuine response is over 300 ms, so a 250 ms cutoff removes exactly the guesses. MLE trimmed at 250 ms matches EM to within 0.01 ms of bias in every cell, including power at +40 ms (81% at n = 100, 100% at n = 400). **This design cannot show EM beating a conventional trim.** The 10% false-positive rate at n = 100 is shared by trimming, so it reflects the threshold and the 100 repetitions, not EM.
+
+## 2. Overlapping guesses (150–350 ms): EM beats trimming
+
+About 5% of genuine speed responses fall under 350 ms, so the guesses overlap them. EM is given the true 150–350 ms window.
+
+| n per condition | Method | Bias at 0 ms | False positives | Power at +40 ms |
+|---:|---|---:|---:|---:|
+| 100 | Standard MLE | +140.3 | 96% | 100% |
+| 100 | MLE, trim 250 | +43.7 | 69% | 97% |
+| 100 | Mixture EM | +3.2 | 6% | 82% |
+| 100 | EZ, trim 250 | +5.4 | 6% | 11% |
+| 400 | Standard MLE | +159.6 | 100% | 100% |
+| 400 | MLE, trim 250 | +55.2 | 100% | 100% |
+| 400 | Mixture EM | +1.0 | 4% | 100% |
+| 400 | EZ, trim 250 | +4.3 | 10% | 59% |
+
+Trimming must either leave guesses in or cut genuine responses, and a 250 ms cutoff leaves the 250–350 ms guesses in. EM keeps nominal false positives and full power. EZ has low bias but little power. 1 of 400 EM fits failed (iteration limit).
+
+## 3. Free drift changes nothing in the simulation
+
+The simulation generates one shared drift. Free-drift MLE and EM track their shared-drift versions closely in every cell (e.g. main, n = 400, 5% guesses, 0 ms: EM −0.7 vs free-drift EM −0.5 ms; MLE +175.1 vs +174.0 ms), with almost the same thresholds (EM 15.0 vs 15.2 ms at n = 400).
+
+**Known defect in `em_freev`: 22 of 1,400 simulation fits failed.** 18 are "no finite EM start" in the accuracy condition. EM's built-in starting values give the first slot the speed boundary (1.0), and the copy trick puts accuracy trials in that slot too, so for some datasets a slow accuracy response has zero density at every start. The other 4 are iteration-limit failures. The fix is condition-matched starting values (1.0 for speed data, 1.45 for accuracy data in both slots), which needs a rerun of every `em_freev` fit so they all come from one code version. That rerun hasn't been done. Summaries use successful fits only.
+
+## 4. Dutilh et al. (2019) data
+
+Hard, unbiased trials; 20 participants; 200 fits, 0 failures, none at a parameter bound.
+
+| Method | Mean Δt₀ (ms) | 95% CI | Δt₀ > 0 | Correct-RT quantile error (ms) |
+|---|---:|---|---:|---:|
+| EZ | +27.2 | −8 to +62 | 14/20 | 28 |
+| Standard MLE | +126.2 | +92 to +160 | 20/20 | 72 |
+| MLE, trim 250 | +83.4 | +54 to +113 | 19/20 | 61 |
+| EM, 150–250 ms | +88.1 | +59 to +118 | 20/20 | 61 |
+| EM, 1–300 ms | +73.7 | +47 to +101 | 20/20 | 56 |
+| MLE, free drift | +125.1 | +91 to +159 | 20/20 | 70 |
+| EM 1–300 ms, free drift | +72.3 | +45 to +100 | 19/20 | 54 |
+
+- **Fast guesses inflate standard MLE on real data.** MLE minus wide-window EM correlates with each participant's count of speed responses under 250 ms (Spearman ρ = 0.70, p = 0.0006). Participant 3 (69 such responses): MLE +186, EM +24, MLE trimmed at 250 −5 ms.
+- **Freeing the drift barely moves anything** (MLE 126 → 125, wide EM 74 → 72 ms), so the shared-drift assumption doesn't explain the likelihood methods' positive Δt₀.
+
+## 5. Null simulation calibrated to each participant
+
+Each participant was simulated 10 times from their own free-drift, wide-window EM fit, with t₀ set equal across conditions (a true null) and guesses at their fitted rates, uniform over 1–300 ms.
+
+| Method | Null mean Δt₀ (ms) | Real mean Δt₀ (ms) | Real − null |
+|---|---:|---:|---:|
+| EZ | +10.0 | +27.2 | +17 |
+| Standard MLE | +176.0 | +126.2 | −50 |
+| MLE, trim 250 | +24.1 | +83.4 | +59 |
+| EM, 1–300 ms | +4.4 | +73.7 | +69 |
+| EM 1–300 ms, free drift | +3.7 | +68.3 | +65 |
+
+- **The ~+70 ms that wide-window EM finds on real data is not an artifact of fast guesses or of drift differences between conditions:** with both of those present and no true difference, the same estimator returns +4 ms. Either there is a real t₀ difference in these data, or some other misspecification shared by all likelihood fits (the model has no across-trial variability, and its RT quantile fit is clearly worse than EZ's). This simulation can't separate those two explanations.
+- Standard MLE is worse on the null than on the real data because uniform 1–300 ms guesses include some responses faster than any in the real data. The null's guess distribution is the fitted model's, not the real one, which also favours `em_wide` (correctly specified by construction).
+- `em_wide_freev` failed on 43 of 200 null fits (all 10 for participant 11), from the same starting-value defect as above. Its row covers 19 participants.
+
+## Claims that hold and claims that don't
+
+- Holds: standard MLE with the fastest-RT cap is badly biased by a few fast guesses, in simulation and in real data.
+- Holds: trimming at 250 ms fixes it only when the guesses stay faster than every genuine response. When guesses overlap genuine responses, EM keeps nominal error rates and trimming doesn't.
+- Doesn't hold: "EM beats standard trimming" from Haesung's original design alone.
+- Doesn't hold: "the Dutilh t₀ difference is a fast-guess artifact". After modeling the guesses, a difference of about +70 ms remains, and the null simulation says guesses and free drifts don't produce it.
+
+## Reproduce
+
+```
+cd /srv/project/ddm-milestone-3
+python -B -m ddm_project.benchmark initial_config.json --allow-large-run --extend --jobs 12
+python -B -m ddm_project.benchmark_report benchmark_initial
+python -B -m ddm_project.dutilh --jobs 12
+python -B -m ddm_project.dutilh --jobs 12 --null-repetitions 10
+```

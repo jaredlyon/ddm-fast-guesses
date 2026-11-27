@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from ddm_project.ddm import NULL, simulate_clean, validate_trials
-from ddm_project.dutilh import load_trials, predict, prepare
+from ddm_project.dutilh import WIDE_WINDOW, load_trials, predict, prepare, simulate_null
 
 
 TRUTH = {"drift": 1.5, "a_speed": 1.0, "t0_speed": 0.3}
@@ -52,6 +52,22 @@ class DutilhTests(unittest.TestCase):
         self.assertEqual((base, used["rt_s"].tolist(), window), ("mle", [0.25], None))
         _, used, _ = prepare("em_wide", trials)
         self.assertEqual(len(used), 4)
+        base, used, window = prepare("em_wide_freev", trials)
+        self.assertEqual((base, len(used), window), ("em_freev", 4, WIDE_WINDOW))
+
+    def test_null_simulation_has_equal_t0_and_requested_guesses(self):
+        estimates = {"drift_speed": 1.0, "drift_accuracy": 2.0, "a_speed": 1.0, "a_accuracy": 1.5,
+                     "t0_speed": 0.30, "t0_accuracy": 0.40, "pi_speed": 1.0, "pi_accuracy": 0.0}
+        counts = {"speed": 50, "accuracy": 400}
+        first, guesses = simulate_null(estimates, counts, np.random.default_rng(3))
+        second, _ = simulate_null(estimates, counts, np.random.default_rng(3))
+        pd.testing.assert_frame_equal(first, second)
+        speed = first.condition == "speed"
+        self.assertEqual(first.groupby("condition").size().to_dict(), counts)
+        self.assertTrue(guesses[speed.to_numpy()].all() and not guesses[(~speed).to_numpy()].any())
+        self.assertTrue(first.loc[speed, "rt_s"].between(*WIDE_WINDOW).all())
+        # Both conditions share t0 = 0.35 s, so no accuracy response can be faster.
+        self.assertGreater(first.loc[~speed, "rt_s"].min(), 0.35)
 
 
 if __name__ == "__main__":

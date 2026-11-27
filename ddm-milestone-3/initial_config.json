@@ -35,5 +35,10 @@
   "calibration_repetitions": 100,
   "main_repetitions": 100,
   "robustness_repetitions": 0,
-  "output_directory": "benchmark_initial"
+  "output_directory": "benchmark_initial",
+  "straddle_window": [
+    0.15,
+    0.35
+  ],
+  "straddle_repetitions": 100
 }

@@ -114,7 +114,8 @@ class BenchmarkTests(unittest.TestCase):
             specs = list(bench.datasets(config))
             self.assertNotIn(config["output_directory"], outputs)
             outputs.add(config["output_directory"])
-            expected = {"calibration": 2 * reps, "main": 8 * reps} if reps else {
+            expected = {"calibration": 2 * reps, "main": 8 * reps,
+                        "straddle": 4 * reps if stage == "initial" else 0} if reps else {
                 "calibration": 100, "overlap": 20, "misspecified": 20, "equal": 20,
             }
             for study in bench.STUDIES:
@@ -161,6 +162,45 @@ class BenchmarkTests(unittest.TestCase):
                 self.assertEqual(db.execute("SELECT count(*) FROM manifest_history").fetchone()[0], 1)
             with self.assertRaisesRegex(ValueError, "differ"):
                 bench.run({**config, "seed": config["seed"] + 1}, output, extend=True)
+            bench.run({**config, "straddle_window": [.15, .35]}, output, extend=True)
+            with sqlite3.connect(output / "benchmark.sqlite3") as db:
+                self.assertEqual(db.execute("SELECT count(*) FROM manifest_history").fetchone()[0], 2)
+
+    def test_straddle_study_generates_and_fits_with_its_window(self):
+        config = {**CONFIG, "straddle_window": [.15, .35], "straddle_repetitions": 1}
+        bench.validate(config)
+        specs = [spec for spec in bench.datasets(config) if spec.study == "straddle"]
+        self.assertEqual(len(specs), 4)
+        _, data = bench.generate(config, specs[0])
+        self.assertEqual((data["generating_window"], data["fitted_window"]), ([.15, .35], [.15, .35]))
+        with self.assertRaisesRegex(ValueError, "straddle"):
+            bench.validate({**CONFIG, "straddle_repetitions": 1})
+
+    def test_free_drift_fits_each_condition_from_a_doubled_table(self):
+        trials = pd.DataFrame({"condition": ["speed", "speed", "accuracy"],
+                               "rt_s": [0.40, 0.50, 0.60], "choice": [1, 0, 1]})
+        seen = []
+
+        def fake(method, doubled, window):
+            seen.append((method, doubled))
+            drift = 1.0 if len(seen) == 1 else 2.0
+            estimates = {"drift": drift, "a_speed": drift, "a_accuracy": drift,
+                         "t0_speed": drift / 10, "t0_accuracy": drift / 10, "pi_speed": drift / 100,
+                         "pi_accuracy": drift / 100, "delta_t0": 0, "delta_a": 0}
+            return SimpleNamespace(status="converged"), {"success": True, "status": "converged",
+                                                          "seconds": 1, "estimates": estimates}
+
+        with patch("ddm_project.mixture_experiments._fit_record", side_effect=fake):
+            record = bench.fit_record("em_freev", trials, (.15, .25))
+        self.assertEqual([method for method, _ in seen], ["em", "em"])
+        for (_, doubled), condition in zip(seen, ("speed", "accuracy")):
+            source = sorted(trials.loc[trials.condition == condition, "rt_s"])
+            for slot in ("speed", "accuracy"):
+                self.assertEqual(sorted(doubled.loc[doubled.condition == slot, "rt_s"]), source)
+        e = record["estimates"]
+        self.assertEqual((e["drift_speed"], e["drift_accuracy"], e["pi_accuracy"]), (1.0, 2.0, .02))
+        self.assertAlmostEqual(e["delta_t0"], .1)
+        self.assertEqual((record["success"], record["seconds"]), (True, 2))
 
     def test_trimmed_method_drops_fast_trials_then_fits_base(self):
         trials = pd.DataFrame({"condition": ["speed"] * 3 + ["accuracy"] * 3,

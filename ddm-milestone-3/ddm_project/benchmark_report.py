@@ -95,8 +95,8 @@ def summarize(manifest, fits):
                 hits = sum(abs(fit["estimates"]["delta_t0"]) > threshold
                            for _, fit in pairs if fit["success"])
                 detection = proportion(hits, successes)
-            repetition_group = study if study in ("main", "calibration") else "robustness"
-            planned = manifest["config"][f"{repetition_group}_repetitions"]
+            group = study if study in ("main", "calibration", "straddle") else "robustness"
+            planned = manifest["config"].get(f"{group}_repetitions", 0)
             failure_bounds = (None, None)
             if study != "calibration" and threshold is not None and pairs:
                 hits = detection["hits"] if detection else 0
@@ -170,13 +170,16 @@ def successful_by_repetition(pairs):
 
 LABELS = {"ez": "EZ", "mle": "Standard MLE", "em": "Mixture EM",
           "ez_trim200": "EZ, trim 200 ms", "mle_trim200": "MLE, trim 200 ms",
-          "ez_trim250": "EZ, trim 250 ms", "mle_trim250": "MLE, trim 250 ms"}
+          "ez_trim250": "EZ, trim 250 ms", "mle_trim250": "MLE, trim 250 ms",
+          "mle_freev": "MLE, free drift", "em_freev": "Mixture EM, free drift"}
 COLORS = {"ez": "#35659b", "mle": "#c05424", "em": "#16816e",
           "ez_trim200": "#6f9bd1", "mle_trim200": "#e08a4f",
-          "ez_trim250": "#a8c4e6", "mle_trim250": "#f0b98d"}
+          "ez_trim250": "#a8c4e6", "mle_trim250": "#f0b98d",
+          "mle_freev": "#7a2e10", "em_freev": "#0b4a3f"}
 MARKERS = {"ez": "o", "mle": "s", "em": "^",
            "ez_trim200": "P", "mle_trim200": "D",
-           "ez_trim250": "X", "mle_trim250": "d"}
+           "ez_trim250": "X", "mle_trim250": "d",
+           "mle_freev": "v", "em_freev": ">"}
 
 
 def figure_setup():
@@ -199,7 +202,7 @@ def save(plt, fig, directory, name):
 
 def panels(plt, sizes, title, ylabel, stage_label):
     fig, axes = plt.subplots(1, len(sizes), squeeze=False, sharey=True,
-                             figsize=(max(6.0, 4.4 * len(sizes)), 3.7), layout="constrained")
+                             figsize=(max(7.6, 4.4 * len(sizes) + 1.6), 3.7), layout="constrained")
     fig.suptitle(f"{title} · {stage_label}" if stage_label else title)
     axes[0, 0].set_ylabel(ylabel)
     for ax, n in zip(axes[0], sizes):
@@ -210,8 +213,9 @@ def panels(plt, sizes, title, ylabel, stage_label):
 
 
 def error_plot(plt, directory, fits, study, sizes, levels, stage_label):
-    title = ("Non-decision-time estimation error" if study == "main"
-             else "Non-decision-time error with overlapping guess times")
+    title = {"main": "Non-decision-time estimation error",
+             "overlap": "Non-decision-time error with overlapping guess times",
+             "straddle": "Non-decision-time error with guesses at 150–350 ms"}[study]
     fig, axes = panels(plt, sizes, title, "Estimated − true difference (ms)", stage_label)
     shown_failed_estimate = False
     for ax, n in zip(axes, sizes):
@@ -246,10 +250,11 @@ def error_plot(plt, directory, fits, study, sizes, levels, stage_label):
         if failures:
             ax.set_title(f"{n} trials per condition\nFailed fits · {', '.join(failures)}",
                          fontsize=10)
-    axes[0].legend(frameon=False, fontsize=8)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside right center",
+               frameon=False, fontsize=8)
     if shown_failed_estimate:
         fig.supxlabel("Open markers show estimates from failed fits", fontsize=8)
-    save(plt, fig, directory, "t0_error" if study == "main" else "overlap_error")
+    save(plt, fig, directory, "t0_error" if study == "main" else f"{study}_error")
 
 
 def detection_plot(plt, directory, summary, delta, sizes, rates, stage_label):
@@ -276,7 +281,7 @@ def detection_plot(plt, directory, summary, delta, sizes, rates, stage_label):
         ax.set_xlabel("Speed guess rate")
     handles, labels = axes[0].get_legend_handles_labels()
     if handles:
-        axes[0].legend(handles, labels, frameon=False, fontsize=8)
+        fig.legend(handles, labels, loc="outside right center", frameon=False, fontsize=8)
     save(plt, fig, directory, name)
 
 
@@ -333,6 +338,9 @@ def report(directory):
         error_plot(plt, directory, fits, "overlap", config["robustness_trial_counts"],
                    [(config["robustness_rate"], delta) for delta in deltas],
                    "Exploratory" if summary["complete"] else "Exploratory · In progress")
+    if any(data["study"] == "straddle" for data, _, _ in fits):
+        error_plot(plt, directory, fits, "straddle", sizes,
+                   [(config["robustness_rate"], delta) for delta in deltas], stage_label)
 
 
 def write_csv(path, rows):

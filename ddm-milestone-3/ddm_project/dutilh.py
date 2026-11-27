@@ -15,10 +15,14 @@ DATA = ROOT / "data" / "dutilh" / "raw_factorial_data.csv"
 SIM_WINDOW = (0.150, 0.250)
 WIDE_WINDOW = (0.001, 0.300)
 QUANTILES = (0.1, 0.3, 0.5, 0.7, 0.9)
-METHODS = ("ez", "mle", "ez_trim200", "mle_trim200", "ez_trim250", "mle_trim250", "em", "em_wide")
+METHODS = ("ez", "mle", "ez_trim200", "mle_trim200", "ez_trim250", "mle_trim250", "em", "em_wide",
+           "mle_freev", "em_wide_freev")
 LABELS = {"ez": "EZ", "mle": "MLE", "ez_trim200": "EZ\ntrim 200", "mle_trim200": "MLE\ntrim 200",
           "ez_trim250": "EZ\ntrim 250", "mle_trim250": "MLE\ntrim 250",
-          "em": "EM\n150-250 ms", "em_wide": "EM\n1-300 ms"}
+          "em": "EM\n150-250 ms", "em_wide": "EM\n1-300 ms",
+          "mle_freev": "MLE\nfree drift", "em_wide_freev": "EM 1-300 ms\nfree drift"}
+NULL_SOURCE = "em_wide_freev"
+NULL_SEED = 27506
 MIN_QUANTILE_TRIALS = 10
 
 
@@ -44,8 +48,8 @@ def prepare(method, trials):
     if method == "em":
         # The 150-250 ms window cannot explain faster responses; drop them as anticipations.
         return "em", trim_trials(trials, SIM_WINDOW[0]), SIM_WINDOW
-    if method == "em_wide":
-        return "em", trials, WIDE_WINDOW
+    if method in ("em_wide", "em_wide_freev"):
+        return method.replace("_wide", ""), trials, WIDE_WINDOW
     base, cutoff = split_method(method)
     return base, trim_trials(trials, cutoff) if cutoff is not None else trials, None
 
@@ -139,8 +143,167 @@ def _at_bound(method, estimates):
     if split_method(method)[0] == "ez":
         return False
     near = lambda value, edge: abs(value - edge) < 1e-3
+    drifts = [estimates[key] for key in ("drift", "drift_speed", "drift_accuracy") if key in estimates]
     return (any(near(estimates[f"a_{c}"], edge) for c in ("speed", "accuracy") for edge in (.25, 2.5))
-            or near(abs(estimates["drift"]), 4))
+            or any(near(abs(drift), 4) for drift in drifts))
+
+
+def simulate_null(estimates, counts, rng, settings=None):
+    """Simulate one participant from a free-drift mixture fit with t0 equal across conditions."""
+    import numpy as np
+    import pandas as pd
+
+    from .ddm import CONDITIONS, SolverSettings, _solve_decision
+    from .mixture import contaminate_trials
+
+    settings = settings or SolverSettings()
+    t0 = (estimates["t0_speed"] + estimates["t0_accuracy"]) / 2
+    frames = []
+    for condition in CONDITIONS:
+        solution, _ = _solve_decision(estimates[f"a_{condition}"], estimates[f"drift_{condition}"],
+                                      settings)
+        sample = solution.sample(k=counts[condition],
+                                 seed=int(rng.integers(0, 2**32, dtype=np.uint32)))
+        if sample.undecided:
+            raise ValueError("Simulation produced undecided trials; increase horizon")
+        frame = sample.to_pandas_dataframe(rt_column_name="rt_s")
+        frame["rt_s"] += t0
+        frame["condition"] = condition
+        frames.append(frame[["condition", "rt_s", "choice"]])
+    trials = pd.concat(frames, ignore_index=True)
+    contaminated = contaminate_trials(
+        trials, rng, tuple(estimates[f"pi_{c}"] for c in CONDITIONS), WIDE_WINDOW)
+    return contaminated.trials, contaminated.is_guess
+
+
+def fit_null(participant, repetition, method, estimates, counts):
+    """Worker: regenerate one null dataset (deterministic seed) and fit one method."""
+    import numpy as np
+
+    from .ddm import CONDITIONS
+
+    rng = np.random.default_rng(np.random.SeedSequence(NULL_SEED, spawn_key=(participant, repetition)))
+    trials, is_guess = simulate_null(estimates, counts, rng)
+    record = fit_one(participant, method, trials)
+    record["repetition"] = repetition
+    record["guesses"] = {c: int(is_guess[(trials["condition"] == c).to_numpy()].sum()) for c in CONDITIONS}
+    return record
+
+
+def run_null(output, repetitions, jobs=1, source=ROOT / "dutilh_results", path=DATA):
+    from joblib import Parallel, delayed
+
+    from . import dutilh as worker_module
+    from .ddm import CONDITIONS
+
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    fits = [json.loads(line) for line in (Path(source) / "fits.jsonl").read_text().splitlines()]
+    generators = {r["participant"]: r for r in fits if r["method"] == NULL_SOURCE}
+    if len(generators) != 20 or not all(r["success"] for r in generators.values()):
+        raise ValueError(f"Need a successful {NULL_SOURCE} fit for all 20 participants first")
+    trials = load_trials(path)
+    counts = {p: {c: int(((rows["condition"] == c)).sum()) for c in CONDITIONS}
+              for p, rows in trials.groupby("participant")}
+    fits_path = output / "fits.jsonl"
+    done = set()
+    if fits_path.exists():
+        done = {(r["participant"], r["repetition"], r["method"])
+                for r in map(json.loads, fits_path.read_text().splitlines())}
+    order = sorted(METHODS, key=lambda m: not m.startswith("em"))
+    tasks = [(p, rep, m) for m in order for p in sorted(generators) for rep in range(repetitions)
+             if (p, rep, m) not in done]
+    results = Parallel(n_jobs=jobs, return_as="generator_unordered")(
+        delayed(worker_module.fit_null)(p, rep, m, generators[p]["estimates"], counts[p])
+        for p, rep, m in tasks
+    )
+    with fits_path.open("a") as stream:
+        for record in results:
+            stream.write(json.dumps(record, allow_nan=False) + "\n")
+            stream.flush()
+            print(f"null participant {record['participant']} rep {record['repetition']} "
+                  f"{record['method']} {record['status']} ({record['seconds']:.1f}s)", flush=True)
+
+
+def report_null(output, source=ROOT / "dutilh_results"):
+    """Compare each method's mean t0 difference on null simulations with its real-data value."""
+    import numpy as np
+    from scipy.stats import t
+
+    from .benchmark_report import figure_setup, save, write_csv
+
+    output = Path(output)
+    fits = [json.loads(line) for line in (output / "fits.jsonl").read_text().splitlines()]
+    real = {(r["participant"], r["method"]): r["estimates"]["delta_t0"] * 1000
+            for r in map(json.loads, (Path(source) / "fits.jsonl").read_text().splitlines())
+            if r["success"]}
+
+    def interval(values):
+        values = np.asarray(values, dtype=float)
+        n = len(values)
+        if n < 2:
+            return (float(values.mean()) if n else None), None, None
+        half = float(t.ppf(.975, n - 1) * values.std(ddof=1) / np.sqrt(n))
+        return float(values.mean()), float(values.mean()) - half, float(values.mean()) + half
+
+    participant_rows, summary_rows = [], []
+    for method in METHODS:
+        records = [r for r in fits if r["method"] == method]
+        per_participant = {}
+        for r in records:
+            if r["success"]:
+                per_participant.setdefault(r["participant"], []).append(r["estimates"]["delta_t0"] * 1000)
+        for p in sorted(per_participant):
+            values = per_participant[p]
+            participant_rows.append({
+                "participant": p, "method": method, "simulations": len(values),
+                "null_delta_t0_mean_ms": float(np.mean(values)),
+                "null_delta_t0_sd_ms": float(np.std(values, ddof=1)) if len(values) > 1 else None,
+                "real_delta_t0_ms": real.get((p, method)),
+            })
+        # Participants are the independent units: average within, then across participants.
+        means = [np.mean(v) for v in per_participant.values()]
+        null_mean, null_lower, null_upper = interval(means)
+        real_values = [real[p, method] for p in per_participant if (p, method) in real]
+        real_mean, real_lower, real_upper = interval(real_values)
+        summary_rows.append({
+            "method": method, "simulations": len(records),
+            "successful": sum(r["success"] for r in records),
+            "failed": sum(not r["success"] for r in records),
+            "participants": len(per_participant),
+            "null_delta_t0_mean_ms": null_mean, "null_ci_lower_ms": null_lower,
+            "null_ci_upper_ms": null_upper,
+            "real_delta_t0_mean_ms": real_mean, "real_ci_lower_ms": real_lower,
+            "real_ci_upper_ms": real_upper,
+            "real_minus_null_ms": (real_mean - null_mean
+                                   if real_mean is not None and null_mean is not None else None),
+        })
+    write_csv(output / "null_participants.csv", participant_rows)
+    write_csv(output / "null_summary.csv", summary_rows)
+
+    plt = figure_setup()
+    fig, ax = plt.subplots(figsize=(10, 4.2), layout="constrained")
+    x = np.arange(len(METHODS))
+    for offset, prefix, color, label in ((-.12, "real", "black", "Real Dutilh data"),
+                                         (.12, "null", "#c05424", "Simulated true null")):
+        for xi, row in zip(x, summary_rows):
+            mean = row[f"{prefix}_delta_t0_mean_ms"]
+            if mean is None or row[f"{prefix}_ci_lower_ms"] is None:
+                continue
+            ax.errorbar(xi + offset, mean, yerr=[[mean - row[f"{prefix}_ci_lower_ms"]],
+                                                 [row[f"{prefix}_ci_upper_ms"] - mean]],
+                        fmt="o", color=color, capsize=3, label=label if xi == 0 else None)
+    ax.axhline(0, color=".45", lw=.8)
+    ax.set_xticks(x, [LABELS[m] for m in METHODS], fontsize=8)
+    ax.set_ylabel("Accuracy − speed t0 (ms)")
+    ax.set_title("Real estimates vs simulations with equal t0, each participant's own free-drift\n"
+                 "mixture fit and guess rates · mean and 95% t interval across 20 participants",
+                 fontsize=10)
+    ax.legend(frameon=False, fontsize=8)
+    save(plt, fig, output, "null_vs_real")
+    for row in summary_rows:
+        print(f"{row['method']}: null {row['null_delta_t0_mean_ms']:+.1f} ms, "
+              f"real {row['real_delta_t0_mean_ms']:+.1f} ms, failed {row['failed']}")
 
 
 def report(output, path=DATA):
@@ -260,7 +423,7 @@ def report(output, path=DATA):
           + (f"rho={rho.statistic:.3f}, p={rho.pvalue:.3g}" if rho else "n/a"))
 
     plt = figure_setup()
-    fig, ax = plt.subplots(figsize=(8.5, 4.2), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10, 4.2), layout="constrained")
     x = np.arange(len(METHODS))
     for p in by_participant:
         ax.plot(x, [delta.get((p, m), np.nan) for m in METHODS], color=".75", lw=.7, zorder=1)
@@ -303,14 +466,23 @@ def report(output, path=DATA):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=1)
-    parser.add_argument("--output", type=Path, default=ROOT / "dutilh_results")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--null-repetitions", type=int, default=0,
+                        help="Instead of fitting the real data, fit this many null simulations per "
+                             "participant (needs the real-data em_wide_freev fits)")
     args = parser.parse_args()
-    if args.jobs < 1:
-        parser.error("--jobs must be positive")
+    if args.jobs < 1 or args.null_repetitions < 0:
+        parser.error("--jobs must be positive and --null-repetitions nonnegative")
     for variable in THREAD_LIMITS:
         os.environ[variable] = "1"
-    run(args.output, args.jobs)
-    report(args.output)
+    if args.null_repetitions:
+        output = args.output or ROOT / "dutilh_null"
+        run_null(output, args.null_repetitions, args.jobs)
+        report_null(output)
+    else:
+        output = args.output or ROOT / "dutilh_results"
+        run(output, args.jobs)
+        report(output)
 
 
 if __name__ == "__main__":
