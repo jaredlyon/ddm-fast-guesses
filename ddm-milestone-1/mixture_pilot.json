@@ -1,0 +1,2776 @@
+{
+  "seed": 275,
+  "repetitions": 5,
+  "n_per_condition": 500,
+  "settings": {
+    "dt": 0.001,
+    "horizon": 16.0,
+    "mass_tolerance": 2e-05
+  },
+  "window": [
+    0.15,
+    0.25
+  ],
+  "generating_guess_rates": {
+    "speed": 0.05,
+    "accuracy": 0.0
+  },
+  "scenarios": {
+    "null": {
+      "truth": {
+        "drift": 1.5,
+        "a_speed": 1.0,
+        "a_accuracy": 1.45,
+        "t0_speed": 0.3,
+        "t0_accuracy": 0.3,
+        "delta_t0": 0.0,
+        "delta_a": 0.44999999999999996,
+        "drift_speed": 1.5,
+        "pi_speed": 0.05,
+        "drift_accuracy": 1.5,
+        "pi_accuracy": 0.0
+      },
+      "runs": [
+        {
+          "replicate": 1,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.058,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.15236153448195897,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0,
+            "direct": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 36.09015501302201,
+              "estimates": {
+                "drift": 1.5106338970841584,
+                "a_speed": 1.0349101494347113,
+                "a_accuracy": 1.4628561730505545,
+                "t0_speed": 0.30344744683146324,
+                "t0_accuracy": 0.2985060419457173,
+                "delta_t0": -0.004941404885745959,
+                "pi_speed": 0.0579999991859953,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.4279460236158432
+              },
+              "log_likelihood": -85.64528983518471,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 1483,
+                  "log_likelihood": -85.64528983518471
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 2160,
+                  "log_likelihood": -85.64529094662946
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 1594,
+                  "log_likelihood": -85.64528996744293
+                }
+              ]
+            },
+            "direct_minus_em_log_likelihood": 2.8990868372602563e-07
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.0010821170290000737,
+              "estimates": {
+                "delta_t0": 0.03530181627384926,
+                "drift_speed": 1.2917221957919374,
+                "a_speed": 1.0445026777838824,
+                "t0_speed": 0.2826007075679515,
+                "drift_accuracy": 1.6009854993186936,
+                "a_accuracy": 1.4300290680499865,
+                "t0_accuracy": 0.3179025238418008,
+                "delta_a": 0.38552639026610414
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 8.950245581974741,
+              "estimates": {
+                "drift": 1.300579830875776,
+                "a_speed": 1.4383977130901653,
+                "a_accuracy": 1.4253885426767252,
+                "t0_speed": 0.1239329554721352,
+                "t0_accuracy": 0.29970757613748433,
+                "delta_t0": 0.17577462066534913,
+                "delta_a": -0.013009170413440074
+              },
+              "log_likelihood": -286.09225605880977,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 511,
+                  "log_likelihood": -286.0922560812002
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 509,
+                  "log_likelihood": -286.09225605880977
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 61.46304600400617,
+              "estimates": {
+                "drift": 1.5106234553899345,
+                "a_speed": 1.034896952394495,
+                "a_accuracy": 1.462850355310767,
+                "t0_speed": 0.30344739020701256,
+                "t0_accuracy": 0.2985060419276716,
+                "delta_t0": -0.004941348279340951,
+                "pi_speed": 0.058,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.42795340291627193
+              },
+              "log_likelihood": -85.6452901250934,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.2789717303741402,
+                    "t0_accuracy": 0.2905610468314491
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.5106234553899345,
+                    "a_speed": 1.034896952394495,
+                    "a_accuracy": 1.462850355310767,
+                    "t0_speed": 0.30344739020701256,
+                    "t0_accuracy": 0.2985060419276716
+                  },
+                  "guess_rates": [
+                    0.058,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -153.52444812326445,
+                    -85.6452901250934,
+                    -85.6452901250934
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.1295073043096651,
+                    "t0_accuracy": 0.2905610468314491
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.397883278703759,
+                    "a_speed": 1.4949172773233892,
+                    "a_accuracy": 1.4417342026355708,
+                    "t0_speed": 0.1523614527636789,
+                    "t0_accuracy": 0.2993036884318604
+                  },
+                  "guess_rates": [
+                    0.04194503559457108,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -614.2762836545932,
+                    -266.46921390850684,
+                    -254.10272584367976,
+                    -252.56309646121252,
+                    -252.30902705686458,
+                    -252.2744082186153,
+                    -252.2701006698404,
+                    -252.26958267153802,
+                    -252.26952112619117,
+                    -252.26951383721914
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.1295073043096651,
+                    "t0_accuracy": 0.2905610468314491
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.3005886786109189,
+                    "a_speed": 1.4383959397622361,
+                    "a_accuracy": 1.4253910969581276,
+                    "t0_speed": 0.12393329388672616,
+                    "t0_accuracy": 0.29970755964203644
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -471.03391101717676,
+                    -286.092256056191,
+                    -286.092256056191
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "replicate": 2,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.046,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.15335720180679413,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.0007652030326426029,
+              "estimates": {
+                "delta_t0": 0.025971269728116697,
+                "drift_speed": 1.5235340083810482,
+                "a_speed": 0.9952829940300468,
+                "t0_speed": 0.29758662616237946,
+                "drift_accuracy": 1.6618964993842804,
+                "a_accuracy": 1.469614405153435,
+                "t0_accuracy": 0.32355789589049616,
+                "delta_a": 0.47433141112338817
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 12.495213004003745,
+              "estimates": {
+                "drift": 1.419498928526913,
+                "a_speed": 1.452396441527055,
+                "a_accuracy": 1.463994890468571,
+                "t0_speed": 0.12887584231645324,
+                "t0_accuracy": 0.2985855313826688,
+                "delta_t0": 0.16970968906621556,
+                "delta_a": 0.01159844894151596
+              },
+              "log_likelihood": -223.78328789945945,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 646,
+                  "log_likelihood": -223.78328789945945
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 643,
+                  "log_likelihood": -223.78328790008638
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 79.28661101101898,
+              "estimates": {
+                "drift": 1.620690270884344,
+                "a_speed": 1.0065301438485497,
+                "a_accuracy": 1.505753242324773,
+                "t0_speed": 0.3048342595028164,
+                "t0_accuracy": 0.29698539270668384,
+                "delta_t0": -0.007848866796132559,
+                "pi_speed": 0.046,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.49922309847622337
+              },
+              "log_likelihood": -8.367043879288595,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.27727742098746055,
+                    "t0_accuracy": 0.2943709848859518
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.620690270884344,
+                    "a_speed": 1.0065301438485497,
+                    "a_accuracy": 1.505753242324773,
+                    "t0_speed": 0.3048342595028164,
+                    "t0_accuracy": 0.29698539270668384
+                  },
+                  "guess_rates": [
+                    0.046,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -77.45838153875277,
+                    -8.367043879288595,
+                    -8.367043879288595
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13035362153577498,
+                    "t0_accuracy": 0.2943709848859518
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.5176302065612806,
+                    "a_speed": 1.51349947189999,
+                    "a_accuracy": 1.4841115403272402,
+                    "t0_speed": 0.15335711955449333,
+                    "t0_accuracy": 0.29777252989821473
+                  },
+                  "guess_rates": [
+                    0.0308138152506343,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -549.0709804395167,
+                    -202.23016729045344,
+                    -187.106399430412,
+                    -186.3943073284828,
+                    -186.35582443536805,
+                    -186.35387183309751,
+                    -186.35377627786283,
+                    -186.3537716176623
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13035362153577498,
+                    "t0_accuracy": 0.2943709848859518
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.4194929017232916,
+                    "a_speed": 1.4523878404562753,
+                    "a_accuracy": 1.4639946450157302,
+                    "t0_speed": 0.1288763419280007,
+                    "t0_accuracy": 0.29858553126978987
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -401.7306948622222,
+                    -223.78328793096068,
+                    -223.78328793096068
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "replicate": 3,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.046,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.15171711210462802,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.000646978965960443,
+              "estimates": {
+                "delta_t0": 0.05970805866510037,
+                "drift_speed": 1.5109241440157328,
+                "a_speed": 1.0125967281837038,
+                "t0_speed": 0.27095851469694876,
+                "drift_accuracy": 1.4815030354396292,
+                "a_accuracy": 1.397548855566585,
+                "t0_accuracy": 0.33066657336204913,
+                "delta_a": 0.3849521273828811
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 10.128330688981805,
+              "estimates": {
+                "drift": 1.352070763408224,
+                "a_speed": 1.4202779860041295,
+                "a_accuracy": 1.444449175144283,
+                "t0_speed": 0.12436977245328766,
+                "t0_accuracy": 0.3026543568179058,
+                "delta_t0": 0.17828458436461814,
+                "delta_a": 0.024171189140153482
+              },
+              "log_likelihood": -242.69330946773715,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 544,
+                  "log_likelihood": -242.69330946773715
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 547,
+                  "log_likelihood": -242.693309472021
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 71.0339210430393,
+              "estimates": {
+                "drift": 1.51573073948843,
+                "a_speed": 0.9640792997511419,
+                "a_accuracy": 1.4724382534457248,
+                "t0_speed": 0.30160153804823386,
+                "t0_accuracy": 0.30188556832446,
+                "delta_t0": 0.00028403027622614374,
+                "pi_speed": 0.046,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.5083589536945828
+              },
+              "log_likelihood": -24.517350870026764,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.2722122132942669,
+                    "t0_accuracy": 0.28418319822839816
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.51573073948843,
+                    "a_speed": 0.9640792997511419,
+                    "a_accuracy": 1.4724382534457248,
+                    "t0_speed": 0.30160153804823386,
+                    "t0_accuracy": 0.30188556832446
+                  },
+                  "guess_rates": [
+                    0.046,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -97.20518786685426,
+                    -24.517350870026764,
+                    -24.517350870026764
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.12895954528893377,
+                    "t0_accuracy": 0.28418319822839816
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.4302285643855202,
+                    "a_speed": 1.4529638321573026,
+                    "a_accuracy": 1.4586306978097805,
+                    "t0_speed": 0.1517170307319804,
+                    "t0_accuracy": 0.30205685641064467
+                  },
+                  "guess_rates": [
+                    0.0294280471565164,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -555.7800226373133,
+                    -225.48362022165674,
+                    -209.39540633464213,
+                    -208.5189592335878,
+                    -208.44401635335612,
+                    -208.43812064397008,
+                    -208.4376584186279,
+                    -208.43762253949416,
+                    -208.43761976929005
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.12895954528893377,
+                    "t0_accuracy": 0.28418319822839816
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.352068421774275,
+                    "a_speed": 1.4202785226754462,
+                    "a_accuracy": 1.4444502788397084,
+                    "t0_speed": 0.12436984363802227,
+                    "t0_accuracy": 0.302654202787872
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -408.27750641954043,
+                    -242.6933094650729,
+                    -242.6933094650729
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "replicate": 4,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.034,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.1621058823928799,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.0008755080052651465,
+              "estimates": {
+                "delta_t0": -0.0011748464563915428,
+                "drift_speed": 1.6229267118054098,
+                "a_speed": 1.0591976226907627,
+                "t0_speed": 0.2799497374855996,
+                "drift_accuracy": 1.3830417001978075,
+                "a_accuracy": 1.468406101739967,
+                "t0_accuracy": 0.27877489102920805,
+                "delta_a": 0.4092084790492043
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 16.147214416007046,
+              "estimates": {
+                "drift": 1.3980831889226844,
+                "a_speed": 1.465995112329785,
+                "a_accuracy": 1.4215552227121797,
+                "t0_speed": 0.13363097039010488,
+                "t0_accuracy": 0.3008180037843411,
+                "delta_t0": 0.1671870333942362,
+                "delta_a": -0.044439889617605255
+              },
+              "log_likelihood": -228.88487904019325,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 594,
+                  "log_likelihood": -228.88487906226595
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 1029,
+                  "log_likelihood": -228.88487904019325
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 45.936904565023724,
+              "estimates": {
+                "drift": 1.511832561122329,
+                "a_speed": 1.023880751450554,
+                "a_accuracy": 1.4382444730521755,
+                "t0_speed": 0.29641229840185834,
+                "t0_accuracy": 0.3005703007123116,
+                "delta_t0": 0.004158002310453268,
+                "pi_speed": 0.034,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.4143637216016216
+              },
+              "log_likelihood": -46.90446527237124,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.2702284918046733,
+                    "t0_accuracy": 0.290000502269177
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.511832561122329,
+                    "a_speed": 1.023880751450554,
+                    "a_accuracy": 1.4382444730521755,
+                    "t0_speed": 0.29641229840185834,
+                    "t0_accuracy": 0.3005703007123116
+                  },
+                  "guess_rates": [
+                    0.034,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -118.31547621628934,
+                    -46.90446527237124,
+                    -46.90446527237124
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.1377900000339479,
+                    "t0_accuracy": 0.290000502269177
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.4608203460165532,
+                    "a_speed": 1.483114062728612,
+                    "a_accuracy": 1.430772987566555,
+                    "t0_speed": 0.16210579544827186,
+                    "t0_accuracy": 0.3006627614607908
+                  },
+                  "guess_rates": [
+                    0.02365164631953081,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -562.3585488008534,
+                    -213.25311835170552,
+                    -202.57946372117095,
+                    -197.7664093098838,
+                    -197.63553338002174,
+                    -197.63058569305693,
+                    -197.63040014830455,
+                    -197.63039320352806
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.1377900000339479,
+                    "t0_accuracy": 0.290000502269177
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.3980848193962263,
+                    "a_speed": 1.465994223414545,
+                    "a_accuracy": 1.4215561973556627,
+                    "t0_speed": 0.13363099607971543,
+                    "t0_accuracy": 0.3008180026809105
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -409.91931081640564,
+                    -228.88487903970497,
+                    -228.88487903970497
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "replicate": 5,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.032,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.1536720006245615,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.000604835047852248,
+              "estimates": {
+                "delta_t0": 0.027367187088946143,
+                "drift_speed": 1.519294779221256,
+                "a_speed": 1.0160546563995736,
+                "t0_speed": 0.291098028605423,
+                "drift_accuracy": 1.653307116881793,
+                "a_accuracy": 1.3847734508457594,
+                "t0_accuracy": 0.31846521569436914,
+                "delta_a": 0.3687187944461858
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 11.684146207000595,
+              "estimates": {
+                "drift": 1.4269210948615854,
+                "a_speed": 1.4768349923659025,
+                "a_accuracy": 1.3987604896683352,
+                "t0_speed": 0.13111664964616004,
+                "t0_accuracy": 0.3031555711364381,
+                "delta_t0": 0.17203892149027805,
+                "delta_a": -0.07807450269756733
+              },
+              "log_likelihood": -192.89504171029313,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 641,
+                  "log_likelihood": -192.89504171029313
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 582,
+                  "log_likelihood": -192.89504171229567
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 72.64532561600208,
+              "estimates": {
+                "drift": 1.602836938101575,
+                "a_speed": 1.0334011453136118,
+                "a_accuracy": 1.429499899085396,
+                "t0_speed": 0.29637527351490117,
+                "t0_accuracy": 0.3022030244992128,
+                "delta_t0": 0.005827750984311653,
+                "pi_speed": 0.032,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.39609875377178416
+              },
+              "log_likelihood": 7.1079731468355405,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.2692332088199595,
+                    "t0_accuracy": 0.29023223508060425
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.602836938101575,
+                    "a_speed": 1.0334011453136118,
+                    "a_accuracy": 1.429499899085396,
+                    "t0_speed": 0.29637527351490117,
+                    "t0_accuracy": 0.3022030244992128
+                  },
+                  "guess_rates": [
+                    0.032,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -70.24398574214533,
+                    7.1079731468355405,
+                    7.1079731468355405
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13062120053087725,
+                    "t0_accuracy": 0.29023223508060425
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.501944070852895,
+                    "a_speed": 1.5070079578686821,
+                    "a_accuracy": 1.411731845012251,
+                    "t0_speed": 0.15367191820342005,
+                    "t0_accuracy": 0.30273039275361713
+                  },
+                  "guess_rates": [
+                    0.020445634761334815,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -540.2638590860292,
+                    -172.32086310656064,
+                    -159.97999974669813,
+                    -159.56982984621317,
+                    -159.52288840762895,
+                    -159.51820581592585,
+                    -159.51776243485202,
+                    -159.51772124426165,
+                    -159.51771742792494
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13062120053087725,
+                    "t0_accuracy": 0.29023223508060425
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.4269245849411947,
+                    "a_speed": 1.4768363534639328,
+                    "a_accuracy": 1.398760685062121,
+                    "t0_speed": 0.13111666644442938,
+                    "t0_accuracy": 0.3031556572397426
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -388.4626092321769,
+                    -192.89504170799523,
+                    -192.89504170799523
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "summary": {
+        "ez": {
+          "failures": 0,
+          "metrics": {
+            "delta_t0": {
+              "mean": 0.029434697059924186,
+              "bias": 0.029434697059924186,
+              "rmse": 0.035316060217515044
+            },
+            "drift_speed": {
+              "mean": 1.4936803678430768,
+              "bias": -0.006319632156923128,
+              "rmse": 0.10912020452617846
+            },
+            "a_speed": {
+              "mean": 1.0255269358175938,
+              "bias": 0.025526935817593865,
+              "rmse": 0.034419548400689455
+            },
+            "t0_speed": {
+              "mean": 0.28443872290366046,
+              "bias": -0.015561277096339522,
+              "rmse": 0.018073326979998052
+            },
+            "drift_accuracy": {
+              "mean": 1.5561467702444407,
+              "bias": 0.056146770244440744,
+              "rmse": 0.12160016551198034
+            },
+            "a_accuracy": {
+              "mean": 1.4300743762711465,
+              "bias": -0.01992562372885338,
+              "rmse": 0.04031866282674242
+            },
+            "t0_accuracy": {
+              "mean": 0.3138734199635847,
+              "bias": 0.013873419963584665,
+              "rmse": 0.02283586206791946
+            },
+            "delta_a": {
+              "mean": 0.40454744045355273,
+              "bias": -0.045452559546447245,
+              "rmse": 0.05873784505605829
+            }
+          },
+          "mean_seconds": 0.0007949284161441028,
+          "median_seconds": 0.0007652030326426029,
+          "max_seconds": 0.0010821170290000737
+        },
+        "mle": {
+          "failures": 0,
+          "metrics": {
+            "drift": {
+              "mean": 1.3794307613190366,
+              "bias": -0.1205692386809634,
+              "rmse": 0.12950633046833918
+            },
+            "a_speed": {
+              "mean": 1.4507804490634073,
+              "bias": 0.4507804490634074,
+              "rmse": 0.45122316769610915
+            },
+            "a_accuracy": {
+              "mean": 1.4308296641340188,
+              "bias": -0.01917033586598116,
+              "rmse": 0.02921296021071466
+            },
+            "t0_speed": {
+              "mean": 0.1283852380556282,
+              "bias": -0.17161476194437178,
+              "rmse": 0.17165622527590804
+            },
+            "t0_accuracy": {
+              "mean": 0.30098420785176766,
+              "bias": 0.0009842078517676377,
+              "rmse": 0.0019878934926129297
+            },
+            "delta_t0": {
+              "mean": 0.17259896979613942,
+              "bias": 0.17259896979613942,
+              "rmse": 0.17264552325372767
+            },
+            "delta_a": {
+              "mean": -0.01995078492938864,
+              "bias": -0.4699507849293886,
+              "rmse": 0.4714312405558397
+            }
+          },
+          "mean_seconds": 11.881029979593587,
+          "median_seconds": 11.684146207000595,
+          "max_seconds": 16.147214416007046
+        },
+        "em": {
+          "failures": 0,
+          "metrics": {
+            "drift": {
+              "mean": 1.5523427929973226,
+              "bias": 0.05234279299732254,
+              "rmse": 0.07161270948125333
+            },
+            "a_speed": {
+              "mean": 1.0125576585516705,
+              "bias": 0.012557658551670481,
+              "rmse": 0.029108979953199544
+            },
+            "a_accuracy": {
+              "mean": 1.4617572446437672,
+              "bias": 0.011757244643767307,
+              "rmse": 0.029446485122548605
+            },
+            "t0_speed": {
+              "mean": 0.30053415193496447,
+              "bias": 0.0005341519349644774,
+              "rmse": 0.0035729464913150494
+            },
+            "t0_accuracy": {
+              "mean": 0.300030065634068,
+              "bias": 3.0065634067988345e-05,
+              "rmse": 0.0020026829807831366
+            },
+            "delta_t0": {
+              "mean": -0.0005040863008964891,
+              "bias": -0.0005040863008964891,
+              "rmse": 0.005241258832530048
+            },
+            "pi_speed": {
+              "mean": 0.0432,
+              "bias": -0.006800000000000002,
+              "rmse": 0.011627553482998907
+            },
+            "pi_accuracy": {
+              "mean": 0.0,
+              "bias": 0.0,
+              "rmse": 0.0
+            },
+            "delta_a": {
+              "mean": 0.44919958609209676,
+              "bias": -0.0008004139079031747,
+              "rmse": 0.045803978049816105
+            }
+          },
+          "mean_seconds": 66.07316164781805,
+          "median_seconds": 71.0339210430393,
+          "max_seconds": 79.28661101101898
+        }
+      }
+    },
+    "positive_control": {
+      "truth": {
+        "drift": 1.5,
+        "a_speed": 1.0,
+        "a_accuracy": 1.45,
+        "t0_speed": 0.3,
+        "t0_accuracy": 0.34,
+        "delta_t0": 0.040000000000000036,
+        "delta_a": 0.44999999999999996,
+        "drift_speed": 1.5,
+        "pi_speed": 0.05,
+        "drift_accuracy": 1.5,
+        "pi_accuracy": 0.0
+      },
+      "runs": [
+        {
+          "replicate": 1,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.052,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.1538432751916481,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0,
+            "direct": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 29.94767370802583,
+              "estimates": {
+                "drift": 1.5544519605922043,
+                "a_speed": 1.0225762462066044,
+                "a_accuracy": 1.4812139848601311,
+                "t0_speed": 0.29681647726203464,
+                "t0_accuracy": 0.3317477641021513,
+                "delta_t0": 0.03493128684011665,
+                "pi_speed": 0.051999986984832484,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.45863773865352675
+              },
+              "log_likelihood": -51.725444911556835,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 2054,
+                  "log_likelihood": -51.725445060361615
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 1244,
+                  "log_likelihood": -51.725444911556835
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 1165,
+                  "log_likelihood": -51.725451697850794
+                }
+              ]
+            },
+            "direct_minus_em_log_likelihood": -1.4546117057534502e-06
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.0006027229828760028,
+              "estimates": {
+                "delta_t0": 0.0671102931405353,
+                "drift_speed": 1.4674063675896742,
+                "a_speed": 1.0241577811840255,
+                "t0_speed": 0.2839809009540522,
+                "drift_accuracy": 1.5994359333728199,
+                "a_accuracy": 1.446531793431538,
+                "t0_accuracy": 0.3510911940945875,
+                "delta_a": 0.4223740122475126
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 8.615785646950826,
+              "estimates": {
+                "drift": 1.376785281413797,
+                "a_speed": 1.449270107485633,
+                "a_accuracy": 1.4478627238715958,
+                "t0_speed": 0.12041485820918485,
+                "t0_accuracy": 0.3328395060132026,
+                "delta_t0": 0.21242464780401776,
+                "delta_a": -0.0014073836140371387
+              },
+              "log_likelihood": -248.30966624873233,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 495,
+                  "log_likelihood": -248.30966624873233
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 498,
+                  "log_likelihood": -248.30966808295875
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 59.41650814603781,
+              "estimates": {
+                "drift": 1.5544459062960394,
+                "a_speed": 1.022576232892236,
+                "a_accuracy": 1.4810736236309092,
+                "t0_speed": 0.29681645730290623,
+                "t0_accuracy": 0.3317805464854488,
+                "delta_t0": 0.03496408918254257,
+                "pi_speed": 0.052,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.4584973907386731
+              },
+              "log_likelihood": -51.72544345694513,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.27363678118334805,
+                    "t0_accuracy": 0.3209993064655882
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.5544459062960394,
+                    "a_speed": 1.022576232892236,
+                    "a_accuracy": 1.4810736236309092,
+                    "t0_speed": 0.29681645730290623,
+                    "t0_accuracy": 0.3317805464854488
+                  },
+                  "guess_rates": [
+                    0.052,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -116.20809830633291,
+                    -51.72544345694513,
+                    -51.72544345694513
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13076678391290084,
+                    "t0_accuracy": 0.3209993064655882
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.4672550957765225,
+                    "a_speed": 1.4864000442587628,
+                    "a_accuracy": 1.464700764235184,
+                    "t0_speed": 0.15384319267864446,
+                    "t0_accuracy": 0.3322584670607095
+                  },
+                  "guess_rates": [
+                    0.03587979149128711,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -562.2832932789414,
+                    -228.9763995771779,
+                    -215.98738639289346,
+                    -211.15021909415458,
+                    -210.91946419512567,
+                    -210.90827376091886,
+                    -210.9077551996294,
+                    -210.90773145345545,
+                    -210.90773037092322
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13076678391290084,
+                    "t0_accuracy": 0.3209993064655882
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.3767835239261794,
+                    "a_speed": 1.449267784145316,
+                    "a_accuracy": 1.447861889517017,
+                    "t0_speed": 0.1204149749822839,
+                    "t0_accuracy": 0.3328398159019316
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -416.8217071021663,
+                    -248.309666252228,
+                    -248.309666252228
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "replicate": 2,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.052,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.15419150480212593,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.0006433789967559278,
+              "estimates": {
+                "delta_t0": 0.07705569539013296,
+                "drift_speed": 1.4975100015255685,
+                "a_speed": 0.9769940607016031,
+                "t0_speed": 0.2854250553006872,
+                "drift_accuracy": 1.4965898797113757,
+                "a_accuracy": 1.4247501670081213,
+                "t0_accuracy": 0.36248075069082014,
+                "delta_a": 0.4477561063065182
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 10.450203932006843,
+              "estimates": {
+                "drift": 1.3308242729791075,
+                "a_speed": 1.402482703554624,
+                "a_accuracy": 1.462107701527792,
+                "t0_speed": 0.12238219649253174,
+                "t0_accuracy": 0.3346903765078755,
+                "delta_t0": 0.21230818001534374,
+                "delta_a": 0.059624997973168004
+              },
+              "log_likelihood": -261.85928136601416,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 576,
+                  "log_likelihood": -261.85928136601416
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 560,
+                  "log_likelihood": -261.85928136984137
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 57.95482092903694,
+              "estimates": {
+                "drift": 1.5108651000835334,
+                "a_speed": 0.9602288975519354,
+                "a_accuracy": 1.4942885863100923,
+                "t0_speed": 0.30268835266871735,
+                "t0_accuracy": 0.333772596062692,
+                "delta_t0": 0.031084243393974642,
+                "pi_speed": 0.052,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.5340596887581569
+              },
+              "log_likelihood": -36.60047861309948,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.27405135851571766,
+                    "t0_accuracy": 0.32204431686235163
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.5108651000835334,
+                    "a_speed": 0.9602288975519354,
+                    "a_accuracy": 1.4942885863100923,
+                    "t0_speed": 0.30268835266871735,
+                    "t0_accuracy": 0.333772596062692
+                  },
+                  "guess_rates": [
+                    0.052,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -104.84724392209841,
+                    -36.60047861309948,
+                    -36.60047861309948
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13106277908180702,
+                    "t0_accuracy": 0.32204431686235163
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.4220252417230164,
+                    "a_speed": 1.4426652499607662,
+                    "a_accuracy": 1.4782111296173264,
+                    "t0_speed": 0.15419142210235123,
+                    "t0_accuracy": 0.3342140100900932
+                  },
+                  "guess_rates": [
+                    0.037187111094556004,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -554.1013896326349,
+                    -242.68474227990282,
+                    -228.47552262504496,
+                    -224.00648917897524,
+                    -223.84248250463708,
+                    -223.83137607015354,
+                    -223.83064581989456,
+                    -223.8305982973916,
+                    -223.83059522898407
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13106277908180702,
+                    "t0_accuracy": 0.32204431686235163
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.330822157726808,
+                    "a_speed": 1.4024808619031215,
+                    "a_accuracy": 1.4621080195327327,
+                    "t0_speed": 0.12238242205360116,
+                    "t0_accuracy": 0.334690377619504
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -410.56505059798,
+                    -261.85928136015957,
+                    -261.85928136015957
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "replicate": 3,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.05,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.15536283566035936,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.0006274430197663605,
+              "estimates": {
+                "delta_t0": 0.02562863551905442,
+                "drift_speed": 1.359191449521122,
+                "a_speed": 1.0107780625993814,
+                "t0_speed": 0.2900561138842984,
+                "drift_accuracy": 1.5197044816778023,
+                "a_accuracy": 1.522424232523355,
+                "t0_accuracy": 0.31568474940335284,
+                "delta_a": 0.5116461699239736
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 11.411846595990937,
+              "estimates": {
+                "drift": 1.3382025934514115,
+                "a_speed": 1.4201671287703475,
+                "a_accuracy": 1.4405314655526618,
+                "t0_speed": 0.13204975720278295,
+                "t0_accuracy": 0.34207320539351516,
+                "delta_t0": 0.2100234481907322,
+                "delta_a": 0.020364336782314307
+              },
+              "log_likelihood": -254.2386700114681,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 656,
+                  "log_likelihood": -254.2386700114681
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 634,
+                  "log_likelihood": -254.24324335414798
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 62.98708474799059,
+              "estimates": {
+                "drift": 1.5333394403615257,
+                "a_speed": 1.0208241119207657,
+                "a_accuracy": 1.4766578748994188,
+                "t0_speed": 0.3003839449453966,
+                "t0_accuracy": 0.34097132971344374,
+                "delta_t0": 0.04058738476804713,
+                "pi_speed": 0.05,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.4558337629786531
+              },
+              "log_likelihood": -58.52215766590924,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.2687047290468575,
+                    "t0_accuracy": 0.32094304783796446
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.5333394403615257,
+                    "a_speed": 1.0208241119207657,
+                    "a_accuracy": 1.4766578748994188,
+                    "t0_speed": 0.3003839449453966,
+                    "t0_accuracy": 0.34097132971344374
+                  },
+                  "guess_rates": [
+                    0.05,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -149.06084328776197,
+                    -58.52215766590924,
+                    -58.52215766590924
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.1320584103113054,
+                    "t0_accuracy": 0.32094304783796446
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.4240101371823828,
+                    "a_speed": 1.4747050624493714,
+                    "a_accuracy": 1.4572953194180598,
+                    "t0_speed": 0.15536275233234773,
+                    "t0_accuracy": 0.34132009704415917
+                  },
+                  "guess_rates": [
+                    0.034825875746042755,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -587.3983815362533,
+                    -236.5368777132928,
+                    -226.6257765855659,
+                    -225.3874474741021,
+                    -225.23772542707997,
+                    -225.2226713951979,
+                    -225.22126599459935,
+                    -225.22113791977182,
+                    -225.22112636664545,
+                    -225.2211253233936
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.1320584103113054,
+                    "t0_accuracy": 0.32094304783796446
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.3381961389215675,
+                    "a_speed": 1.4201693414077474,
+                    "a_accuracy": 1.4405307244847978,
+                    "t0_speed": 0.13204973457740696,
+                    "t0_accuracy": 0.34207314302503866
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -440.5042525336671,
+                    -254.23866999993925,
+                    -254.23866999993925
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "replicate": 4,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.046,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.15715937768462998,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.0006288980366662145,
+              "estimates": {
+                "delta_t0": 0.08471715098704136,
+                "drift_speed": 1.3878409057030714,
+                "a_speed": 1.0354693254738052,
+                "t0_speed": 0.2674552460388159,
+                "drift_accuracy": 1.465963363365783,
+                "a_accuracy": 1.412363312370486,
+                "t0_accuracy": 0.35217239702585723,
+                "delta_a": 0.37689398689668074
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 12.321529890992679,
+              "estimates": {
+                "drift": 1.3239768217674595,
+                "a_speed": 1.398820378185654,
+                "a_accuracy": 1.4187363220825118,
+                "t0_speed": 0.1355599388838793,
+                "t0_accuracy": 0.34773194819995673,
+                "delta_t0": 0.21217200931607744,
+                "delta_a": 0.01991594389685769
+              },
+              "log_likelihood": -242.7570964627498,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 755,
+                  "log_likelihood": -242.76119763482222
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 540,
+                  "log_likelihood": -242.7570964627498
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 84.9519182619988,
+              "estimates": {
+                "drift": 1.4867134666277337,
+                "a_speed": 0.9862490168543582,
+                "a_accuracy": 1.443565636878505,
+                "t0_speed": 0.2996753173357251,
+                "t0_accuracy": 0.3473759865958534,
+                "delta_t0": 0.04770066926012828,
+                "pi_speed": 0.046,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.45731662002414686
+              },
+              "log_likelihood": -47.99061109494652,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.27143117662306004,
+                    "t0_accuracy": 0.3238584637814803
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.4867134666277337,
+                    "a_speed": 0.9862490168543582,
+                    "a_accuracy": 1.443565636878505,
+                    "t0_speed": 0.2996753173357251,
+                    "t0_accuracy": 0.3473759865958534
+                  },
+                  "guess_rates": [
+                    0.046,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -124.2306856002556,
+                    -47.99061109494652,
+                    -47.99061109494652
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13358547103193547,
+                    "t0_accuracy": 0.3238584637814803
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.3877588318438843,
+                    "a_speed": 1.4260271210488904,
+                    "a_accuracy": 1.4283793909341673,
+                    "t0_speed": 0.15715929339305282,
+                    "t0_accuracy": 0.3475786051191114
+                  },
+                  "guess_rates": [
+                    0.026892707096906398,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -567.8187817614667,
+                    -229.90488293200036,
+                    -217.95010989270864,
+                    -217.33050735812998,
+                    -217.21525720828646,
+                    -217.19477597476492,
+                    -217.19127677147716,
+                    -217.19068861729858,
+                    -217.19059047333212,
+                    -217.1905741535737,
+                    -217.19057143786597
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.13358547103193547,
+                    "t0_accuracy": 0.3238584637814803
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.3240508661470969,
+                    "a_speed": 1.4021630674126078,
+                    "a_accuracy": 1.4187457234363245,
+                    "t0_speed": 0.1348214860129133,
+                    "t0_accuracy": 0.34773155920223275
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -418.7323874769263,
+                    -242.76119762860858,
+                    -242.76119762860858
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "replicate": 5,
+          "data": {
+            "realized_guess_rates": {
+              "speed": 0.048,
+              "accuracy": 0.0
+            },
+            "minimum_speed_rt": 0.15145805093697143,
+            "ordinary_trials_in_guess_window": 0,
+            "mean_guess_posterior_guesses": 1.0,
+            "mean_guess_posterior_ordinary": 0.0
+          },
+          "fits": {
+            "ez": {
+              "success": true,
+              "status": {
+                "speed": "ok",
+                "accuracy": "ok"
+              },
+              "seconds": 0.0006457149866037071,
+              "estimates": {
+                "delta_t0": 0.03898856313185445,
+                "drift_speed": 1.6713191262646359,
+                "a_speed": 0.9833081782069429,
+                "t0_speed": 0.2980678181309854,
+                "drift_accuracy": 1.470930015677129,
+                "a_accuracy": 1.4787904467477992,
+                "t0_accuracy": 0.3370563812628398,
+                "delta_a": 0.4954822685408563
+              }
+            },
+            "mle": {
+              "success": true,
+              "status": "Optimization terminated successfully.",
+              "seconds": 9.905285594984889,
+              "estimates": {
+                "drift": 1.3902804456231301,
+                "a_speed": 1.4817436139736146,
+                "a_accuracy": 1.485090803963256,
+                "t0_speed": 0.12206424615580723,
+                "t0_accuracy": 0.3334818840855852,
+                "delta_t0": 0.21141763792977797,
+                "delta_a": 0.0033471899896413415
+              },
+              "log_likelihood": -256.63800836847645,
+              "attempts": [
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 633,
+                  "log_likelihood": -256.63800836847645
+                },
+                {
+                  "success": true,
+                  "message": "Optimization terminated successfully.",
+                  "evaluations": 468,
+                  "log_likelihood": -256.6380083758751
+                }
+              ]
+            },
+            "em": {
+              "success": true,
+              "status": "converged",
+              "seconds": 49.806442976987455,
+              "estimates": {
+                "drift": 1.5360803824356877,
+                "a_speed": 1.0166977589041062,
+                "a_accuracy": 1.5122046325310265,
+                "t0_speed": 0.30116089777977895,
+                "t0_accuracy": 0.33270089289191035,
+                "delta_t0": 0.0315399951121314,
+                "pi_speed": 0.048,
+                "pi_accuracy": 0.0,
+                "delta_a": 0.49550687362692036
+              },
+              "log_likelihood": -60.11482320210712,
+              "attempts": [
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.27368705772579954,
+                    "t0_accuracy": 0.3211466658133997
+                  },
+                  "initial_rates": [
+                    0.05,
+                    0.05
+                  ],
+                  "parameters": {
+                    "drift": 1.5360803824356877,
+                    "a_speed": 1.0166977589041062,
+                    "a_accuracy": 1.5122046325310265,
+                    "t0_speed": 0.30116089777977895,
+                    "t0_accuracy": 0.33270089289191035
+                  },
+                  "guess_rates": [
+                    0.048,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -136.8065872781365,
+                    -60.11482320210712,
+                    -60.11482320210712
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.1287393432964257,
+                    "t0_accuracy": 0.3211466658133997
+                  },
+                  "initial_rates": [
+                    0.15,
+                    0.15
+                  ],
+                  "parameters": {
+                    "drift": 1.4562514466347558,
+                    "a_speed": 1.4939325716471166,
+                    "a_accuracy": 1.4970483588832648,
+                    "t0_speed": 0.15145796970326986,
+                    "t0_accuracy": 0.33316128368413284
+                  },
+                  "guess_rates": [
+                    0.02448324966601569,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -597.9827667474003,
+                    -239.46484470392565,
+                    -221.8317458333828,
+                    -221.30556697436404,
+                    -221.27236846069601,
+                    -221.26841233225963,
+                    -221.26795312140294,
+                    -221.26790023545303,
+                    -221.26789415163
+                  ],
+                  "success": true,
+                  "status": "converged"
+                },
+                {
+                  "initial_parameters": {
+                    "drift": 1.5,
+                    "a_speed": 1.0,
+                    "a_accuracy": 1.45,
+                    "t0_speed": 0.1287393432964257,
+                    "t0_accuracy": 0.3211466658133997
+                  },
+                  "initial_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "parameters": {
+                    "drift": 1.3902809626087178,
+                    "a_speed": 1.4817444464944203,
+                    "a_accuracy": 1.4850935000275738,
+                    "t0_speed": 0.12206439045383295,
+                    "t0_accuracy": 0.3334819286150177
+                  },
+                  "guess_rates": [
+                    0.0,
+                    0.0
+                  ],
+                  "log_likelihood_history": [
+                    -449.46773425257845,
+                    -256.63800836121464,
+                    -256.63800836121464
+                  ],
+                  "success": true,
+                  "status": "converged"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "summary": {
+        "ez": {
+          "failures": 0,
+          "metrics": {
+            "delta_t0": {
+              "mean": 0.05870006763372369,
+              "bias": 0.01870006763372366,
+              "rmse": 0.02937779865474046
+            },
+            "drift_speed": {
+              "mean": 1.4766535701208143,
+              "bias": -0.023346429879185625,
+              "rmse": 0.11209415534420199
+            },
+            "a_speed": {
+              "mean": 1.0061414816331515,
+              "bias": 0.006141481633151624,
+              "rmse": 0.02351904858820128
+            },
+            "t0_speed": {
+              "mean": 0.2849970268617678,
+              "bias": -0.015002973138232178,
+              "rmse": 0.018059987571883387
+            },
+            "drift_accuracy": {
+              "mean": 1.510524734760982,
+              "bias": 0.010524734760981947,
+              "rmse": 0.049580151242607756
+            },
+            "a_accuracy": {
+              "mean": 1.45697199041626,
+              "bias": 0.006971990416259954,
+              "rmse": 0.04034913148799058
+            },
+            "t0_accuracy": {
+              "mean": 0.34369709449549146,
+              "bias": 0.0036970944954914818,
+              "rmse": 0.016591939550692866
+            },
+            "delta_a": {
+              "mean": 0.45083050878310826,
+              "bias": 0.0008305087831083302,
+              "rmse": 0.04895223473548253
+            }
+          },
+          "mean_seconds": 0.0006296316045336425,
+          "median_seconds": 0.0006288980366662145,
+          "max_seconds": 0.0006457149866037071
+        },
+        "mle": {
+          "failures": 0,
+          "metrics": {
+            "drift": {
+              "mean": 1.3520138830469812,
+              "bias": -0.14798611695301886,
+              "rmse": 0.15033511508820394
+            },
+            "a_speed": {
+              "mean": 1.4304967863939746,
+              "bias": 0.4304967863939746,
+              "rmse": 0.43162738001670287
+            },
+            "a_accuracy": {
+              "mean": 1.4508658033995634,
+              "bias": 0.0008658033995634807,
+              "rmse": 0.022134134768866283
+            },
+            "t0_speed": {
+              "mean": 0.12649419938883721,
+              "bias": -0.1735058006111628,
+              "rmse": 0.17361328147723237
+            },
+            "t0_accuracy": {
+              "mean": 0.338163384040027,
+              "bias": -0.001836615959972987,
+              "rmse": 0.006099701868244782
+            },
+            "delta_t0": {
+              "mean": 0.21166918465118983,
+              "bias": 0.1716691846511898,
+              "rmse": 0.17167151679330273
+            },
+            "delta_a": {
+              "mean": 0.02036901700558884,
+              "bias": -0.42963098299441105,
+              "rmse": 0.4301671998889503
+            }
+          },
+          "mean_seconds": 10.540930332185235,
+          "median_seconds": 10.450203932006843,
+          "max_seconds": 12.321529890992679
+        },
+        "em": {
+          "failures": 0,
+          "metrics": {
+            "drift": {
+              "mean": 1.524288859160904,
+              "bias": 0.024288859160903974,
+              "rmse": 0.033681601391857406
+            },
+            "a_speed": {
+              "mean": 1.0013152036246802,
+              "bias": 0.0013152036246803166,
+              "rmse": 0.02446620202940739
+            },
+            "a_accuracy": {
+              "mean": 1.4815580708499902,
+              "bias": 0.031558070849990426,
+              "rmse": 0.03885488024471128
+            },
+            "t0_speed": {
+              "mean": 0.3001449940065049,
+              "bias": 0.0001449940065048616,
+              "rmse": 0.0019474444990443614
+            },
+            "t0_accuracy": {
+              "mean": 0.33732027034986967,
+              "bias": -0.0026797296501303693,
+              "rmse": 0.006556913910157131
+            },
+            "delta_t0": {
+              "mean": 0.0371752763433648,
+              "bias": -0.002824723656635231,
+              "rmse": 0.006871217130052718
+            },
+            "pi_speed": {
+              "mean": 0.0496,
+              "bias": -0.0004000000000000031,
+              "rmse": 0.002366431913239846
+            },
+            "pi_accuracy": {
+              "mean": 0.0,
+              "bias": 0.0,
+              "rmse": 0.0
+            },
+            "delta_a": {
+              "mean": 0.48024286722531,
+              "bias": 0.03024286722531011,
+              "rmse": 0.0431200143549356
+            }
+          },
+          "mean_seconds": 63.02335501241032,
+          "median_seconds": 59.41650814603781,
+          "max_seconds": 84.9519182619988
+        }
+      }
+    }
+  },
+  "validation": {
+    "zero": {
+      "window": [
+        0.15,
+        0.25
+      ],
+      "data": {
+        "realized_guess_rates": {
+          "speed": 0.0,
+          "accuracy": 0.0
+        },
+        "minimum_speed_rt": 0.32388785320530955,
+        "ordinary_trials_in_guess_window": 0,
+        "mean_guess_posterior_guesses": null,
+        "mean_guess_posterior_ordinary": 0.0
+      },
+      "em": {
+        "success": true,
+        "status": "converged",
+        "seconds": 24.344900885014795,
+        "estimates": {
+          "drift": 1.4826753009622733,
+          "a_speed": 1.022767186405181,
+          "a_accuracy": 1.4541749491660194,
+          "t0_speed": 0.29869627358120704,
+          "t0_accuracy": 0.3330264075805777,
+          "delta_t0": 0.03433013399937068,
+          "pi_speed": 0.0,
+          "pi_accuracy": 0.0,
+          "delta_a": 0.43140776276083836
+        },
+        "log_likelihood": -22.170998419399986,
+        "attempts": [
+          {
+            "initial_parameters": {
+              "drift": 1.5,
+              "a_speed": 1.0,
+              "a_accuracy": 1.45,
+              "t0_speed": 0.2753046752245131,
+              "t0_accuracy": 0.32353177789957455
+            },
+            "initial_rates": [
+              0.05,
+              0.05
+            ],
+            "parameters": {
+              "drift": 1.4826753009622733,
+              "a_speed": 1.022767186405181,
+              "a_accuracy": 1.4541749491660194,
+              "t0_speed": 0.29869627358120704,
+              "t0_accuracy": 0.3330264075805777
+            },
+            "guess_rates": [
+              0.0,
+              0.0
+            ],
+            "log_likelihood_history": [
+              -113.4109533673782,
+              -22.170998419399986,
+              -22.170998419399986
+            ],
+            "success": true,
+            "status": "converged"
+          },
+          {
+            "initial_parameters": {
+              "drift": 1.5,
+              "a_speed": 1.0,
+              "a_accuracy": 1.45,
+              "t0_speed": 0.2753046752245131,
+              "t0_accuracy": 0.32353177789957455
+            },
+            "initial_rates": [
+              0.15,
+              0.15
+            ],
+            "parameters": {
+              "drift": 1.4826753009622733,
+              "a_speed": 1.022767186405181,
+              "a_accuracy": 1.4541749491660194,
+              "t0_speed": 0.29869627358120704,
+              "t0_accuracy": 0.3330264075805777
+            },
+            "guess_rates": [
+              0.0,
+              0.0
+            ],
+            "log_likelihood_history": [
+              -224.63658847760254,
+              -22.170998419399986,
+              -22.170998419399986
+            ],
+            "success": true,
+            "status": "converged"
+          },
+          {
+            "initial_parameters": {
+              "drift": 1.5,
+              "a_speed": 1.0,
+              "a_accuracy": 1.45,
+              "t0_speed": 0.2753046752245131,
+              "t0_accuracy": 0.32353177789957455
+            },
+            "initial_rates": [
+              0.0,
+              0.0
+            ],
+            "parameters": {
+              "drift": 1.4826753009622733,
+              "a_speed": 1.022767186405181,
+              "a_accuracy": 1.4541749491660194,
+              "t0_speed": 0.29869627358120704,
+              "t0_accuracy": 0.3330264075805777
+            },
+            "guess_rates": [
+              0.0,
+              0.0
+            ],
+            "log_likelihood_history": [
+              -62.11765897982764,
+              -22.170998419399986,
+              -22.170998419399986
+            ],
+            "success": true,
+            "status": "converged"
+          }
+        ]
+      },
+      "mle": {
+        "success": true,
+        "status": "Optimization terminated successfully.",
+        "seconds": 14.528204970993102,
+        "estimates": {
+          "drift": 1.4826675646153973,
+          "a_speed": 1.022767811758122,
+          "a_accuracy": 1.454175569076617,
+          "t0_speed": 0.29869600157884757,
+          "t0_accuracy": 0.33302638771825593,
+          "delta_t0": 0.034330386139408364,
+          "delta_a": 0.4314077573184949
+        },
+        "log_likelihood": -22.170998459556998,
+        "attempts": [
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 906,
+            "log_likelihood": -22.170998482349063
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 761,
+            "log_likelihood": -22.170998459556998
+          }
+        ]
+      },
+      "mle_minus_em_log_likelihood": -4.015701193793575e-08
+    },
+    "overlap": {
+      "window": [
+        0.33,
+        0.5
+      ],
+      "data": {
+        "realized_guess_rates": {
+          "speed": 0.046,
+          "accuracy": 0.0
+        },
+        "minimum_speed_rt": 0.32388785320530955,
+        "ordinary_trials_in_guess_window": 384,
+        "mean_guess_posterior_guesses": 0.05280041818569312,
+        "mean_guess_posterior_ordinary": 0.012121717564186235
+      },
+      "em": {
+        "success": false,
+        "status": "weighted DDM optimizer failed: retained incumbent after objective loss of 5.45858e-05",
+        "seconds": 359.46596305799903,
+        "estimates": {
+          "drift": 1.4879785798319096,
+          "a_speed": 1.021325129997012,
+          "a_accuracy": 1.4550762179784826,
+          "t0_speed": 0.298802096561993,
+          "t0_accuracy": 0.33300839785257524,
+          "delta_t0": 0.03420630129058222,
+          "pi_speed": 0.026430348874765662,
+          "pi_accuracy": 7.77332141337944e-07,
+          "delta_a": 0.43375108798147055
+        },
+        "log_likelihood": -17.496812314826535,
+        "attempts": [
+          {
+            "initial_parameters": {
+              "drift": 1.5,
+              "a_speed": 1.0,
+              "a_accuracy": 1.45,
+              "t0_speed": 0.2753046752245131,
+              "t0_accuracy": 0.4261305686786654
+            },
+            "initial_rates": [
+              0.05,
+              0.05
+            ],
+            "parameters": {
+              "drift": 1.4879785798319096,
+              "a_speed": 1.021325129997012,
+              "a_accuracy": 1.4550762179784826,
+              "t0_speed": 0.298802096561993,
+              "t0_accuracy": 0.33300839785257524
+            },
+            "guess_rates": [
+              0.026430348874765662,
+              7.77332141337944e-07
+            ],
+            "log_likelihood_history": [
+              -188.87235298413094,
+              -81.08061921754756,
+              -72.31409272173123,
+              -61.6541136201202,
+              -49.2567406386538,
+              -38.5460173740784,
+              -30.171680600746885,
+              -24.58432003837156,
+              -21.525944477769134,
+              -19.874243388767468,
+              -18.942531525653585,
+              -18.39834473247364,
+              -18.07157934074535,
+              -17.87123704696555,
+              -17.746337047498727,
+              -17.667249436660004,
+              -17.616361812051164,
+              -17.582992654910843,
+              -17.560595977513312,
+              -17.54514676551185,
+              -17.534139843352918,
+              -17.52600595537005,
+              -17.519773835321935,
+              -17.5148124291188,
+              -17.51072333044318,
+              -17.507206870078488,
+              -17.504146332929807,
+              -17.501443737195313,
+              -17.49901189800657,
+              -17.496812314826535
+            ],
+            "success": false,
+            "status": "weighted DDM optimizer failed: retained incumbent after objective loss of 5.45858e-05"
+          },
+          {
+            "initial_parameters": {
+              "drift": 1.5,
+              "a_speed": 1.0,
+              "a_accuracy": 1.45,
+              "t0_speed": 0.2753046752245131,
+              "t0_accuracy": 0.32353177789957455
+            },
+            "initial_rates": [
+              0.15,
+              0.15
+            ],
+            "parameters": {
+              "drift": 1.4879950160125164,
+              "a_speed": 1.0213396385271112,
+              "a_accuracy": 1.4550771404450606,
+              "t0_speed": 0.298802108616298,
+              "t0_accuracy": 0.33300845243090643
+            },
+            "guess_rates": [
+              0.026471267842745547,
+              9.886075177942292e-11
+            ],
+            "log_likelihood_history": [
+              -108.01018274430267,
+              -33.99039242588477,
+              -27.175918650980755,
+              -23.601378048058507,
+              -21.547556452413733,
+              -20.3077998157944,
+              -19.524742754739147,
+              -19.009676455231137,
+              -18.659883241431828,
+              -18.413154246862636,
+              -18.234536696496146,
+              -18.10233425376123,
+              -18.002128317316718,
+              -17.924362344780846,
+              -17.862386444536,
+              -17.812162080241894,
+              -17.77090140536157,
+              -17.73644724086346,
+              -17.707288205309016,
+              -17.682300108692825,
+              -17.660723274060235,
+              -17.6419394115188,
+              -17.625428912115087,
+              -17.61086139748509,
+              -17.597949573206893,
+              -17.586484195270007,
+              -17.576255251684298,
+              -17.567095147561094,
+              -17.55888932406704,
+              -17.551527048607795,
+              -17.544884633554037,
+              -17.538873878690755,
+              -17.533417517582453,
+              -17.528457481274476,
+              -17.523947933155338,
+              -17.519832914944153,
+              -17.516083934689885,
+              -17.512655071127387,
+              -17.509506872648753,
+              -17.50656957511207,
+              -17.503856382774863,
+              -17.501361745132442,
+              -17.49905289515088,
+              -17.49692131786912
+            ],
+            "success": false,
+            "status": "weighted DDM optimizer failed: retained incumbent after objective loss of 5.68283e-05"
+          },
+          {
+            "initial_parameters": {
+              "drift": 1.5,
+              "a_speed": 1.0,
+              "a_accuracy": 1.45,
+              "t0_speed": 0.2753046752245131,
+              "t0_accuracy": 0.32353177789957455
+            },
+            "initial_rates": [
+              0.0,
+              0.0
+            ],
+            "parameters": {
+              "drift": 1.4756425055488593,
+              "a_speed": 1.0095349806723053,
+              "a_accuracy": 1.452862670815432,
+              "t0_speed": 0.29943596501392067,
+              "t0_accuracy": 0.3330787473176166
+            },
+            "guess_rates": [
+              0.0,
+              0.0
+            ],
+            "log_likelihood_history": [
+              -56.314396099270986,
+              -17.553513129422672,
+              -17.553513129422672
+            ],
+            "success": true,
+            "status": "converged"
+          }
+        ]
+      },
+      "direct": {
+        "success": true,
+        "status": "Optimization terminated successfully.",
+        "seconds": 69.54399124503834,
+        "estimates": {
+          "drift": 1.4834678933159893,
+          "a_speed": 1.0163420353229842,
+          "a_accuracy": 1.454333781565565,
+          "t0_speed": 0.2991355433656344,
+          "t0_accuracy": 0.33301859815802537,
+          "delta_t0": 0.033883054792390954,
+          "pi_speed": 0.016354732014626918,
+          "pi_accuracy": 0.0,
+          "delta_a": 0.43799174624258086
+        },
+        "log_likelihood": -17.463598325290047,
+        "attempts": [
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 3943,
+            "log_likelihood": -19.023521352590098
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1353,
+            "log_likelihood": -17.463598325290047
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 2519,
+            "log_likelihood": -17.463598327760394
+          }
+        ]
+      },
+      "direct_minus_em_log_likelihood": 0.03321398953648824,
+      "coordinate_retry": {
+        "parameters": {
+          "drift": 1.4838393240913392,
+          "a_speed": 1.0166908195263282,
+          "a_accuracy": 1.4544000092655631,
+          "t0_speed": 0.2991191582704855,
+          "t0_accuracy": 0.33301669507966797
+        },
+        "guess_rates": [
+          0.017169984588178342,
+          2.1984596213750574e-27
+        ],
+        "log_likelihood": -17.46381489002374,
+        "success": true,
+        "status": "converged",
+        "attempts": [
+          {
+            "initial_parameters": {
+              "drift": 1.4879785798319096,
+              "a_speed": 1.021325129997012,
+              "a_accuracy": 1.4550762179784826,
+              "t0_speed": 0.298802096561993,
+              "t0_accuracy": 0.33300839785257524
+            },
+            "initial_rates": [
+              0.026430348874765662,
+              7.77332141337944e-07
+            ],
+            "parameters": {
+              "drift": 1.4838393240913392,
+              "a_speed": 1.0166908195263282,
+              "a_accuracy": 1.4544000092655631,
+              "t0_speed": 0.2991191582704855,
+              "t0_accuracy": 0.33301669507966797
+            },
+            "guess_rates": [
+              0.017169984588178342,
+              2.1984596213750574e-27
+            ],
+            "log_likelihood_history": [
+              -17.496812314826535,
+              -17.494819409203377,
+              -17.49300126400842,
+              -17.491335791460173,
+              -17.48963178637023,
+              -17.48800533978826,
+              -17.486548241166854,
+              -17.485199971459174,
+              -17.48394948864998,
+              -17.48265830655033,
+              -17.481533020976332,
+              -17.48048439047882,
+              -17.47950002100305,
+              -17.478580548336453,
+              -17.477719445529804,
+              -17.476911881657426,
+              -17.476153489726364,
+              -17.475443948418125,
+              -17.474781119829924,
+              -17.4741621037186,
+              -17.4735837509671,
+              -17.473042729424332,
+              -17.472534830025772,
+              -17.47205598528803,
+              -17.471604350654108,
+              -17.47118061138392,
+              -17.470783297577373,
+              -17.470410325452328,
+              -17.470058337055846,
+              -17.469724396020712,
+              -17.469409475698775,
+              -17.469112924891412,
+              -17.468833601077527,
+              -17.468570048353342,
+              -17.468321191740113,
+              -17.468085641987443,
+              -17.467861774439044,
+              -17.467649802049404,
+              -17.467449917922952,
+              -17.467260890462004,
+              -17.46708156782686,
+              -17.466911516188024,
+              -17.466750106373844,
+              -17.46659754740418,
+              -17.466453276644575,
+              -17.46631698767169,
+              -17.466187204717787,
+              -17.466063703478888,
+              -17.46594626636711,
+              -17.465834495481307,
+              -17.465728017388173,
+              -17.465627140687854,
+              -17.465531569518458,
+              -17.465440987451053,
+              -17.465355247423506,
+              -17.46527406037068,
+              -17.465197154521462,
+              -17.46512387313176,
+              -17.465053988500983,
+              -17.46498737935415,
+              -17.46492376397598,
+              -17.464862985302254,
+              -17.46480501619245,
+              -17.464749510251252,
+              -17.464696498335258,
+              -17.464645945064746,
+              -17.464597706382918,
+              -17.46455160084018,
+              -17.464507573556233,
+              -17.46446550105326,
+              -17.46442533548694,
+              -17.464386964186676,
+              -17.464350315935967,
+              -17.464315332728283,
+              -17.464281972910534,
+              -17.46425005954051,
+              -17.464219675932405,
+              -17.464190799784127,
+              -17.464163360275965,
+              -17.464137269082308,
+              -17.4641124777575,
+              -17.464088895574157,
+              -17.46406645928508,
+              -17.464045117296955,
+              -17.464024837933035,
+              -17.46400554399638,
+              -17.463987185515464,
+              -17.463969714392146,
+              -17.463953103531445,
+              -17.463937290740766,
+              -17.463922238412,
+              -17.463907938010763,
+              -17.463894294205407,
+              -17.4638813244658,
+              -17.463868969985178,
+              -17.463857207967127,
+              -17.463845978306523,
+              -17.463835203582,
+              -17.463824830124036,
+              -17.46381489002374
+            ],
+            "success": true,
+            "status": "converged"
+          }
+        ],
+        "seconds": 242.71165502100484,
+        "direct_minus_em_log_likelihood": 0.00021656473369446871,
+        "data": {
+          "realized_guess_rates": {
+            "speed": 0.046,
+            "accuracy": 0.0
+          },
+          "minimum_speed_rt": 0.32388785320530955,
+          "ordinary_trials_in_guess_window": 384,
+          "mean_guess_posterior_guesses": 0.03482560242527743,
+          "mean_guess_posterior_ordinary": 0.007958091060238969
+        }
+      }
+    }
+  }
+}

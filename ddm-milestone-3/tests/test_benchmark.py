@@ -1,0 +1,158 @@
+import contextlib
+import io
+import json
+from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from ddm_project import benchmark as bench
+from ddm_project.benchmark_report import calibration_threshold, proportion, read_checkpoint, summarize
+
+
+CONFIG = json.loads((bench.ROOT / "pilot_config.json").read_text())
+
+
+def fit(success, delta_t0, *, nonconverged=False):
+    return {"success": success, "nonconverged": nonconverged, "seconds": 2,
+            "status": "test", "estimates": {"delta_t0": delta_t0, "delta_a": .55}}
+
+
+class BenchmarkTests(unittest.TestCase):
+    def test_factorial_seeds_and_reproduction(self):
+        specs = list(bench.datasets(CONFIG))
+        self.assertEqual(len(specs), 18)
+        self.assertEqual(len({spec.key for spec in specs}), len(specs))
+        metadata = {}
+        for spec in specs:
+            trials, data = bench.generate(CONFIG, spec)
+            self.assertEqual(len(trials), 2 * spec.n)
+            self.assertAlmostEqual(data["truth"]["delta_t0"], spec.delta_ms / 1000)
+            self.assertEqual(data["generating_rates"]["accuracy"], .05 if spec.study == "equal" else 0)
+            self.assertEqual(trials["condition"].value_counts().to_dict(),
+                             {"speed": spec.n, "accuracy": spec.n})
+            metadata[spec.key] = data
+        seeds = {entry[k]["spawn_key"] for entry in metadata.values()
+                 for k in ("clean_seed", "guess_seed")}
+        self.assertEqual(len(seeds), 2 * len(specs))
+        _, first = bench.generate(CONFIG, specs[0])
+        self.assertEqual(first["dataset_sha256"], metadata[specs[0].key]["dataset_sha256"])
+        _, overlap = bench.generate(CONFIG, next(s for s in specs if s.study == "overlap"))
+        self.assertGreater(overlap["ordinary_trials_in_generating_window"]["speed"], 0)
+        _, misspec = bench.generate(CONFIG, next(s for s in specs if s.study == "misspecified"))
+        self.assertNotEqual(misspec["generating_window"], misspec["fitted_window"])
+
+    def test_thresholds_are_method_and_size_specific_and_use_only_clean_null(self):
+        records = []
+        for spec in bench.datasets(CONFIG):
+            delta = spec.delta_ms / 1000
+            data = {**vars(spec), "truth": {"delta_t0": delta, "delta_a": .45}}
+            for method_index, method in enumerate(bench.METHODS):
+                magnitude = (.01 + method_index * .002 + spec.n / 100000)
+                estimate = (magnitude * (1 + spec.repetition) if spec.study == "calibration"
+                            else delta + magnitude * 10)
+                okay = (spec.study, method, spec.speed_rate) != ("main", "em", .05)
+                records.append((data, method, fit(okay, estimate, nonconverged=not okay)))
+        report = summarize({"config": CONFIG}, records)
+        thresholds = [r["threshold_ms"] for r in report["cells"] if r["study"] == "calibration"]
+        self.assertEqual(len(set(thresholds)), 6)
+        self.assertAlmostEqual(thresholds[0], 21.45)
+        row = next(r for r in report["cells"] if r["study"] == "main")
+        self.assertAlmostEqual(row["bias_t0_ms"], 110)
+        self.assertAlmostEqual(row["rmse_a"], .1)
+        self.assertEqual(row["detection"]["hits"], 1)
+        self.assertEqual(row["detection_kind"], "false_positive_rate")
+        self.assertEqual(row["calibration_successful"], 2)
+        self.assertIsNone(row["threshold_ci_upper_ms"])
+        self.assertLess(row["detection"]["lower"], 1)
+        failed = next(r for r in report["cells"] if r["study"] == "main"
+                      and r["method"] == "em" and r["speed_rate"] == .05)
+        self.assertEqual((failed["attempted"], failed["successful"], failed["failed"],
+                          failed["nonconverged"]), (1, 0, 1, 1))
+        self.assertIsNone(failed["detection"])
+        self.assertEqual((failed["detection_missing_fit_lower"],
+                          failed["detection_missing_fit_upper"]), (0, 1))
+        paired = next(r for r in report["paired_comparisons"]
+                      if r["study"] == "main" and r["speed_rate"] == 0)
+        self.assertEqual(paired["both_successful"], 1)
+        self.assertAlmostEqual(paired["mean_change_absolute_t0_error_ms"], 40)
+        self.assertEqual(paired["detection_rate_change"], 0)
+        self.assertIsNone(proportion(0, 0))
+        self.assertIsNone(next(r for r in summarize({"config": CONFIG}, records[3:])["cells"]
+                               if r["study"] == "main")["threshold_ms"])
+
+    def test_threshold_interval_uses_calibration_order_statistics(self):
+        result = calibration_threshold([i / 1000 for i in range(1, 101)], 100, 100)
+        self.assertAlmostEqual(result["threshold"], .09505)
+        self.assertAlmostEqual(result["threshold_ci_lower_ms"], 90)
+        self.assertAlmostEqual(result["threshold_ci_upper_ms"], 100)
+        self.assertIsNone(calibration_threshold([.01], 2, 1))
+
+    def test_failed_fit_is_nonconverged_only_for_a_reported_iteration_cap(self):
+        for status, expected in (
+            ("iteration limit reached", True),
+            ("weighted DDM optimizer failed: Maximum number of iterations has been exceeded.", True),
+            ("observed log likelihood decreased", False),
+        ):
+            record = fit(False, .02)
+            with patch("ddm_project.mixture_experiments._fit_record",
+                       return_value=(SimpleNamespace(status=status), record)):
+                self.assertEqual(bench.fit_record("em", None, None)["nonconverged"], expected)
+
+    def test_staged_designs_and_output_paths(self):
+        outputs = set()
+        for stage, reps in (("initial", 100), ("expanded", 200), ("full", 400),
+                            ("robustness", 0)):
+            config = json.loads((bench.ROOT / f"{stage}_config.json").read_text())
+            bench.validate(config)
+            specs = list(bench.datasets(config))
+            self.assertNotIn(config["output_directory"], outputs)
+            outputs.add(config["output_directory"])
+            expected = {"calibration": 2 * reps, "main": 8 * reps} if reps else {
+                "calibration": 100, "overlap": 20, "misspecified": 20, "equal": 20,
+            }
+            for study in bench.STUDIES:
+                self.assertEqual(sum(spec.study == study for spec in specs), expected.get(study, 0))
+            self.assertEqual(len({spec.key for spec in specs}), len(specs))
+            if not reps:
+                self.assertEqual({spec.n for spec in specs}, {100})
+
+    def test_resume_preserves_finished_methods_and_paired_data(self):
+        config = {**CONFIG, "trial_counts": [100], "calibration_repetitions": 1,
+                  "main_repetitions": 0, "robustness_repetitions": 0}
+        captured = []
+
+        def fake_fit(method, trials, window):
+            captured.append((method, trials.to_csv(index=False)))
+            if method == "mle" and len(captured) == 2:
+                raise KeyboardInterrupt
+            return fit(True, .02)
+
+        with TemporaryDirectory() as tmp, patch.object(bench, "ROOT", Path(tmp)), \
+                patch.object(bench, "fit_record", side_effect=fake_fit), \
+                patch.object(bench, "generate", wraps=bench.generate) as generate, \
+                contextlib.redirect_stdout(io.StringIO()):
+            output = Path(tmp) / "output"
+            with self.assertRaises(KeyboardInterrupt):
+                bench.run(config, output)
+            self.assertEqual([r[1] for r in read_checkpoint(output)[1]], ["ez"])
+            bench.run(config, output)
+            self.assertEqual({r[1] for r in read_checkpoint(output)[1]}, set(bench.METHODS))
+            bench.run(config, output)
+            self.assertEqual([name for name, _ in captured], ["ez", "mle", "mle", "em"])
+            self.assertEqual(len({data for _, data in captured}), 1)
+            self.assertEqual(generate.call_count, 2)
+            with self.assertRaisesRegex(ValueError, "differ"):
+                bench.run({**config, "seed": config["seed"] + 1}, output)
+            manifest, _ = read_checkpoint(output)
+            manifest["source_sha256"]["mle.py"] = "changed"
+            with sqlite3.connect(output / "benchmark.sqlite3") as db:
+                db.execute("UPDATE manifest SET json=?", (json.dumps(manifest, sort_keys=True),))
+            with self.assertRaisesRegex(ValueError, "source"):
+                bench.run(config, output)
+
+
+if __name__ == "__main__":
+    unittest.main()
