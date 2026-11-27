@@ -13,7 +13,9 @@ import sqlite3
 from time import perf_counter
 
 
-METHODS = ("ez", "mle", "em")
+TRIM_CUTOFFS_MS = (200, 250)
+METHODS = ("ez", "mle", "em",
+           *(f"{base}_trim{ms}" for ms in TRIM_CUTOFFS_MS for base in ("ez", "mle")))
 ROBUSTNESS = ("overlap", "misspecified", "equal")
 STUDIES = ("calibration", "main", *ROBUSTNESS)
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,27 +129,65 @@ def generate(config, spec):
     }
 
 
+def split_method(method):
+    """Return (base estimator, trim cutoff in seconds or None)."""
+    base, _, cutoff_ms = method.partition("_trim")
+    return base, int(cutoff_ms) / 1000 if cutoff_ms else None
+
+
+def trim_trials(trials, cutoff_s):
+    """Drop responses faster than the cutoff in both conditions."""
+    return trials.loc[trials["rt_s"] >= cutoff_s].reset_index(drop=True)
+
+
 def fit_record(method, trials, window):
+    from .ddm import CONDITIONS
     from .mixture_experiments import _fit_record
 
-    fit, record = _fit_record(method, trials, window)
+    base, cutoff = split_method(method)
+    removed = None
+    if cutoff is not None:
+        removed = {c: int(((trials["condition"] == c) & (trials["rt_s"] < cutoff)).sum())
+                   for c in CONDITIONS}
+        trials = trim_trials(trials, cutoff)
+    fit, record = _fit_record(base, trials, window)
     record["nonconverged"] = (
-        method != "ez" and not record["success"]
+        base != "ez" and not record["success"]
         and "iteration" in fit.status.lower()
         and ("limit" in fit.status.lower() or "maximum" in fit.status.lower())
     )
-    if method == "ez" and not fit.success:
+    if base == "ez" and not fit.success:
         record["condition_estimates"] = {"speed": asdict(fit.speed), "accuracy": asdict(fit.accuracy)}
-    if method == "mle":
+    if base == "mle":
         record["bounds"] = fit.bounds
+    if removed is not None:
+        record["removed"] = removed
     return record
 
 
-def run(config, output):
+def _store_dataset(db, key, data):
+    previous = db.execute("SELECT json FROM datasets WHERE id=?", (key,)).fetchone()
+    if previous is not None and json.loads(previous[0])["dataset_sha256"] != data["dataset_sha256"]:
+        raise RuntimeError(f"Regenerated dataset differs from checkpoint for {key}")
+    db.execute("INSERT OR IGNORE INTO datasets VALUES (?, ?)",
+               (key, json.dumps(data, allow_nan=False)))
+
+
+def _fit_dataset(config, fields, methods):
+    """Worker: regenerate one dataset and fit the requested methods."""
+    spec = Dataset(**fields)
+    trials, data = generate(config, spec)
+    return spec.key, data, [(method, fit_record(method, trials, data["fitted_window"]))
+                            for method in methods]
+
+
+def run(config, output, *, jobs=1, extend=False):
     # Set before numerical imports when using the CLI.
     for variable in THREAD_LIMITS:
         os.environ[variable] = "1"
 
+    if type(jobs) is not int or jobs < 1:
+        raise ValueError("jobs must be a positive integer")
     validate(config)
     output = Path(output)
     metadata = json.dumps({
@@ -156,7 +196,7 @@ def run(config, output):
         "source_sha256": {
             path.name: sha256(path.read_bytes()).hexdigest()
             for path in Path(__file__).resolve().parent.glob("*.py")
-            if path.name != "benchmark_report.py"
+            if path.name not in ("benchmark_report.py", "dutilh.py")
         },
     }, sort_keys=True, allow_nan=False)
     with (ROOT / ".benchmark.lock").open("a") as lock:
@@ -174,28 +214,50 @@ def run(config, output):
                 CREATE TABLE IF NOT EXISTS fits (
                     dataset TEXT, method TEXT, json TEXT, PRIMARY KEY(dataset, method)
                 );
+                CREATE TABLE IF NOT EXISTS manifest_history (
+                    json TEXT NOT NULL, replaced_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                );
             """)
             stored = db.execute("SELECT json FROM manifest WHERE id=1").fetchone()
             if stored is not None and stored[0] != metadata:
-                raise ValueError("Configuration, source, or numerical versions differ from the checkpoint")
+                without_source = [{k: v for k, v in json.loads(text).items() if k != "source_sha256"}
+                                  for text in (stored[0], metadata)]
+                if not extend or without_source[0] != without_source[1]:
+                    raise ValueError("Configuration, source, or numerical versions differ from the checkpoint")
+                db.execute("INSERT INTO manifest_history (json) VALUES (?)", stored)
+                db.execute("UPDATE manifest SET json=? WHERE id=1", (metadata,))
             db.execute("INSERT OR IGNORE INTO manifest VALUES (1, ?)", (metadata,))
             db.commit()
+            pending = []
             for spec in datasets(config):
                 completed = {row[0] for row in db.execute(
                     "SELECT method FROM fits WHERE dataset=?", (spec.key,)
                 )}
-                if completed == set(METHODS):
-                    continue
+                missing = [method for method in METHODS if method not in completed]
+                if missing:
+                    pending.append((spec, missing))
+            if jobs > 1:
+                from joblib import Parallel, delayed
+
+                from . import benchmark as worker_module
+
+                results = Parallel(n_jobs=jobs, return_as="generator_unordered")(
+                    delayed(worker_module._fit_dataset)(config, asdict(spec), missing)
+                    for spec, missing in pending
+                )
+                for key, data, records in results:
+                    _store_dataset(db, key, data)
+                    for method, record in records:
+                        db.execute("INSERT INTO fits VALUES (?, ?, ?)",
+                                   (key, method, json.dumps(record, allow_nan=False)))
+                        print(f"{key} {method} {record['status']} ({record['seconds']:.2f}s)", flush=True)
+                    db.commit()
+                return
+            for spec, missing in pending:
                 trials, data = generate(config, spec)
-                previous = db.execute("SELECT json FROM datasets WHERE id=?", (spec.key,)).fetchone()
-                if previous is not None and json.loads(previous[0])["dataset_sha256"] != data["dataset_sha256"]:
-                    raise RuntimeError(f"Regenerated dataset differs from checkpoint for {spec.key}")
-                db.execute("INSERT OR IGNORE INTO datasets VALUES (?, ?)",
-                           (spec.key, json.dumps(data, allow_nan=False)))
+                _store_dataset(db, spec.key, data)
                 db.commit()
-                for method in METHODS:
-                    if method in completed:
-                        continue
+                for method in missing:
                     record = fit_record(method, trials, data["fitted_window"])
                     db.execute("INSERT INTO fits VALUES (?, ?, ?)",
                                (spec.key, method, json.dumps(record, allow_nan=False)))
@@ -211,6 +273,11 @@ def main():
                         help="Validate and count datasets without fitting or opening a checkpoint")
     parser.add_argument("--allow-large-run", action="store_true",
                         help="Enable runs above 30 datasets after a separate review")
+    parser.add_argument("--jobs", type=int, default=1,
+                        help="Worker processes; 1 keeps the serial per-fit path")
+    parser.add_argument("--extend", action="store_true",
+                        help="Adopt changed source files on an existing checkpoint and fit only "
+                             "missing methods; the previous manifest is kept in manifest_history")
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     validate(config)
@@ -231,7 +298,7 @@ def main():
         return
     if sum(1 for _ in datasets(config)) > 30 and not args.allow_large_run:
         parser.error("Large benchmark requires a separate review and --allow-large-run")
-    run(config, output)
+    run(config, output, jobs=args.jobs, extend=args.extend)
 
 
 if __name__ == "__main__":

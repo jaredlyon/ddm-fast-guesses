@@ -110,6 +110,7 @@ def summarize(manifest, fits):
                 "nonconvergence_rate": nonconverged / len(pairs) if pairs else None,
                 "bias_t0_ms": float(t0.mean() * 1000) if successes else None,
                 "rmse_t0_ms": float(np.sqrt(np.mean(t0**2)) * 1000) if successes else None,
+                "bias_a": float(a.mean()) if successes else None,
                 "rmse_a": float(np.sqrt(np.mean(a**2))) if successes else None,
                 "threshold_ms": threshold * 1000 if threshold is not None else None,
                 **{key: (calibration.get((n, method)) or {}).get(key) for key in (
@@ -131,7 +132,7 @@ def summarize(manifest, fits):
             continue
         key = cell(row)
         em = successful_by_repetition(groups[(*key, "em")])
-        for comparator in ("ez", "mle"):
+        for comparator in (method for method in METHODS if method != "em"):
             other = successful_by_repetition(groups[(*key, comparator)])
             shared = sorted(em.keys() & other.keys())
             shared_fits = [(em[repetition], other[repetition]) for repetition in shared]
@@ -167,9 +168,15 @@ def successful_by_repetition(pairs):
             for data, fit in pairs if fit["success"]}
 
 
-LABELS = {"ez": "EZ", "mle": "Standard MLE", "em": "Mixture EM"}
-COLORS = {"ez": "#35659b", "mle": "#c05424", "em": "#16816e"}
-MARKERS = {"ez": "o", "mle": "s", "em": "^"}
+LABELS = {"ez": "EZ", "mle": "Standard MLE", "em": "Mixture EM",
+          "ez_trim200": "EZ, trim 200 ms", "mle_trim200": "MLE, trim 200 ms",
+          "ez_trim250": "EZ, trim 250 ms", "mle_trim250": "MLE, trim 250 ms"}
+COLORS = {"ez": "#35659b", "mle": "#c05424", "em": "#16816e",
+          "ez_trim200": "#6f9bd1", "mle_trim200": "#e08a4f",
+          "ez_trim250": "#a8c4e6", "mle_trim250": "#f0b98d"}
+MARKERS = {"ez": "o", "mle": "s", "em": "^",
+           "ez_trim200": "P", "mle_trim200": "D",
+           "ez_trim250": "X", "mle_trim250": "d"}
 
 
 def figure_setup():
@@ -192,7 +199,7 @@ def save(plt, fig, directory, name):
 
 def panels(plt, sizes, title, ylabel, stage_label):
     fig, axes = plt.subplots(1, len(sizes), squeeze=False, sharey=True,
-                             figsize=(max(4.8, 3.1 * len(sizes)), 3.7), layout="constrained")
+                             figsize=(max(6.0, 4.4 * len(sizes)), 3.7), layout="constrained")
     fig.suptitle(f"{title} · {stage_label}" if stage_label else title)
     axes[0, 0].set_ylabel(ylabel)
     for ax, n in zip(axes[0], sizes):
@@ -211,7 +218,7 @@ def error_plot(plt, directory, fits, study, sizes, levels, stage_label):
         ax.axhline(0, color=".45", linewidth=.8)
         failure_counts = defaultdict(int)
         for idx, (rate, delta) in enumerate(levels):
-            for offset, method in zip((-.22, 0, .22), METHODS):
+            for offset, method in zip(np.linspace(-.33, .33, len(METHODS)), METHODS):
                 pairs = [(data, fit) for data, name, fit in fits
                          if name == method and cell(data) == (study, n, rate, 0, delta)]
                 values = errors(pairs, "delta_t0") * 1000
@@ -230,7 +237,7 @@ def error_plot(plt, directory, fits, study, sizes, levels, stage_label):
                                    facecolors="none", edgecolors=COLORS[method],
                                    marker=MARKERS[method], s=30)
                 if len(values) > 1:
-                    ax.hlines(np.median(values), idx + offset - .08, idx + offset + .08,
+                    ax.hlines(np.median(values), idx + offset - .04, idx + offset + .04,
                               color=COLORS[method], lw=2)
         ax.set_xticks(range(len(levels)), [f"{rate:.0%}\n{delta:+g} ms" if delta else f"{rate:.0%}\n0 ms"
                                            for rate, delta in levels])
@@ -257,7 +264,7 @@ def detection_plot(plt, directory, summary, delta, sizes, rates, stage_label):
         if delta == 0:
             ax.axhline(.05, color=".45", linestyle=":", linewidth=1)
         for idx, rate in enumerate(rates):
-            for offset, method in zip((-.19, 0, .19), METHODS):
+            for offset, method in zip(np.linspace(-.3, .3, len(METHODS)), METHODS):
                 info = lookup.get((n, rate, method))
                 if info:
                     p = info["rate"]

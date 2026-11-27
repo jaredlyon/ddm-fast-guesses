@@ -8,6 +8,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import joblib
+import pandas as pd
+
 from ddm_project import benchmark as bench
 from ddm_project.benchmark_report import calibration_threshold, proportion, read_checkpoint, summarize
 
@@ -57,11 +60,12 @@ class BenchmarkTests(unittest.TestCase):
                 records.append((data, method, fit(okay, estimate, nonconverged=not okay)))
         report = summarize({"config": CONFIG}, records)
         thresholds = [r["threshold_ms"] for r in report["cells"] if r["study"] == "calibration"]
-        self.assertEqual(len(set(thresholds)), 6)
+        self.assertEqual(len(set(thresholds)), 2 * len(bench.METHODS))
         self.assertAlmostEqual(thresholds[0], 21.45)
         row = next(r for r in report["cells"] if r["study"] == "main")
         self.assertAlmostEqual(row["bias_t0_ms"], 110)
         self.assertAlmostEqual(row["rmse_a"], .1)
+        self.assertAlmostEqual(row["bias_a"], .1)
         self.assertEqual(row["detection"]["hits"], 1)
         self.assertEqual(row["detection_kind"], "false_positive_rate")
         self.assertEqual(row["calibration_successful"], 2)
@@ -80,7 +84,7 @@ class BenchmarkTests(unittest.TestCase):
         self.assertAlmostEqual(paired["mean_change_absolute_t0_error_ms"], 40)
         self.assertEqual(paired["detection_rate_change"], 0)
         self.assertIsNone(proportion(0, 0))
-        self.assertIsNone(next(r for r in summarize({"config": CONFIG}, records[3:])["cells"]
+        self.assertIsNone(next(r for r in summarize({"config": CONFIG}, records[len(bench.METHODS):])["cells"]
                                if r["study"] == "main")["threshold_ms"])
 
     def test_threshold_interval_uses_calibration_order_statistics(self):
@@ -141,7 +145,7 @@ class BenchmarkTests(unittest.TestCase):
             bench.run(config, output)
             self.assertEqual({r[1] for r in read_checkpoint(output)[1]}, set(bench.METHODS))
             bench.run(config, output)
-            self.assertEqual([name for name, _ in captured], ["ez", "mle", "mle", "em"])
+            self.assertEqual([name for name, _ in captured], ["ez", "mle", *bench.METHODS[1:]])
             self.assertEqual(len({data for _, data in captured}), 1)
             self.assertEqual(generate.call_count, 2)
             with self.assertRaisesRegex(ValueError, "differ"):
@@ -152,6 +156,48 @@ class BenchmarkTests(unittest.TestCase):
                 db.execute("UPDATE manifest SET json=?", (json.dumps(manifest, sort_keys=True),))
             with self.assertRaisesRegex(ValueError, "source"):
                 bench.run(config, output)
+            bench.run(config, output, extend=True)
+            with sqlite3.connect(output / "benchmark.sqlite3") as db:
+                self.assertEqual(db.execute("SELECT count(*) FROM manifest_history").fetchone()[0], 1)
+            with self.assertRaisesRegex(ValueError, "differ"):
+                bench.run({**config, "seed": config["seed"] + 1}, output, extend=True)
+
+    def test_trimmed_method_drops_fast_trials_then_fits_base(self):
+        trials = pd.DataFrame({"condition": ["speed"] * 3 + ["accuracy"] * 3,
+                               "rt_s": [0.20, 0.25, 0.31] * 2, "choice": [1, 0, 1] * 2})
+        with patch("ddm_project.mixture_experiments._fit_record",
+                   return_value=(SimpleNamespace(status="ok", bounds=()), fit(True, .02))) as mock:
+            record = bench.fit_record("mle_trim250", trials, None)
+        method, used, _ = mock.call_args.args
+        self.assertEqual(method, "mle")
+        self.assertEqual((len(used), used["rt_s"].min()), (4, 0.25))
+        self.assertEqual(record["removed"], {"speed": 1, "accuracy": 1})
+
+    def test_parallel_run_fills_every_method_once(self):
+        config = {**CONFIG, "trial_counts": [100], "calibration_repetitions": 2,
+                  "main_repetitions": 0, "robustness_repetitions": 0}
+        calls = []
+
+        def fake_fit(method, trials, window):
+            calls.append(method)
+            return fit(True, .02)
+
+        with TemporaryDirectory() as tmp, patch.object(bench, "ROOT", Path(tmp)), \
+                patch.object(bench, "fit_record", side_effect=fake_fit), \
+                joblib.parallel_config(backend="threading"), \
+                contextlib.redirect_stdout(io.StringIO()):
+            output = Path(tmp) / "output"
+            bench.run(config, output, jobs=2)
+            bench.run(config, output, jobs=2)
+            rows = [(data["repetition"], method) for data, method, _ in read_checkpoint(output)[1]]
+        self.assertEqual(sorted(rows), sorted((r, m) for r in range(2) for m in bench.METHODS))
+        self.assertEqual(len(calls), 2 * len(bench.METHODS))
+
+    def test_trim_at_250_rescues_standard_mle(self):
+        trials, _ = bench.generate(CONFIG, bench.Dataset("main", 100, .05, 0, 0, 0))
+        self.assertLess(bench.fit_record("mle", trials, None)["estimates"]["t0_speed"], 0.25)
+        trimmed = bench.fit_record("mle_trim250", trials, None)["estimates"]["t0_speed"]
+        self.assertAlmostEqual(trimmed, 0.300, delta=0.04)
 
 
 if __name__ == "__main__":
