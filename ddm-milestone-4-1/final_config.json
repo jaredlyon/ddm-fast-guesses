@@ -1,0 +1,18 @@
+{
+  "seed": 27504,
+  "trial_counts": [100, 400],
+  "speed_rates": [0.0, 0.05],
+  "delta_t0_ms": [0, 40],
+  "parameters": {
+    "drift": 1.5, "a_speed": 1.0, "a_accuracy": 1.45,
+    "t0_speed": 0.3
+  },
+  "fast_window": [0.15, 0.25],
+  "overlap_window": [0.33, 0.50],
+  "misspecified_window": [0.17, 0.27],
+  "robustness_rate": 0.05,
+  "robustness_trial_counts": [100, 400],
+  "calibration_repetitions": 400,
+  "main_repetitions": 400,
+  "robustness_repetitions": 100
+}

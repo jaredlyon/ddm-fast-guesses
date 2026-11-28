@@ -1,0 +1,5 @@
+lognormal 0 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
+lognormal 0 mle 21.29 Optimization terminated successfully.
+lognormal 0 mle_trim250 16.77 Optimization terminated successfully.
+lognormal 0 fixed_common 86.74 converged
+lognormal 0 adaptive_direct 42.22 Optimization terminated successfully.
