@@ -191,8 +191,8 @@ class BenchmarkTests(unittest.TestCase):
                                                           "seconds": 1, "estimates": estimates}
 
         with patch("ddm_project.mixture_experiments._fit_record", side_effect=fake):
-            record = bench.fit_record("em_freev", trials, (.15, .25))
-        self.assertEqual([method for method, _ in seen], ["em", "em"])
+            record = bench.fit_record("mle_freev", trials, None)
+        self.assertEqual([method for method, _ in seen], ["mle", "mle"])
         for (_, doubled), condition in zip(seen, ("speed", "accuracy")):
             source = sorted(trials.loc[trials.condition == condition, "rt_s"])
             for slot in ("speed", "accuracy"):
@@ -201,6 +201,27 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual((e["drift_speed"], e["drift_accuracy"], e["pi_accuracy"]), (1.0, 2.0, .02))
         self.assertAlmostEqual(e["delta_t0"], .1)
         self.assertEqual((record["success"], record["seconds"]), (True, 2))
+
+    def test_free_drift_em_starts_both_slots_at_the_condition_boundary(self):
+        trials = pd.DataFrame({"condition": ["speed"] * 3 + ["accuracy"] * 3,
+                               "rt_s": [0.40, 0.50, 0.60] * 2, "choice": [1, 0, 1] * 2})
+        boundaries = []
+
+        def fake_em(doubled, window, *, starts):
+            boundaries.append({(p.a_speed, p.a_accuracy) for p, _ in starts})
+            return SimpleNamespace(success=False, status="test", log_likelihood=float("-inf"),
+                                   attempts=(), parameters=None)
+
+        with patch("ddm_project.mixture.fit_em", side_effect=fake_em):
+            bench.fit_record("em_freev", trials, (.15, .25))
+        self.assertEqual(boundaries, [{(1.0, 1.0)}, {(1.45, 1.45)}])
+
+    def test_free_drift_em_fits_accuracy_data_that_default_starts_could_not(self):
+        config = json.loads((bench.ROOT / "initial_config.json").read_text())
+        trials, data = bench.generate(config, bench.Dataset("main", 100, 0.0, 0, 0, 47))
+        record = bench.fit_record("em_freev", trials, data["fitted_window"])
+        self.assertEqual(record["status"], {"speed": "converged", "accuracy": "converged"})
+        self.assertAlmostEqual(record["estimates"]["a_accuracy"], 1.487, delta=.01)
 
     def test_trimmed_method_drops_fast_trials_then_fits_base(self):
         trials = pd.DataFrame({"condition": ["speed"] * 3 + ["accuracy"] * 3,

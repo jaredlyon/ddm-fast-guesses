@@ -148,6 +148,41 @@ def trim_trials(trials, cutoff_s):
     return trials.loc[trials["rt_s"] >= cutoff_s].reset_index(drop=True)
 
 
+# EM's built-in starting boundary for each condition's slot (mixture._starts).
+START_SEPARATION = {"speed": 1.0, "accuracy": 1.45}
+
+
+def _matched_start_em_record(doubled, window, condition):
+    """Mixture EM on a doubled table, starting both slots at the condition's own boundary.
+
+    EM's default starts put the speed boundary in the speed slot; with accuracy trials copied
+    there, a slow response can have zero density at every start ("no finite EM start").
+    """
+    from dataclasses import asdict, replace
+    from time import perf_counter
+
+    import numpy as np
+
+    from .ddm import SolverSettings
+    from .mixture import MixtureLikelihood, _bounds, _starts, fit_em
+    from .mixture_experiments import _record, _values
+    from .mle import DEFAULT_BOUNDS
+
+    start = perf_counter()
+    a = START_SEPARATION[condition]
+    model = MixtureLikelihood(doubled, window, SolverSettings())
+    starts = [(replace(params, a_speed=a, a_accuracy=a), rates)
+              for params, rates in _starts(model, _bounds(DEFAULT_BOUNDS))]
+    fit = fit_em(doubled, window, starts=starts)
+    record = _record(fit.success, fit.status, perf_counter() - start, _values(fit, "em"))
+    record["log_likelihood"] = fit.log_likelihood if np.isfinite(fit.log_likelihood) else None
+    record["attempts"] = [asdict(attempt) for attempt in fit.attempts]
+    for attempt in record["attempts"]:
+        if "log_likelihood" in attempt and not np.isfinite(attempt["log_likelihood"]):
+            attempt["log_likelihood"] = None
+    return fit, record
+
+
 def _free_drift_record(base, trials, window):
     """Fit drift, boundary, t0 (and guess rate) separately in each condition.
 
@@ -165,7 +200,8 @@ def _free_drift_record(base, trials, window):
     for condition in CONDITIONS:
         rows = trials.loc[trials["condition"] == condition, ["rt_s", "choice"]]
         doubled = pd.concat([rows.assign(condition=slot) for slot in CONDITIONS], ignore_index=True)
-        fit, part = _fit_record(base, doubled, window)
+        fit, part = (_matched_start_em_record(doubled, window, condition) if base == "em"
+                     else _fit_record(base, doubled, window))
         status = fit.status.lower()
         record["success"] &= part["success"]
         record["nonconverged"] |= (not part["success"] and "iteration" in status

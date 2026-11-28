@@ -7,7 +7,7 @@
 | Method | What it does |
 |---|---|
 | `ez_trim200`, `mle_trim200`, `ez_trim250`, `mle_trim250` | Drop every response faster than 200 or 250 ms in both conditions, then fit EZ or standard MLE |
-| `mle_freev`, `em_freev` | Drift, boundary and t₀ (and guess rate) free in each condition. The conditions then share no parameter, so each condition is fitted alone by copying its trials into both slots of the existing shared-drift estimator |
+| `mle_freev`, `em_freev` | Drift, boundary and t₀ (and guess rate) free in each condition. The conditions then share no parameter, so each condition is fitted alone by copying its trials into both slots of the existing shared-drift estimator. `em_freev` starts both slots at the boundary EM uses for that condition (1.0 for speed data, 1.45 for accuracy data) |
 | Dutilh only: `em` | Mixture EM with the 150–250 ms window; responses under 150 ms dropped as anticipations |
 | Dutilh only: `em_wide`, `em_wide_freev` | Mixture EM with a 1–300 ms window on all trials |
 
@@ -47,9 +47,9 @@ Trimming must either leave guesses in or cut genuine responses, and a 250 ms cut
 
 ## 3. Free drift changes nothing in the simulation
 
-The simulation generates one shared drift. Free-drift MLE and EM track their shared-drift versions closely in every cell (e.g. main, n = 400, 5% guesses, 0 ms: EM −0.7 vs free-drift EM −0.5 ms; MLE +175.1 vs +174.0 ms), with almost the same thresholds (EM 15.0 vs 15.2 ms at n = 400).
+The simulation generates one shared drift. Free-drift MLE and EM track their shared-drift versions closely in every cell (e.g. main, n = 400, 5% guesses, 0 ms: EM −0.73 vs free-drift EM −0.71 ms; MLE +175.1 vs +174.0 ms), with almost the same thresholds (EM 15.0 vs 15.1 ms at n = 400). All 1,400 free-drift EM fits succeeded.
 
-**Known defect in `em_freev`: 22 of 1,400 simulation fits failed.** 18 are "no finite EM start" in the accuracy condition. EM's built-in starting values give the first slot the speed boundary (1.0), and the copy trick puts accuracy trials in that slot too, so for some datasets a slow accuracy response has zero density at every start. The other 4 are iteration-limit failures. The fix is condition-matched starting values (1.0 for speed data, 1.45 for accuracy data in both slots), which needs a rerun of every `em_freev` fit so they all come from one code version. That rerun hasn't been done. Summaries use successful fits only.
+**Starting values.** The first version of `em_freev` used EM's default starts, which put the speed boundary (1.0) in the slot that also held the copied accuracy trials. For 22 of 1,400 simulation fits and 43 of 200 null fits, a slow accuracy response then had zero density at every start ("no finite EM start"), or the fit hit the iteration limit. Starting both slots at the condition's own boundary fixed all of them. Every `em_freev` and `em_wide_freev` fit, and the whole null simulation, was rerun with the fixed code. Changing the starts sometimes moves EM to a different local optimum. On the real data, the speed-condition log-likelihood got worse for participants 13 (−9.7) and 18 (−3.7) and better for participant 6 (+10.2); no participant's Δt₀ moved more than 0.8 ms. Simulation fits moved by at most 0.01 in log-likelihood.
 
 ## 4. Dutilh et al. (2019) data
 
@@ -74,15 +74,15 @@ Each participant was simulated 10 times from their own free-drift, wide-window E
 
 | Method | Null mean Δt₀ (ms) | Real mean Δt₀ (ms) | Real − null |
 |---|---:|---:|---:|
-| EZ | +10.0 | +27.2 | +17 |
-| Standard MLE | +176.0 | +126.2 | −50 |
-| MLE, trim 250 | +24.1 | +83.4 | +59 |
-| EM, 1–300 ms | +4.4 | +73.7 | +69 |
-| EM 1–300 ms, free drift | +3.7 | +68.3 | +65 |
+| EZ | +9.8 | +27.2 | +17 |
+| Standard MLE | +176.9 | +126.2 | −51 |
+| MLE, trim 250 | +24.0 | +83.4 | +59 |
+| EM, 1–300 ms | +4.3 | +73.7 | +69 |
+| EM 1–300 ms, free drift | +3.1 | +72.3 | +69 |
 
 - **The ~+70 ms that wide-window EM finds on real data is not an artifact of fast guesses or of drift differences between conditions:** with both of those present and no true difference, the same estimator returns +4 ms. Either there is a real t₀ difference in these data, or some other misspecification shared by all likelihood fits (the model has no across-trial variability, and its RT quantile fit is clearly worse than EZ's). This simulation can't separate those two explanations.
 - Standard MLE is worse on the null than on the real data because uniform 1–300 ms guesses include some responses faster than any in the real data. The null's guess distribution is the fitted model's, not the real one, which also favours `em_wide` (correctly specified by construction).
-- `em_wide_freev` failed on 43 of 200 null fits (all 10 for participant 11), from the same starting-value defect as above. Its row covers 19 participants.
+- 3 of 2,000 null fits failed, all on one dataset (participant 11, repetition 8): Haesung's `em` and `em_wide`, plus the speed half of `em_wide_freev`, all with "no finite EM start". That's a limit of EM's starting values on that dataset, not of the free-drift code.
 
 ## Claims that hold and claims that don't
 
