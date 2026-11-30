@@ -2,7 +2,7 @@
 
 Can a few fast guesses under speed instructions make a drift-diffusion model (DDM) report a difference in non-decision time (Δt₀ = accuracy − speed) when there is none? Does a model with an explicit guess component fix it, and does a plain RT cutoff do just as well? We test this on simulated data with known parameters and on the trial-level data of Dutilh et al. (2019).
 
-Course project for DATA 275P (Fall 2026) by Leo Zheng, Wonjae Lee, Jichuan Wu, Jared Lyon and Haesung Becker.
+Course project for DATA 275P (Fall 2026) by Leo Zheng, Wonjae Lee, Jichuan Wu, [Jared Lyon](https://github.com/jaredlyon) and [Haesung Becker](https://github.com/snedpie).
 
 > **Status:** course project in progress. Results and the report are drafts and may change.
 
