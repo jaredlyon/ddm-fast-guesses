@@ -1,6 +1,6 @@
-# Findings: RT trimming, overlapping guesses, free drift, and the Dutilh data
+# Findings: RT trimming, overlapping guesses, free drift, robustness, and the Dutilh data
 
-Δt₀ is accuracy minus speed non-decision time. Detection thresholds are each method's 95th percentile of |Δt₀| on the clean null calibration datasets (Haesung's procedure). All numbers come from `benchmark_initial/summary.csv`, `benchmark_robustness/summary.csv`, `dutilh_results/summary.csv` and `dutilh_null/null_summary.csv`.
+Δt₀ is accuracy minus speed non-decision time. Detection thresholds are each method's 95th percentile of |Δt₀| on the clean null calibration datasets (Haesung's procedure). All numbers come from `benchmark_initial/summary.csv`, `benchmark_robustness/summary.csv`, `dutilh_results/summary.csv`, `dutilh_null/null_summary.csv` and `dutilh_var_null/null_summary.csv`. A methods-and-results draft with final figures and tables is in `report/REPORT_DRAFT.md`.
 
 ## Methods added
 
@@ -10,6 +10,8 @@
 | `mle_freev`, `em_freev` | Drift, boundary and t₀ (and guess rate) free in each condition. The conditions then share no parameter, so each condition is fitted alone by copying its trials into both slots of the existing shared-drift estimator. `em_freev` starts both slots at the boundary EM uses for that condition (1.0 for speed data, 1.45 for accuracy data) |
 | Dutilh only: `em` | Mixture EM with the 150–250 ms window; responses under 150 ms dropped as anticipations |
 | Dutilh only: `em_wide`, `em_wide_freev` | Mixture EM with a 1–300 ms window on all trials |
+| Dutilh only: `mix_wide` | The `em_wide` model (shared drift, 1–300 ms uniform guesses), fitted by maximizing the observed likelihood directly with bounded Powell instead of EM |
+| Dutilh only: `mle_var`, `mix_wide_var` | Standard MLE and `mix_wide` with across-trial variability added: normal drift variability sv (shared; closed-form density) and uniform non-decision variability st0 (shared). `t0_<condition>` is then the lower edge of t₀, so Δt₀ is the difference in mean t₀ |
 
 ## 1. Haesung's design: trimming at 250 ms equals EM
 
@@ -100,13 +102,44 @@ Each participant was simulated 10 times from their own free-drift, wide-window E
 - Standard MLE is worse on the null than on the real data because uniform 1–300 ms guesses include some responses faster than any in the real data. The null's guess distribution is the fitted model's, not the real one, which also favours `em_wide` (correctly specified by construction).
 - 3 of 2,000 null fits failed, all on one dataset (participant 11, repetition 8): Haesung's `em` and `em_wide`, plus the speed half of `em_wide_freev`, all with "no finite EM start". That's a limit of EM's starting values on that dataset, not of the free-drift code.
 
+## 7. Across-trial variability on the Dutilh data
+
+All 60 new fits succeeded. The old 10 methods' rows in every output file are unchanged. Participant 6's `sv` sits on its 3.0 bound in both variability fits.
+
+| Method | Mean Δt₀ (ms) | 95% CI | Δt₀ > 0 | Correct-RT quantile error (ms) | Error-RT quantile error (ms) |
+|---|---:|---|---:|---:|---:|
+| EZ | +27.2 | −8 to +62 | 14/20 | 28 | 80 |
+| EM, 1–300 ms | +73.7 | +47 to +101 | 20/20 | 56 | 72 |
+| Same mixture, direct likelihood (`mix_wide`) | +54.9 | +29 to +81 | 19/20 | 51 | 72 |
+| MLE + sv + st0 | +87.4 | +59 to +116 | 19/20 | 26 | 51 |
+| Mixture + sv + st0 (`mix_wide_var`) | +57.2 | +34 to +81 | 18/20 | **22** | **49** |
+
+- **EM stops short of the maximum likelihood on the real data.** `mix_wide` is the same likelihood as `em_wide`; Haesung's `MixtureLikelihood` gives identical values at both fits. Yet direct maximization finds a higher likelihood for 15 of 20 participants, by 1.1 to 22.1 log-likelihood units, and it is tied for the other 5. In 14 of those 15, EM's speed t₀ is lower, by 7 to 73 ms. For participant 20, EM ends with no guesses and t₀ 233 ms (+72.4 ms Δt₀); the direct fit finds 6.4% guesses and t₀ 289 ms (+15.7 ms). The mean drops from +73.7 to +54.9 ms. Haesung's Milestone 4.1 found the same thing on his pilot: EM's weighted M-step keeps t₀ below any early trial with positive DDM weight. I haven't refitted the simulations with the direct fitter. There, EM matched the 250 ms trim to within 0.03 ms in the separated design and gave +4.3 ms on the calibrated null, so any shortfall there is small.
+- **Across-trial variability fixes the RT fit but not Δt₀.** Adding sv and st0 raises the mixture's log-likelihood by a median of 75 units for 2 extra parameters (19 of 20 participants gain more than 3 units). The correct-RT quantile error falls from 51 to 22 ms, now better than EZ, and the error-RT quantile error falls from 72 to 49 ms. The median fit has sv 0.67 and st0 229 ms. The mean Δt₀ barely moves (+54.9 → +57.2 ms) and its interval still excludes 0. Missing sv/st0 doesn't explain the residual Δt₀.
+- **Variability also shrinks standard MLE's Δt₀** (+126.2 → +87.4 ms), although `mle_var` still caps each lower t₀ edge below that condition's fastest response.
+
+**Null simulation from the variability fits.** Each participant was simulated 5 times from their own `mix_wide_var` fit, with the two lower t₀ edges set to their average and guesses at the fitted rates. All 300 fits succeeded.
+
+| Method | Null mean Δt₀ (ms) | 95% CI | Real mean Δt₀ (ms) | Real − null |
+|---|---:|---|---:|---:|
+| EM, 1–300 ms | +18.5 | +11 to +26 | +73.7 | +55 |
+| Mixture, direct likelihood | +15.3 | +8 to +23 | +54.9 | +40 |
+| Mixture + sv + st0 | **−1.4** | −4 to +2 | +57.2 | **+59** |
+
+- **Missing variability does create a spurious Δt₀, but only about +15 to +19 ms.** When the data have sv and st0 and no true difference, the no-variability mixture reports +15.3 ms (direct fit) or +18.5 ms (EM).
+- **The variability mixture is unbiased on its own null (−1.4 ms) but finds +57.2 ms on the real data.** That leaves about +59 ms that neither fast guesses, unequal drifts, nor missing sv/st0 can produce. This is the strongest evidence so far for a real speed–accuracy difference in non-decision time in these data. It is still conditional on this model family: shared sv and st0, no starting-point variability, fixed boundaries, and uniform guesses.
+- EM also stops short on the simulated data: direct maximization beats it by more than 1 unit on 22 of 100 null datasets (up to 32.9).
+- 3 of the 100 null `mix_wide_var` fits put sv on its 3.0 bound.
+
 ## Claims that hold and claims that don't
 
 - Holds: standard MLE with the fastest-RT cap is badly biased by a few fast guesses, in simulation and in real data.
 - Holds: trimming at 250 ms fixes it only when the guesses stay faster than every genuine response. When guesses overlap genuine responses, EM keeps nominal error rates and trimming doesn't.
 - Holds: when EM's assumed window misses some guesses, EM fails like standard MLE (+97 ms, 50% false positives) and a 250 ms trim doesn't (+7.5 ms, 10%). Neither method wins everywhere; each needs its cutoff or window to cover the guesses.
 - Doesn't hold: "EM beats standard trimming" from Haesung's original design alone.
-- Doesn't hold: "the Dutilh t₀ difference is a fast-guess artifact". After modeling the guesses, a difference of about +70 ms remains, and the null simulation says guesses and free drifts don't produce it.
+- Doesn't hold: "the Dutilh t₀ difference is a fast-guess artifact". After modeling the guesses, a difference remains: +55 ms with the properly maximized mixture, +57 ms with across-trial variability added. The two null simulations say guesses and free drifts don't produce it. Missing sv/st0 produces only +15 to +19 ms of it, and the variability mixture is unbiased on its own null.
+- Correction: the ~+70 ms figure for EM was partly an EM optimization shortfall. The fixed-window mixture's maximum-likelihood Δt₀ on Dutilh is +55 ms.
+- Holds, with caveats: a real speed–accuracy difference in mean non-decision time of roughly +57 ms (95% CI +34 to +81) in the Dutilh hard unbiased trials, under the sv + st0 + uniform-guess DDM.
 
 ## Reproduce
 
@@ -118,4 +151,6 @@ python -B -m ddm_project.benchmark_report benchmark_robustness
 python -B -m ddm_project.benchmark_report benchmark_initial
 python -B -m ddm_project.dutilh --jobs 12
 python -B -m ddm_project.dutilh --jobs 12 --null-repetitions 10
+python -B -m ddm_project.dutilh --jobs 12 --var-null-repetitions 5
+python -B report/make_figures.py
 ```
