@@ -1,6 +1,6 @@
 # Findings: RT trimming, overlapping guesses, free drift, and the Dutilh data
 
-Δt₀ is accuracy minus speed non-decision time. Detection thresholds are each method's 95th percentile of |Δt₀| on the clean null calibration datasets (Haesung's procedure). All numbers come from `benchmark_initial/summary.csv`, `dutilh_results/summary.csv` and `dutilh_null/null_summary.csv`.
+Δt₀ is accuracy minus speed non-decision time. Detection thresholds are each method's 95th percentile of |Δt₀| on the clean null calibration datasets (Haesung's procedure). All numbers come from `benchmark_initial/summary.csv`, `benchmark_robustness/summary.csv`, `dutilh_results/summary.csv` and `dutilh_null/null_summary.csv`.
 
 ## Methods added
 
@@ -26,7 +26,7 @@ With 5% guesses at 150–250 ms in the speed condition and a true Δt₀ of 0:
 | 400 | MLE, trim 250 | −0.7 | 5% |
 | 400 | Mixture EM | −0.7 | 5% |
 
-Every simulated guess is under 250 ms and every genuine response is over 300 ms, so a 250 ms cutoff removes exactly the guesses. MLE trimmed at 250 ms matches EM to within 0.01 ms of bias in every cell, including power at +40 ms (81% at n = 100, 100% at n = 400). **This design cannot show EM beating a conventional trim.** The 10% false-positive rate at n = 100 is shared by trimming, so it reflects the threshold and the 100 repetitions, not EM.
+Every simulated guess is under 250 ms and every genuine response is over 300 ms, so a 250 ms cutoff removes exactly the guesses. MLE trimmed at 250 ms matches EM to within 0.03 ms of bias in every cell, with identical detection counts, including power at +40 ms (81% at n = 100, 100% at n = 400). **This design cannot show EM beating a conventional trim.** The 10% false-positive rate at n = 100 is shared by trimming, so it reflects the threshold and the 100 repetitions, not EM.
 
 ## 2. Overlapping guesses (150–350 ms): EM beats trimming
 
@@ -51,7 +51,23 @@ The simulation generates one shared drift. Free-drift MLE and EM track their sha
 
 **Starting values.** The first version of `em_freev` used EM's default starts, which put the speed boundary (1.0) in the slot that also held the copied accuracy trials. For 22 of 1,400 simulation fits and 43 of 200 null fits, a slow accuracy response then had zero density at every start ("no finite EM start"), or the fit hit the iteration limit. Starting both slots at the condition's own boundary fixed all of them. Every `em_freev` and `em_wide_freev` fit, and the whole null simulation, was rerun with the fixed code. Changing the starts sometimes moves EM to a different local optimum. On the real data, the speed-condition log-likelihood got worse for participants 13 (−9.7) and 18 (−3.7) and better for participant 6 (+10.2); no participant's Δt₀ moved more than 0.8 ms. Simulation fits moved by at most 0.01 in log-likelihood.
 
-## 4. Dutilh et al. (2019) data
+## 4. Haesung's robustness study, with the trimmed and free-drift methods added
+
+Haesung's finished robustness run (160 datasets, n = 100 per condition, its own 100 clean calibration datasets, 10 repetitions per cell) was imported unchanged and extended in place with the six methods above. All 960 new fits succeeded; his 480 original fits and all 160 datasets are byte-identical to the imported commit. With 10 repetitions per cell, rate intervals are wide (Wilson 95% for 1/10 is 2–40%), so only large differences count.
+
+| Scenario (5% guesses, true Δt₀ = 0) | Standard MLE | MLE, trim 250 | Mixture EM |
+|---|---:|---:|---:|
+| Guesses 150–250 ms, EM told 170–270 ms (misspecified window) | +166.7 ms, 100% | **+7.5 ms, 10%** | +97.5 ms, 50% |
+| Guesses 150–250 ms in both conditions (equal contamination) | −33.7 ms, 60% | −2.3 ms, 0% | −2.3 ms, 0% |
+| Guesses 330–500 ms (inside the genuine RT range) | +1.6 ms, 10% | +1.6 ms, 10% | +11.5 ms, 20% |
+
+Each entry is bias and false-positive rate.
+
+- **Misspecified window: trimming beats EM.** Guesses between 150 and 170 ms fall outside EM's assumed window, so EM has to give them to the DDM and t₀ collapses as it does for standard MLE. A 250 ms trim still removes every guess. At +40 ms, trim250 keeps 80% power (bias +1.8 ms); EM detects 100% only because its bias is +110 ms. Free-drift EM is the same (+97.2 ms, 50%). EM is only as good as its assumed window.
+- **Equal contamination: trim250 ≡ EM again** (−2.3 ms, 0% at Δ0; 80% power at +40). Standard MLE is now biased negative: the guesses pull both conditions' t₀ down, and the accuracy one further.
+- **Guesses at 330–500 ms: nothing to trim, and little to fix.** These guesses sit inside the genuine RT range, so every trim equals plain MLE, and MLE is barely biased. EM with the correct 330–500 ms window does slightly worse (+11.5 vs +1.6 ms; 20% vs 10% false positives, intervals overlapping).
+
+## 5. Dutilh et al. (2019) data
 
 Hard, unbiased trials; 20 participants; 200 fits, 0 failures, none at a parameter bound.
 
@@ -68,7 +84,7 @@ Hard, unbiased trials; 20 participants; 200 fits, 0 failures, none at a paramete
 - **Fast guesses inflate standard MLE on real data.** MLE minus wide-window EM correlates with each participant's count of speed responses under 250 ms (Spearman ρ = 0.70, p = 0.0006). Participant 3 (69 such responses): MLE +186, EM +24, MLE trimmed at 250 −5 ms.
 - **Freeing the drift barely moves anything** (MLE 126 → 125, wide EM 74 → 72 ms), so the shared-drift assumption doesn't explain the likelihood methods' positive Δt₀.
 
-## 5. Null simulation calibrated to each participant
+## 6. Null simulation calibrated to each participant
 
 Each participant was simulated 10 times from their own free-drift, wide-window EM fit, with t₀ set equal across conditions (a true null) and guesses at their fitted rates, uniform over 1–300 ms.
 
@@ -88,6 +104,7 @@ Each participant was simulated 10 times from their own free-drift, wide-window E
 
 - Holds: standard MLE with the fastest-RT cap is badly biased by a few fast guesses, in simulation and in real data.
 - Holds: trimming at 250 ms fixes it only when the guesses stay faster than every genuine response. When guesses overlap genuine responses, EM keeps nominal error rates and trimming doesn't.
+- Holds: when EM's assumed window misses some guesses, EM fails like standard MLE (+97 ms, 50% false positives) and a 250 ms trim doesn't (+7.5 ms, 10%). Neither method wins everywhere; each needs its cutoff or window to cover the guesses.
 - Doesn't hold: "EM beats standard trimming" from Haesung's original design alone.
 - Doesn't hold: "the Dutilh t₀ difference is a fast-guess artifact". After modeling the guesses, a difference of about +70 ms remains, and the null simulation says guesses and free drifts don't produce it.
 
@@ -96,6 +113,8 @@ Each participant was simulated 10 times from their own free-drift, wide-window E
 ```
 cd /srv/project/ddm-milestone-3
 python -B -m ddm_project.benchmark initial_config.json --allow-large-run --extend --jobs 12
+python -B -m ddm_project.benchmark robustness_config.json --allow-large-run --extend --jobs 12
+python -B -m ddm_project.benchmark_report benchmark_robustness
 python -B -m ddm_project.benchmark_report benchmark_initial
 python -B -m ddm_project.dutilh --jobs 12
 python -B -m ddm_project.dutilh --jobs 12 --null-repetitions 10
