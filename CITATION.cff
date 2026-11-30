@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Fast guesses and non-decision time in the drift-diffusion model"
+abstract: "Simulation benchmark (EZ, maximum likelihood, RT trimming, fixed-window mixture EM) testing whether fast guesses under speed instructions make a drift-diffusion model report a spurious non-decision-time difference, with a reanalysis of the Dutilh et al. (2019) trial-level data. Course project for DATA 275P, Fall 2026."
+authors:
+  - given-names: Leo
+    family-names: Zheng
+  - given-names: Wonjae
+    family-names: Lee
+  - given-names: Jichuan
+    family-names: Wu
+  - given-names: Jared
+    family-names: Lyon
+    alias: jaredlyon
+  - given-names: Haesung
+    family-names: Becker
+    alias: snedpie
+repository-code: "https://github.com/jaredlyon/ddm-fast-guesses"
+license: MIT
+keywords:
+  - drift-diffusion model
+  - response times
+  - mixture model
+  - cognitive modeling
