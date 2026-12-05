@@ -1,0 +1,1743 @@
+{
+  "identity": {
+    "config": "9840a71b56ee5473767e398d0b2cc81d322e5318e2e564780256062541c1c577",
+    "source": "c756c6ca9bbf6c252ab382bcee1d890c7bbe53935064547d847fd3ab676f80b3",
+    "environment": "501e6e2f90fe5f57b6e77e643f6d6674b305d134d7248d13762e7806eaf79b10",
+    "dataset": "6f8372a39216c37a30c0b19d385c4bbfdf2ae9180d0b83d9f2cb01773a2c6093",
+    "reused_fit": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "provenance": {
+    "source": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "adaptive_mixture.py": "86483655f99502f8701d32e8651cdda1025dee7137cface56ad360b0b0917d9a",
+      "adaptive_optimization.py": "a3e9138e55149045450b06dfd5d6f7cccb9877bee271b484845e0ca68934d34b",
+      "adaptive_pilot.py": "adb296ced1f1532fa2bcb381c193b6a424720def15c80d8b5f0fcfdf09c224b1",
+      "adaptive_report.py": "61b3a92ca8198b201009a00ec83381936f552b3f5cc2a7a38f7b6d99e3a607c5",
+      "adaptive_simulation.py": "87ad6d092ebe204ab4a41fc32ba49a403ade1e4c014b2c1e42614af27cbec6b2",
+      "adaptive_study.py": "fbaa7d925287493a96fd6ca587d65f88b52fc7bc9e0f6b62ad956c2e9bc980fd",
+      "benchmark.py": "7f1215eed5246068b8cb50a6f9b390952ac83079030928f32cd75d80d3a43b56",
+      "benchmark_report.py": "8b460234c92318a298d10f6489a984b92d02e14c0159706f6e9539a558bd9ecc",
+      "ddm.py": "b1cb2acdaff866625a95a79fa9a798773e576075a846eeb5fcf3a6cf722f044e",
+      "dutilh.py": "a512da1c92618b294f997d1a5243b28960cf9015dedd2b87ce75258b7ee7e60f",
+      "experiments.py": "81c63b4b33d185e2d8106fa1b045e06dfb19fb6cfeb3049de6edf27f297e2776",
+      "ez.py": "e5f2a5e9b53cdfccc7b145a4f9f31cdd89b5b40d8e529d2e8978c482feea6073",
+      "mixture.py": "bec69f6acd2d4c18c67bf2f2a8c68c058c272300ce0323b2cd906d75a415b630",
+      "mixture_experiments.py": "e01fb4a505ca78803685b126aa165227b5a167463fc9bf55830c28a224bace25",
+      "mle.py": "d79f002f87e400f2cea883f7d3d4dd9a783f6e575839aba8f00a1b0395a109a5",
+      "regularized_mixture.py": "0fbd428bc7642995d032ece31c7ae6464961cf3e32d3d08501e7438c8fe59dd0",
+      "regularized_study.py": "f3a20a890d36df9bdbd9d608625aa5721b2a1cdc0a1d8a55cbfc3cbb2e790141"
+    },
+    "environment": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "pyddm": "0.9.0"
+    },
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    }
+  },
+  "configuration": {
+    "method": "uniform_mle",
+    "label": "fixed_uniform"
+  },
+  "dataset": {
+    "label": "separated_low_40",
+    "truth": {
+      "t0_accuracy": 0.34
+    },
+    "counts": {
+      "speed": 100,
+      "accuracy": 100
+    },
+    "rates": [
+      0.04,
+      0
+    ],
+    "distribution": {
+      "family": "uniform",
+      "parameters": [
+        0.15,
+        0.25
+      ]
+    },
+    "holdout_per_condition": 100,
+    "seed": 275420061,
+    "phase": "evaluation",
+    "index": 2,
+    "replicate": 0
+  },
+  "generation": {
+    "seed": [
+      275420061,
+      1,
+      2,
+      0
+    ],
+    "rng": "PCG64",
+    "clean_seed": {
+      "entropy": [
+        275420061,
+        1,
+        2,
+        0
+      ],
+      "spawn_key": [
+        0
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "guess_seed": {
+      "entropy": [
+        275420061,
+        1,
+        2,
+        0
+      ],
+      "spawn_key": [
+        1
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "parameters": {
+      "drift": 1.5,
+      "a_speed": 1.0,
+      "a_accuracy": 1.45,
+      "t0_speed": 0.3,
+      "t0_accuracy": 0.34
+    },
+    "counts": {
+      "speed": 100,
+      "accuracy": 100
+    },
+    "rates": {
+      "speed": 0.04,
+      "accuracy": 0.0
+    },
+    "distribution": {
+      "family": "uniform",
+      "parameters": [
+        0.15,
+        0.25
+      ]
+    },
+    "settings": {
+      "dt": 0.001,
+      "horizon": 16.0,
+      "mass_tolerance": 2e-05
+    },
+    "versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "pyddm": "0.9.0"
+    }
+  },
+  "labels": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "observations": [
+    {
+      "condition": "accuracy",
+      "rt_s": 1.0407230163886567,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7565159138363606,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.49802484910780076,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.43406156916092964,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5498660117883631,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5052085680383727,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5433866571716488,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.45831557673884593,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.41489874094912044,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.82992922982373,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6186408019153085,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.49804754729991596,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.42609403446106686,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.543154520639059,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5078012559094733,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4691102839613478,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3635414004133423,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4164567139732835,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.636780121248508,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.18807466245855847,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6173868096444709,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5827589305830541,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5415085037079648,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5076720420812316,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.7835781758628146,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.44429907048170303,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.40165329114834253,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.41815524047654284,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5040464479004545,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7144849877110888,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.49115469070967993,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.43644006073144764,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5512461601511222,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.0084880371955052,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.41608226131078757,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7653760932792528,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6797161282125748,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4325818162790056,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.9202987543793775,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.34397304918921223,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6662533858161169,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5121847269092814,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5170033008434018,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4973578755039469,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.39081638722621687,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6204838791396472,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7552063843083741,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.43541750307311866,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5041920920190237,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5000532725727995,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.44986244138613446,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.9489317663887087,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6977651099074775,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5491458777225404,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.41559658316248915,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4046417866656989,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 2.011705372014169,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.1953975371395917,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6706164110138675,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4690262439135931,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.49515258641053156,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5191224706282709,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6544173908974487,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5326909375251425,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5901832831089466,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 1.1663092851968684,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8919798643042012,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6635032077208909,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4178178906789329,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.1565293208505025,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5029759797754692,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5686188534629262,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5166787837403208,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6687263084941512,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7277788532036412,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6624314833796587,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.39436992402111437,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.9369095087022077,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5975764543122059,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.49484280458660307,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5018770281007845,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6691942389318826,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.40770965961886874,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5384676609598615,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6117394481806303,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.41316800968438383,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3765078158921421,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5283405604840221,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3984175176299059,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.22015445625004204,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6056588884313113,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4736281602905381,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.39437633164939506,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5032292278437969,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.525596097198651,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8775134847721686,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5608560303225396,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5723089728478071,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3771353535106892,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6259630734839483,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.633141849988744,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3496624839131204,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.676585566205645,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.38847906737602295,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.21637329467764227,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.605877116496446,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.43883042676430084,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6912047774357118,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.40758432931968946,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.47321725436279005,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.42095399170396325,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.421810271510352,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8471616223922191,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.46559289344576404,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.830546518728186,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6698671724196485,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6152994517299494,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7040909703544587,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5089008398268563,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5169282215067583,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7107994601252817,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8231060952040228,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6718923194598952,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6015856410549346,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4266660104592954,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.40406858579263644,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.21268995587307532,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5121888217966662,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5198700675622141,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.41030328262965476,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.47727080869488975,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6178405342373978,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.33985522588669514,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.8793849010526174,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.9435896418454164,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.2279920385699046,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5786753702042848,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8089372410422943,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.37473181873516664,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.36392108775392557,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.3454323134552515,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6718476082464285,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7666427162761819,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.48240460566861215,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3638073492599229,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4346583754076586,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.383557132586062,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.42163660915109025,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6266214036658557,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.44449727127515287,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5089525673136752,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6966097350077567,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5036766313955681,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.0989097724210897,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5730850151985893,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.192504252407872,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4733562196506632,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4901958217900587,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3697524345501882,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4962833686672061,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5334842964562311,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6879626680466076,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3813027885511606,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6222673588758088,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4996743659025917,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4192593546292147,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6500120768060518,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.47726515710680645,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5621702282743636,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5591647070932318,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5689577846373923,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5411885921765303,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5658194166534678,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.430948418940095,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.717007229356157,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5048146353349354,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3561837829418293,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.49572584735388076,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.437723139148777,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4714200421017799,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3907715822465275,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8895259493357135,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4868474140214659,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.8443961243742404,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5387997540434915,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.46707585292787346,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.391893316300345,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6358142253981471,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.48464912455442855,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5584491787967,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.48947363168246005,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.7173195247313509,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.34124081498073167,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 1.0056183059933692,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.9011169748130019,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4623812845532955,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.35915933962433905,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5238074248482728,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8337846795465498,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.569835336989889,
+      "choice": 0
+    }
+  ],
+  "attempts": [
+    {
+      "success": true,
+      "message": "Optimization terminated successfully.",
+      "evaluations": 1257,
+      "log_likelihood": 29.292663005861392
+    },
+    {
+      "success": true,
+      "message": "Optimization terminated successfully.",
+      "evaluations": 1424,
+      "log_likelihood": 29.29266306438128
+    },
+    {
+      "success": true,
+      "message": "Optimization terminated successfully.",
+      "evaluations": 1728,
+      "log_likelihood": 29.29266288641812
+    }
+  ],
+  "complete": true,
+  "load_start": [
+    12.205078125,
+    11.263671875,
+    7.60107421875
+  ],
+  "reference": {
+    "estimate": [
+      1.4520809475060554,
+      1.3410552123828439,
+      1.3191083067790035,
+      0.15944977679860503,
+      0.35421138403369706
+    ],
+    "log_likelihood": -19.811028335964135,
+    "success": true,
+    "status": "Optimization terminated successfully.",
+    "seconds": 10.56117088999963,
+    "reused": false,
+    "evaluations": 1230,
+    "optimizations": [
+      {
+        "success": true,
+        "message": "Optimization terminated successfully.",
+        "evaluations": 643,
+        "log_likelihood": -19.811028335964135
+      },
+      {
+        "success": true,
+        "message": "Optimization terminated successfully.",
+        "evaluations": 587,
+        "log_likelihood": -19.81102833617556
+      }
+    ]
+  },
+  "adaptive_incumbent": {
+    "estimate": [
+      1.7272364367228068,
+      0.945565204699558,
+      1.363593058389085,
+      0.31575242718571056,
+      0.35282968187582137
+    ],
+    "rates": [
+      0.040000051317225484,
+      0.0
+    ],
+    "log_likelihood": 29.29266306438128,
+    "success": true,
+    "status": "Optimization terminated successfully.",
+    "seconds": 30.15508118300022,
+    "evaluations": 4409
+  },
+  "summary": {
+    "state": "optimizer_terminated",
+    "selected": "estimator",
+    "status": "Optimization terminated successfully.",
+    "optimizer_terminated_successfully": true,
+    "seconds": 30.15508118300022,
+    "observed_evaluations": 4409,
+    "reused": false,
+    "log_likelihood": 29.29266306438128,
+    "likelihood_rows": 200,
+    "estimate": {
+      "drift": 1.7272364367228068,
+      "a_speed": 0.945565204699558,
+      "a_accuracy": 1.363593058389085,
+      "t0_speed": 0.31575242718571056,
+      "t0_accuracy": 0.35282968187582137,
+      "pi_speed": 0.040000051317225484,
+      "pi_accuracy": 0.0
+    },
+    "ddm_errors": {
+      "drift": 0.2272364367228068,
+      "a_speed": -0.05443479530044204,
+      "a_accuracy": -0.086406941610915,
+      "t0_speed": 0.01575242718571057,
+      "t0_accuracy": 0.012829681875821342
+    },
+    "delta_t0_ms": 37.077254690110806,
+    "t0_error_ms": -2.9227453098892298,
+    "delta_a": 0.418027853689527,
+    "delta_a_error": -0.03197214631047296,
+    "nominal_rates": {
+      "speed": 0.04,
+      "accuracy": 0.0
+    },
+    "realized_rates": {
+      "speed": 0.04,
+      "accuracy": 0.0
+    },
+    "distribution": {
+      "quantile_probabilities": [
+        0.05,
+        0.25,
+        0.5,
+        0.75,
+        0.95
+      ],
+      "quantile_s": [
+        0.17500000000000002,
+        0.195,
+        0.22000000000000003,
+        0.24500000000000002,
+        0.265
+      ],
+      "mean_s": 0.22000000000000003,
+      "sd_s": 0.02886751345948129,
+      "mass_below_true_onsets": {
+        "speed": 1.0,
+        "accuracy": 1.0
+      },
+      "quantile_errors_ms": [
+        20.000000000000018,
+        20.000000000000018,
+        20.000000000000018,
+        20.000000000000018,
+        20.000000000000018
+      ]
+    },
+    "posterior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "classification": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 196,
+      "fn": 0,
+      "mean_posterior_guesses": 1.0,
+      "mean_posterior_ordinary": 0.0,
+      "auc": 1.0
+    },
+    "by_condition": {
+      "speed": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 96,
+        "fn": 0,
+        "mean_posterior_guesses": 1.0,
+        "mean_posterior_ordinary": 0.0,
+        "auc": 1.0,
+        "posterior_mass": 4.0
+      },
+      "accuracy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 100,
+        "fn": 0,
+        "mean_posterior_guesses": null,
+        "mean_posterior_ordinary": 0.0,
+        "auc": null,
+        "posterior_mass": 0.0
+      }
+    },
+    "classification_brier": 0.0,
+    "full_training_log_likelihood": 29.29266306438128,
+    "heldout": {
+      "seed": [
+        275420061,
+        2,
+        1,
+        2,
+        0
+      ],
+      "n": 200,
+      "zero_density_trials": 2,
+      "log_likelihood": null,
+      "finite_log_likelihood_sum": -6.650466307814474
+    },
+    "bound_hits": {}
+  },
+  "load_finish": [
+    11.76513671875,
+    11.2626953125,
+    7.7568359375
+  ]
+}

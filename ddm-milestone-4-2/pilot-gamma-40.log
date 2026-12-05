@@ -1,0 +1,5 @@
+gamma 40 adaptive 457.93 iteration limit reached
+gamma 40 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
+gamma 40 mle 8.86 Optimization terminated successfully.
+gamma 40 mle_trim250 24.1 Optimization terminated successfully.
+gamma 40 fixed_common 69.44 converged

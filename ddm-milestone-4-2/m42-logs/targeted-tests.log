@@ -1,0 +1,16 @@
+test_map_resume_and_identity (test_regularized_mixture.MAPCheckpointTests.test_map_resume_and_identity) ... ok
+test_separate_configs (test_regularized_mixture.MAPCheckpointTests.test_separate_configs) ... ok
+test_flat_prior_score_and_powell_reproduce_original (test_regularized_mixture.MAPTests.test_flat_prior_score_and_powell_reproduce_original) ... ok
+test_map_em_accepted_history_is_monotonic (test_regularized_mixture.MAPTests.test_map_em_accepted_history_is_monotonic) ... ok
+test_nested_selection_uses_map_objective_and_profiles_shape (test_regularized_mixture.MAPTests.test_nested_selection_uses_map_objective_and_profiles_shape) ... ok
+test_probe_measures_gain_independently_of_termination (test_regularized_mixture.MAPTests.test_probe_measures_gain_independently_of_termination) ... ok
+test_zero_weight_and_condition_posteriors (test_regularized_mixture.MAPTests.test_zero_weight_and_condition_posteriors) ... ok
+test_beta_endpoints (test_regularized_mixture.PriorTests.test_beta_endpoints) ... ok
+test_rate_update_matches_analytical_and_grid (test_regularized_mixture.PriorTests.test_rate_update_matches_analytical_and_grid) ... ok
+test_shape_update_increases_weighted_objective (test_regularized_mixture.PriorTests.test_shape_update_increases_weighted_objective) ... ok
+test_truncated_normalizers (test_regularized_mixture.PriorTests.test_truncated_normalizers) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 115.152s
+
+OK

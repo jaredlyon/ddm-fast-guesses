@@ -1,0 +1,33 @@
+{
+  "pilot": "pilot",
+  "optimizers": [
+    {
+      "method": "legacy_em",
+      "probe": true,
+      "search": {
+        "em_iterations": 40,
+        "em_tolerance": 0.0001
+      }
+    },
+    {
+      "method": "legacy_direct",
+      "probe": true
+    },
+    {
+      "method": "direct",
+      "probe": true
+    },
+    {
+      "method": "em_direct",
+      "probe": true
+    },
+    {
+      "method": "direct_em",
+      "probe": true
+    },
+    {
+      "method": "matched_uniform",
+      "probe": true
+    }
+  ]
+}

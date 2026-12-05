@@ -1,0 +1,71 @@
+test_log_joint (test_adaptive.AdaptiveTests.test_log_joint) ... ok
+test_rate_update (test_adaptive.AdaptiveTests.test_rate_update) ... ok
+test_recovery_and_monotonicity (test_adaptive.AdaptiveTests.test_recovery_and_monotonicity) ... 
+  test_recovery_and_monotonicity (test_adaptive.AdaptiveTests.test_recovery_and_monotonicity) (family='uniform') ... FAIL
+  test_recovery_and_monotonicity (test_adaptive.AdaptiveTests.test_recovery_and_monotonicity) (family='lognormal') ... FAIL
+test_replay (test_adaptive.AdaptiveTests.test_replay) ... ok
+test_structural_zero_and_small_posterior (test_adaptive.AdaptiveTests.test_structural_zero_and_small_posterior) ... ok
+test_weighted_update (test_adaptive.AdaptiveTests.test_weighted_update) ... ok
+test_zero_and_tiny_weights (test_adaptive.AdaptiveTests.test_zero_and_tiny_weights) ... ok
+test_zero_rates_reduce_to_standard_ddm (test_adaptive.AdaptiveTests.test_zero_rates_reduce_to_standard_ddm) ... ok
+test_ez_reference_moments_and_negative_t0 (test_baseline.EstimatorTests.test_ez_reference_moments_and_negative_t0) ... ok
+test_ez_reports_edge_cases (test_baseline.EstimatorTests.test_ez_reports_edge_cases) ... ok
+test_joint_mle_recovery (test_baseline.EstimatorTests.test_joint_mle_recovery) ... ok
+test_mle_infeasible_bounds (test_baseline.EstimatorTests.test_mle_infeasible_bounds) ... ok
+test_invalid_inputs (test_baseline.LikelihoodTests.test_invalid_inputs) ... ok
+test_normalization_native_grid_and_resolution (test_baseline.LikelihoodTests.test_normalization_native_grid_and_resolution) ... ok
+test_structural_zeros_and_weights (test_baseline.LikelihoodTests.test_structural_zeros_and_weights) ... ok
+test_actual_undecided_draw_rejected (test_baseline.SimulationTests.test_actual_undecided_draw_rejected) ... ok
+test_exact_shift (test_baseline.SimulationTests.test_exact_shift) ... ok
+test_reproducibility_and_metadata (test_baseline.SimulationTests.test_reproducibility_and_metadata) ... ok
+test_scaling_and_choice_probabilities (test_baseline.SimulationTests.test_scaling_and_choice_probabilities) ... ok
+test_short_horizon_rejected (test_baseline.SimulationTests.test_short_horizon_rejected) ... ok
+test_factorial_seeds_and_reproduction (test_benchmark.BenchmarkTests.test_factorial_seeds_and_reproduction) ... ok
+test_failed_fit_is_nonconverged_only_for_a_reported_iteration_cap (test_benchmark.BenchmarkTests.test_failed_fit_is_nonconverged_only_for_a_reported_iteration_cap) ... ok
+test_free_drift_em_fits_accuracy_data_that_default_starts_could_not (test_benchmark.BenchmarkTests.test_free_drift_em_fits_accuracy_data_that_default_starts_could_not) ... ok
+test_free_drift_em_starts_both_slots_at_the_condition_boundary (test_benchmark.BenchmarkTests.test_free_drift_em_starts_both_slots_at_the_condition_boundary) ... ok
+test_free_drift_fits_each_condition_from_a_doubled_table (test_benchmark.BenchmarkTests.test_free_drift_fits_each_condition_from_a_doubled_table) ... ok
+test_parallel_run_fills_every_method_once (test_benchmark.BenchmarkTests.test_parallel_run_fills_every_method_once) ... ok
+test_resume_preserves_finished_methods_and_paired_data (test_benchmark.BenchmarkTests.test_resume_preserves_finished_methods_and_paired_data) ... ok
+test_staged_designs_and_output_paths (test_benchmark.BenchmarkTests.test_staged_designs_and_output_paths) ... ok
+test_straddle_study_generates_and_fits_with_its_window (test_benchmark.BenchmarkTests.test_straddle_study_generates_and_fits_with_its_window) ... ok
+test_threshold_interval_uses_calibration_order_statistics (test_benchmark.BenchmarkTests.test_threshold_interval_uses_calibration_order_statistics) ... ok
+test_thresholds_are_method_and_size_specific_and_use_only_clean_null (test_benchmark.BenchmarkTests.test_thresholds_are_method_and_size_specific_and_use_only_clean_null) ... ok
+test_trim_at_250_rescues_standard_mle (test_benchmark.BenchmarkTests.test_trim_at_250_rescues_standard_mle) ... ok
+test_trimmed_method_drops_fast_trials_then_fits_base (test_benchmark.BenchmarkTests.test_trimmed_method_drops_fast_trials_then_fits_base) ... ok
+test_loader_rejects_changed_file (test_dutilh.DutilhTests.test_loader_rejects_changed_file) ... ok
+test_loader_selects_hard_unbiased_trials (test_dutilh.DutilhTests.test_loader_selects_hard_unbiased_trials) ... ok
+test_null_simulation_has_equal_t0_and_requested_guesses (test_dutilh.DutilhTests.test_null_simulation_has_equal_t0_and_requested_guesses) ... ok
+test_prediction_matches_closed_form_accuracy_and_simulated_median (test_dutilh.DutilhTests.test_prediction_matches_closed_form_accuracy_and_simulated_median) ... ok
+test_prediction_of_pure_guessing (test_dutilh.DutilhTests.test_prediction_of_pure_guessing) ... ok
+test_prepare_trims_at_each_method_cutoff (test_dutilh.DutilhTests.test_prepare_trims_at_each_method_cutoff) ... ok
+test_replacement_and_reproducibility (test_mixture.ContaminationTests.test_replacement_and_reproducibility) ... ok
+test_zero_and_custom_rates (test_mixture.ContaminationTests.test_zero_and_custom_rates) ... ok
+test_em_reports_infeasible_start_and_iteration_limit (test_mixture.MixtureTests.test_em_reports_infeasible_start_and_iteration_limit) ... ok
+test_fast_guess_em_and_direct_recovery (test_mixture.MixtureTests.test_fast_guess_em_and_direct_recovery) ... ok
+test_local_retry_preserves_incumbent_and_keeps_improving_coordinates (test_mixture.MixtureTests.test_local_retry_preserves_incumbent_and_keeps_improving_coordinates) ... ok
+test_structural_zeros_and_fractional_responsibilities (test_mixture.MixtureTests.test_structural_zeros_and_fractional_responsibilities) ... ok
+test_weighted_optimizer_ignores_zero_weight_rt_below_onset (test_mixture.MixtureTests.test_weighted_optimizer_ignores_zero_weight_rt_below_onset) ... ok
+test_zero_contamination_reduces_to_standard_mle (test_mixture.MixtureTests.test_zero_contamination_reduces_to_standard_mle) ... ok
+
+======================================================================
+FAIL: test_recovery_and_monotonicity (test_adaptive.AdaptiveTests.test_recovery_and_monotonicity) (family='uniform')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/snedpie/ddm-milestone-4/tests/test_adaptive.py", line 114, in test_recovery_and_monotonicity
+    self.assertTrue(best.success, best.status)
+AssertionError: False is not true : iteration limit reached
+
+======================================================================
+FAIL: test_recovery_and_monotonicity (test_adaptive.AdaptiveTests.test_recovery_and_monotonicity) (family='lognormal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/snedpie/ddm-milestone-4/tests/test_adaptive.py", line 114, in test_recovery_and_monotonicity
+    ]
+      
+AssertionError: False is not true : iteration limit reached
+
+----------------------------------------------------------------------
+Ran 47 tests in 1170.647s
+
+FAILED (failures=2)
