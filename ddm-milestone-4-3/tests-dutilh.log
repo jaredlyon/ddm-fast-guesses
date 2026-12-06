@@ -1,0 +1,11 @@
+test_loader_rejects_changed_file (test_dutilh.DutilhTests.test_loader_rejects_changed_file) ... ok
+test_loader_selects_hard_unbiased_trials (test_dutilh.DutilhTests.test_loader_selects_hard_unbiased_trials) ... ok
+test_null_simulation_has_equal_t0_and_requested_guesses (test_dutilh.DutilhTests.test_null_simulation_has_equal_t0_and_requested_guesses) ... ok
+test_prediction_matches_closed_form_accuracy_and_simulated_median (test_dutilh.DutilhTests.test_prediction_matches_closed_form_accuracy_and_simulated_median) ... ok
+test_prediction_of_pure_guessing (test_dutilh.DutilhTests.test_prediction_of_pure_guessing) ... ok
+test_prepare_trims_at_each_method_cutoff (test_dutilh.DutilhTests.test_prepare_trims_at_each_method_cutoff) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.317s
+
+OK

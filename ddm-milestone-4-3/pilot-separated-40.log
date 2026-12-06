@@ -1,0 +1,4 @@
+separated 40 adaptive 690.45 converged
+separated 40 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
+separated 40 mle 11.91 Optimization terminated successfully.
+separated 40 mle_trim250 12.83 Optimization terminated successfully.

@@ -1,0 +1,51 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/snedpie/ddm-milestone-4-3/m43/runner.py", line 370, in run_dataset
+    return process_dataset(directory, plan, spec, identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/snedpie/ddm-milestone-4-3/m43/runner.py", line 377, in process_dataset
+    reference, reference_sha = ordinary_reference(
+                               ^^^^^^^^^^^^^^^^^^^
+  File "/home/snedpie/ddm-milestone-4-3/m43/runner.py", line 164, in ordinary_reference
+    return result, write(path, identity, result)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/snedpie/ddm-milestone-4-3/m43/runner.py", line 105, in write
+    checksum = digest(body)
+               ^^^^^^^^^^^^
+  File "/home/snedpie/ddm-milestone-4-3/ddm_project/adaptive_study.py", line 42, in digest
+    return sha256(json.dumps(plain(value), sort_keys=True, allow_nan=False).encode()).hexdigest()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type DDMParameters is not JSON serializable
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/snedpie/ddm-milestone-4-3/m43/runner.py", line 487, in <module>
+    main()
+  File "/home/snedpie/ddm-milestone-4-3/m43/runner.py", line 478, in main
+    result = future.result()
+             ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+TypeError: Object of type DDMParameters is not JSON serializable

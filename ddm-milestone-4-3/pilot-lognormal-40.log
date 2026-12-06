@@ -1,0 +1,5 @@
+lognormal 40 adaptive 539.65 iteration limit reached
+lognormal 40 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
+lognormal 40 mle 11.4 Optimization terminated successfully.
+lognormal 40 mle_trim250 11.45 Optimization terminated successfully.
+lognormal 40 fixed_common 73.23 converged

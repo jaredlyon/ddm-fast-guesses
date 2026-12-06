@@ -1,0 +1,60 @@
+{
+  "milestone": "4.3",
+  "seed": 275430061,
+  "seed_domains": {"calibration": 4301, "evaluation": 4302, "holdout": 4303, "preflight": 4304, "preflight_holdout": 4305, "analysis": 4306},
+  "sizes": [100, 400],
+  "contrasts_ms": [0, 40],
+  "calibration_repetitions": 200,
+  "evaluation_repetitions": 20,
+  "heldout_per_condition": 400,
+  "truth": {"drift": 1.5, "a_speed": 1.0, "a_accuracy": 1.45, "t0_speed": 0.3, "t0_accuracy": 0.3},
+  "scenarios": {
+    "clean": {"distribution": {"family": "uniform", "parameters": [0.15, 0.25]}, "rates": [0, 0]},
+    "separated": {"distribution": {"family": "uniform", "parameters": [0.15, 0.25]}, "rates": [0.05, 0]},
+    "partial": {"distribution": {"family": "uniform", "parameters": [0.15, 0.35]}, "rates": [0.10, 0]},
+    "substantial": {"distribution": {"family": "uniform", "parameters": [0.33, 0.50]}, "rates": [0.23, 0.08]},
+    "lognormal": {"distribution": {"family": "lognormal", "parameters": [-1.2378743560016174, 0.32]}, "rates": [0.12, 0]},
+    "gamma": {"distribution": {"family": "gamma", "parameters": [14, 0.0215]}, "rates": [0.22, 0]}
+  },
+  "primary": {
+    "ordinary": {"method": "mle"},
+    "trim250": {"method": "trimmed", "cutoff_s": 0.25},
+    "fixed_uniform": {"method": "uniform", "window": [0.17, 0.27]},
+    "adaptive_flat": {"method": "map", "prior": {}},
+    "beta_1_9": {"method": "map", "prior": {"rates": [[1, 9], [1, 9]]}},
+    "combined_9": {"method": "map", "prior": {"rates": [[1, 9], [1, 9]], "location": {"mean": -1.3862943611198906, "sd": 0.4}, "scale": {"mean": 0.35, "sd": 0.15}}}
+  },
+  "secondary": {
+    "fixed_broad": {"method": "uniform", "window": [0.15, 0.35]},
+    "evaluation_first_repetitions": 5,
+    "calibration": "all",
+    "stronger_prior_runs": false
+  },
+  "fit": {
+    "settings": {},
+    "ddm_bounds": [[-4, 4], [0.25, 2.5], [0.25, 2.5], [0, 0.8], [0, 0.8]],
+    "rate_bounds": [[0, 0.5], [0, 0.5]],
+    "shape_bounds": {"mu": [-2.995732273553991, -0.2231435513142097], "sigma": [0.08, 1.0]},
+    "adaptive_starts": 3,
+    "additional_starts": 0,
+    "powell": {"xtol": 1e-6, "ftol": 1e-10, "maxiter": 100},
+    "nested_tolerance": 1e-7,
+    "probe_tolerance": 1e-5,
+    "near_gap": 1
+  },
+  "analysis": {
+    "alpha": 0.05,
+    "bootstrap_repetitions": 2000,
+    "confidence": 0.95,
+    "calibration_failure": "positive_infinity_upper_tail",
+    "evaluation_failure": "unresolved_with_detection_bounds",
+    "classification_cutoff": 0.5,
+    "paired_reference": "ordinary"
+  },
+  "preflight": {
+    "cells": [["clean", 0], ["clean", 40], ["partial", 0], ["substantial", 40]],
+    "worker_limit": 8,
+    "archive_budget_primary_seconds": {"100": 391.1090621409994, "400": 586.6635932114991},
+    "max_budget_multiplier": 1.5
+  }
+}

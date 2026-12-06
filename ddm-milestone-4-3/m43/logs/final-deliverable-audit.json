@@ -1,0 +1,35 @@
+{
+  "checkpoint_replayed_fits": 5856,
+  "fit_counts": {
+    "evaluation": {
+      "datasets": 480,
+      "fits": 3000
+    },
+    "calibration": {
+      "datasets": 400,
+      "fits": 2800
+    }
+  },
+  "combined_rows": {
+    "calibration-thresholds": 24,
+    "contamination-recovery": 336,
+    "detection": 288,
+    "empirical-p-values": 5040,
+    "numerical": 168,
+    "paired-detection": 744,
+    "paired-errors": 4488,
+    "paired-prediction": 504,
+    "parameter-recovery": 1176,
+    "parameter-recovery-terminated-only": 1176,
+    "prediction": 168
+  },
+  "per_size_tables_match_combined": true,
+  "empirical_p_values_independently_recomputed": 5040,
+  "calibration_thresholds_independently_recomputed": 24,
+  "figures": {
+    "all": 21,
+    "n100": 21,
+    "n400": 21
+  },
+  "status": "pass"
+}

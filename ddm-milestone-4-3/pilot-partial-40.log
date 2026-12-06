@@ -1,0 +1,6 @@
+partial 40 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
+partial 40 mle 10.17 Optimization terminated successfully.
+partial 40 mle_trim250 16.6 Optimization terminated successfully.
+partial 40 fixed_common 23.18 converged
+partial 40 fixed_oracle 62.82 converged
+partial 40 adaptive 486.07 converged

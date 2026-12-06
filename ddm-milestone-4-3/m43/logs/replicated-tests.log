@@ -1,0 +1,11 @@
+test_empirical_calibration_preserves_ties_and_unresolved (test_replicated.ReplicatedStudyTests.test_empirical_calibration_preserves_ties_and_unresolved) ... ok
+test_fixed_window_for_fit_allocation_score_and_identity (test_replicated.ReplicatedStudyTests.test_fixed_window_for_fit_allocation_score_and_identity) ... ok
+test_grid_and_seed_pairing (test_replicated.ReplicatedStudyTests.test_grid_and_seed_pairing) ... ok
+test_real_mle_record_serializes_candidate_parameters (test_replicated.ReplicatedStudyTests.test_real_mle_record_serializes_candidate_parameters) ... ok
+test_resume_after_kill_preserves_finished_start (test_replicated.ReplicatedStudyTests.test_resume_after_kill_preserves_finished_start) ... ok
+test_shared_reference_is_optimized_once (test_replicated.ReplicatedStudyTests.test_shared_reference_is_optimized_once) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.725s
+
+OK

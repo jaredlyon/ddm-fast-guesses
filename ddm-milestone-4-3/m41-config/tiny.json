@@ -1,0 +1,32 @@
+{
+  "seed": 27541,
+  "replicates": {
+    "calibration": 1,
+    "evaluation": 1
+  },
+  "scenarios": [
+    {
+      "truth": {},
+      "counts": {
+        "speed": 24,
+        "accuracy": 24
+      },
+      "rates": [
+        0.1,
+        0
+      ],
+      "distribution": {
+        "family": "gamma",
+        "parameters": [
+          20,
+          0.0114
+        ]
+      }
+    }
+  ],
+  "optimizers": [
+    {
+      "method": "direct"
+    }
+  ]
+}

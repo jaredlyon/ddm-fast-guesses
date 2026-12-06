@@ -1,0 +1,24 @@
+test_resume_and_configuration_safety (test_adaptive_study.CheckpointTests.test_resume_and_configuration_safety) ... legacy_em-00b73b8ae6f74cf8 calibration-000-0000 finite_incumbent 4.3
+legacy_em-00b73b8ae6f74cf8 calibration-000-0000 finite_incumbent 4.3
+legacy_em-00b73b8ae6f74cf8 calibration-000-0000 finite_incumbent 4.3
+legacy_em-5f18912669643bee calibration-000-0000 converged 6.128
+ok
+test_direct_reproducibly_converges (test_adaptive_study.OptimizationTests.test_direct_reproducibly_converges) ... ok
+test_hybrids_preserve_incumbent_and_em_monotonicity (test_adaptive_study.OptimizationTests.test_hybrids_preserve_incumbent_and_em_monotonicity) ... ok
+test_nested_likelihood_exact (test_adaptive_study.OptimizationTests.test_nested_likelihood_exact) ... ERROR
+test_production_initialization (test_adaptive_study.OptimizationTests.test_production_initialization) ... ok
+test_state_definitions (test_adaptive_study.OptimizationTests.test_state_definitions) ... ok
+
+======================================================================
+ERROR: test_nested_likelihood_exact (test_adaptive_study.OptimizationTests.test_nested_likelihood_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/snedpie/ddm-milestone-4-1/tests/test_adaptive_study.py", line 45, in test_nested_likelihood_exact
+    self.assertEqual(self.nested.rates, (0., 0.))
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'rates'
+
+----------------------------------------------------------------------
+Ran 6 tests in 62.579s
+
+FAILED (errors=1)

@@ -1,0 +1,29 @@
+{
+  "pilot": "pilot",
+  "optimizers": [
+    {
+      "method": "map",
+      "label": "combined_9",
+      "prior": {
+        "rates": [
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        "location": {
+          "mean": -1.3862943611198906,
+          "sd": 0.4
+        },
+        "scale": {
+          "mean": 0.35,
+          "sd": 0.15
+        }
+      }
+    }
+  ]
+}

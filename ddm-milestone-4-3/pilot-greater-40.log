@@ -1,0 +1,4 @@
+greater 40 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
+greater 40 mle 38.06 Optimization terminated successfully.
+greater 40 mle_trim250 38.28 Optimization terminated successfully.
+greater 40 fixed_common 81.59 converged

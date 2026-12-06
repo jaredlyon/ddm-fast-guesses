@@ -1,0 +1,2778 @@
+{
+  "identity": {
+    "config": "9684daa009ea60c169c17891a6b920ddecbd44f460b8aea9e33324b41b4bc7d2",
+    "source": "543dd122fee4c4a65758b763fdef5005c5d68d276038585e2dedd14d8f4de40c",
+    "environment": "501e6e2f90fe5f57b6e77e643f6d6674b305d134d7248d13762e7806eaf79b10",
+    "dataset": "7ebbf118a44dfbc28e74929e9dfb97ad2b8d2de9a69b9407232e80d979ed6df2"
+  },
+  "provenance": {
+    "source": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "adaptive_mixture.py": "86483655f99502f8701d32e8651cdda1025dee7137cface56ad360b0b0917d9a",
+      "adaptive_optimization.py": "e11b59e7139827c710d339db206d9ed286993af42172bb4214a675025e37986a",
+      "adaptive_pilot.py": "adb296ced1f1532fa2bcb381c193b6a424720def15c80d8b5f0fcfdf09c224b1",
+      "adaptive_report.py": "61b3a92ca8198b201009a00ec83381936f552b3f5cc2a7a38f7b6d99e3a607c5",
+      "adaptive_simulation.py": "87ad6d092ebe204ab4a41fc32ba49a403ade1e4c014b2c1e42614af27cbec6b2",
+      "adaptive_study.py": "eb7f895311fd3ec2e8f01502ffedf0958016988673238f5a543ee53a8c0ea02f",
+      "benchmark.py": "7f1215eed5246068b8cb50a6f9b390952ac83079030928f32cd75d80d3a43b56",
+      "benchmark_report.py": "8b460234c92318a298d10f6489a984b92d02e14c0159706f6e9539a558bd9ecc",
+      "ddm.py": "b1cb2acdaff866625a95a79fa9a798773e576075a846eeb5fcf3a6cf722f044e",
+      "dutilh.py": "a512da1c92618b294f997d1a5243b28960cf9015dedd2b87ce75258b7ee7e60f",
+      "experiments.py": "81c63b4b33d185e2d8106fa1b045e06dfb19fb6cfeb3049de6edf27f297e2776",
+      "ez.py": "e5f2a5e9b53cdfccc7b145a4f9f31cdd89b5b40d8e529d2e8978c482feea6073",
+      "mixture.py": "bec69f6acd2d4c18c67bf2f2a8c68c058c272300ce0323b2cd906d75a415b630",
+      "mixture_experiments.py": "e01fb4a505ca78803685b126aa165227b5a167463fc9bf55830c28a224bace25",
+      "mle.py": "d79f002f87e400f2cea883f7d3d4dd9a783f6e575839aba8f00a1b0395a109a5"
+    },
+    "environment": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "pyddm": "0.9.0"
+    },
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    }
+  },
+  "configuration": {
+    "method": "legacy_em",
+    "probe": true,
+    "search": {
+      "em_iterations": 40,
+      "em_tolerance": 0.0001
+    }
+  },
+  "dataset": {
+    "path": "/home/snedpie/ddm-milestone-4-1/pilot/lognormal-00.json"
+  },
+  "generation": {
+    "seed": [
+      275,
+      0
+    ],
+    "rng": "PCG64",
+    "clean_seed": {
+      "entropy": [
+        275,
+        0
+      ],
+      "spawn_key": [
+        0
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "guess_seed": {
+      "entropy": [
+        275,
+        0
+      ],
+      "spawn_key": [
+        1
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "parameters": {
+      "drift": 1.5,
+      "a_speed": 1.0,
+      "a_accuracy": 1.45,
+      "t0_speed": 0.3,
+      "t0_accuracy": 0.3
+    },
+    "counts": {
+      "speed": 100,
+      "accuracy": 100
+    },
+    "rates": {
+      "speed": 0.05,
+      "accuracy": 0.0
+    },
+    "distribution": {
+      "family": "lognormal",
+      "parameters": [
+        -1.491654876777717,
+        0.22
+      ]
+    },
+    "settings": {
+      "dt": 0.001,
+      "horizon": 16.0,
+      "mass_tolerance": 2e-05
+    },
+    "versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "pyddm": "0.9.0"
+    }
+  },
+  "labels": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "observations": [
+    {
+      "condition": "speed",
+      "rt_s": 0.3496484334807924,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4855793123922015,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5658926303271286,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5834682312707706,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5216254066157596,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.5750176899828958,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.7248597152843002,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.684297391054793,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3986215379457625,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5774481989527684,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5916479742468059,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.34890999657727945,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.0125504596480426,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4356976186312618,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4219475229059199,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.9044067897935455,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.629477090069485,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.35812319306743773,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4461882355234545,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.24570659808332995,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.37618061597005087,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.8123378468041793,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.41303988058009844,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4234763106019579,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4482723215351674,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.57332512545534,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5180771591244587,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.602118837102388,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5936926266894216,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3903605345642191,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.3191413187596897,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7630278258422802,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4411932059588254,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8678516051288037,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.3391615147840954,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3967997549609629,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7076107642396652,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.9667619669545342,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4123932796764073,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5628237260213056,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 1.1291857398783463,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.8512023504425095,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4964740225614969,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7896314742674275,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.48320575497823903,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.2811193265350517,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.702211284353701,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.35531322900986295,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4209796044121543,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.479765862152982,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6696356270354784,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5197056116437411,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.45290937095971767,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.1924733736392024,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.44075876601238484,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.4790809389656614,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7292715261321121,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6491781006516311,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5499077090448126,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.48940700828165273,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6906428138277674,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3650037766044029,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.874337715500656,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.946902996026868,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.33102595102015425,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.942692496792197,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6857283920135858,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.46737795608485844,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4248191068560343,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.38809008067953416,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6515122299087688,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5727179810997287,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6939570068099876,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3725508516623093,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5653838910668585,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.42128381325393155,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8302111552536435,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.23002789320970035,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5326295187670955,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5395872520284907,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.35747579837928445,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5347753602573062,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6348240378362736,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.610589354959761,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5178023651155534,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.39845778489248906,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.40424947461340976,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.37491055459034967,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3740968059826824,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8257085425049608,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8323226831996495,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6442566157689772,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7476729487273427,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5483569879465714,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.47037272799346425,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4526722023985703,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.40300288276258983,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.691720201955935,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4821189881701501,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.0315756314320637,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.89696152323464,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5580417525990768,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.71524613163933,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.49409410734525067,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.36029934304603656,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.46150760392076434,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.1344253579040038,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6277630986377916,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.3689655379947772,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.619038747592769,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.3635980928351537,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4512499806330893,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.40925509550257033,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5134598903881866,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4335071711919851,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.38484129725976784,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7535381773674438,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.48297993489415086,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6142062651463249,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.43974209376574147,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7541704032456449,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3746246512732811,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6192117072199971,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8047269866418989,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5452214124108565,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3235166762602081,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.810521650010352,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.43553610601244275,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4626708656695211,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4028190951154262,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.1524267111938664,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.459296291897121,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5697974930551414,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.9528167548631612,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7912715135857346,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4708444203201908,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4722675791920604,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.0820768724602414,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.23139941104757822,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5936502179348127,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.48469743200835563,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3474437267637421,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5717822919372721,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.3571755257081617,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 1.3500208554917166,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4055170984057283,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.46914849354600285,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.46780366404905893,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.49968517734074713,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 1.0405992902996477,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.41168925462484385,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.24030588961540972,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4968902841971169,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.455565207207427,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7225989268700312,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5431889402828163,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6491407344950326,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.40634472446873404,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3332104456762722,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5284161632354001,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4630933556099663,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.40500932669732276,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.940783024746888,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5768533443561659,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3973615785766517,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.45413164536379697,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.8433239174827234,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6674819230843703,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.45817008742796034,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4375985193877292,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6233305685670831,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.6933777364890097,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.40018334011918966,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5388637596019413,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5689407722322063,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5813606133805929,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.49004379679192955,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 1.0752548335745769,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5563010415949983,
+      "choice": 0
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5591004339115848,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.3928700457597274,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6406087751607317,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5096001537803443,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.38883839026973555,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.5476118292215129,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.6198122068921212,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5323492279596865,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.9566593849947915,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.47630356368626153,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4633939235524603,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4943202266027697,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.37547929443987443,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4950172116719499,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4826066125234966,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.5102526800161908,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.7943024857632179,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.4630045177531933,
+      "choice": 1
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.4484240362941871,
+      "choice": 1
+    },
+    {
+      "condition": "accuracy",
+      "rt_s": 0.3862724240595014,
+      "choice": 0
+    },
+    {
+      "condition": "speed",
+      "rt_s": 0.47582565557459733,
+      "choice": 1
+    }
+  ],
+  "attempts": [],
+  "complete": true,
+  "load_start": [
+    14.28759765625,
+    9.88427734375,
+    4.9892578125
+  ],
+  "historical": {
+    "seconds": 603.4981217019958,
+    "options": {
+      "max_iterations": 40,
+      "tolerance": 0.0001
+    },
+    "attempts": [
+      {
+        "initial": {
+          "ddm": {
+            "drift": 1.5,
+            "a_speed": 1.0,
+            "a_accuracy": 1.45,
+            "t0_speed": 0.1955237092282453,
+            "t0_accuracy": 0.3035991968519374
+          },
+          "rates": [
+            0.03,
+            0.03
+          ],
+          "guess": {
+            "mu": -1.6094379124341003,
+            "sigma": 0.2
+          }
+        },
+        "estimate": {
+          "ddm": {
+            "drift": 1.4422631461697666,
+            "a_speed": 1.2593871123865192,
+            "a_accuracy": 1.4679020080386527,
+            "t0_speed": 0.23002776983549136,
+            "t0_accuracy": 0.29391746127938695
+          },
+          "rates": [
+            0.040351170929640155,
+            1.7433220334999313e-52
+          ],
+          "guess": {
+            "mu": -1.4391423247067106,
+            "sigma": 0.08
+          }
+        },
+        "history": [
+          -57.96172167622454,
+          -36.815923024661586,
+          -36.18919788791879,
+          -35.45168000111424,
+          -34.341553579755136,
+          -32.36725374668343,
+          -28.98973540611227,
+          -27.827024748388297,
+          -27.826880891812436,
+          -27.826880679757952
+        ],
+        "success": true,
+        "status": "converged",
+        "optimizations": [
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 660,
+            "log_likelihood": -36.23270806561227
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 552,
+            "log_likelihood": -35.66329713143657
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 922,
+            "log_likelihood": -34.23248027954195
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 673,
+            "log_likelihood": -32.08483356207298
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 651,
+            "log_likelihood": -28.882064128472415
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 450,
+            "log_likelihood": -23.898765926963808
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 909,
+            "log_likelihood": -20.318225953905248
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 479,
+            "log_likelihood": -20.260637074603906
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 145,
+            "log_likelihood": -20.260684340828455
+          }
+        ],
+        "guess_updates": [
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated"
+        ]
+      },
+      {
+        "initial": {
+          "ddm": {
+            "drift": 1.5,
+            "a_speed": 1.0,
+            "a_accuracy": 1.45,
+            "t0_speed": 0.3305753945345575,
+            "t0_accuracy": 0.3861865564515174
+          },
+          "rates": [
+            0.1,
+            0.1
+          ],
+          "guess": {
+            "mu": -1.2729656758128873,
+            "sigma": 0.35
+          }
+        },
+        "estimate": {
+          "ddm": {
+            "drift": 1.4887165292854458,
+            "a_speed": 1.019106309870903,
+            "a_accuracy": 1.4760261504768624,
+            "t0_speed": 0.3021621480226042,
+            "t0_accuracy": 0.29367086566905315
+          },
+          "rates": [
+            0.09872023516206398,
+            4.571564923431163e-08
+          ],
+          "guess": {
+            "mu": -1.1611227028703706,
+            "sigma": 0.2809556625356474
+          }
+        },
+        "history": [
+          -50.04390593152413,
+          -27.11781893998876,
+          -25.2825753493031,
+          -24.466141476493014,
+          -23.67515051591691,
+          -22.468879823361622,
+          -20.853033011051092,
+          -19.66924689992323,
+          -19.058042268300596,
+          -18.69986221133878,
+          -18.455509461279153,
+          -18.266703692275545,
+          -18.115449263906484,
+          -17.98286665984065,
+          -17.868518420757667,
+          -17.763833426380895,
+          -17.665156344721467,
+          -17.57009429531154,
+          -17.47774668733122,
+          -17.387932237089508,
+          -17.297597918183833,
+          -17.209445731570497,
+          -17.12270251115536,
+          -17.040188244714674,
+          -16.968755849119574,
+          -16.910697795445515,
+          -16.863562289934702,
+          -16.827161379056122,
+          -16.799027770851048,
+          -16.775074524907797,
+          -16.753888268994096,
+          -16.733246293680033,
+          -16.714907780455935,
+          -16.697720742208066,
+          -16.681209890343226,
+          -16.665004195677003,
+          -16.64876985845529,
+          -16.632166496299902,
+          -16.61481428774982,
+          -16.59625811533698,
+          -16.575923112098444
+        ],
+        "success": false,
+        "status": "iteration limit reached",
+        "optimizations": [
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 719,
+            "log_likelihood": 13.19645240402679
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1323,
+            "log_likelihood": 10.82224479011523
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 745,
+            "log_likelihood": 9.582157982693182
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 815,
+            "log_likelihood": 8.392704780078727
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 543,
+            "log_likelihood": 6.962081034171792
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 574,
+            "log_likelihood": 5.233656014649879
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1063,
+            "log_likelihood": 3.748417199383767
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 649,
+            "log_likelihood": 2.6044058993593744
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 2113,
+            "log_likelihood": 1.6010262051869297
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 901,
+            "log_likelihood": 0.6864228402777854
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1253,
+            "log_likelihood": -0.041968217008513165
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 859,
+            "log_likelihood": -0.6691203672783637
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 794,
+            "log_likelihood": -1.1377353707543474
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 198,
+            "log_likelihood": -1.5607060689273418
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 658,
+            "log_likelihood": -1.8953707120623076
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 601,
+            "log_likelihood": -2.1611240037676183
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1180,
+            "log_likelihood": -2.411924687159159
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 477,
+            "log_likelihood": -2.6344950551568527
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 449,
+            "log_likelihood": -2.825854832868373
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 827,
+            "log_likelihood": -2.990782087604912
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 704,
+            "log_likelihood": -3.1499583936337707
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 704,
+            "log_likelihood": -3.2930086920893675
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 767,
+            "log_likelihood": -3.427358932254287
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 567,
+            "log_likelihood": -3.5434815721324426
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1073,
+            "log_likelihood": -3.6236953885855083
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 197,
+            "log_likelihood": -3.6709456909781277
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 719,
+            "log_likelihood": -3.7010176119792515
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 517,
+            "log_likelihood": -3.7005432499436157
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 469,
+            "log_likelihood": -3.6906153992780606
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 458,
+            "log_likelihood": -3.679229594777315
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 831,
+            "log_likelihood": -3.665197311905347
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 443,
+            "log_likelihood": -3.668374308922292
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 626,
+            "log_likelihood": -3.660200644400428
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 415,
+            "log_likelihood": -3.6501261421687357
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 442,
+            "log_likelihood": -3.6388578089151444
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 418,
+            "log_likelihood": -3.6269486734928913
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 786,
+            "log_likelihood": -3.6143363881005355
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 823,
+            "log_likelihood": -3.600805943134044
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 745,
+            "log_likelihood": -3.586091045884327
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 469,
+            "log_likelihood": -3.569789593792077
+          }
+        ],
+        "guess_updates": [
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated"
+        ]
+      },
+      {
+        "initial": {
+          "ddm": {
+            "drift": 1.5,
+            "a_speed": 1.0,
+            "a_accuracy": 1.45,
+            "t0_speed": 0.3714187904036233,
+            "t0_accuracy": 0.445373815096794
+          },
+          "rates": [
+            0.2,
+            0.2
+          ],
+          "guess": {
+            "mu": -0.916290731874155,
+            "sigma": 0.55
+          }
+        },
+        "estimate": {
+          "ddm": {
+            "drift": 1.504959927187814,
+            "a_speed": 1.0284859402887523,
+            "a_accuracy": 1.4790058791263916,
+            "t0_speed": 0.30218330089951684,
+            "t0_accuracy": 0.2935979885639541
+          },
+          "rates": [
+            0.13156906870464172,
+            0.0001524202693316296
+          ],
+          "guess": {
+            "mu": -1.0671892444301307,
+            "sigma": 0.3080034673964821
+          }
+        },
+        "history": [
+          -91.02934324917214,
+          -44.633359431261255,
+          -37.660521589489605,
+          -34.58102695569713,
+          -31.867431388349996,
+          -29.168338592076097,
+          -27.065831121649715,
+          -25.680734950796364,
+          -24.73342931025689,
+          -23.936481858487344,
+          -23.04414711241837,
+          -22.080215514106303,
+          -21.324139263651375,
+          -20.837713476644147,
+          -20.48986772452399,
+          -20.194168568597192,
+          -19.924384952935256,
+          -19.670963410087634,
+          -19.437361279583627,
+          -19.213640634029986,
+          -18.999345794268304,
+          -18.794388590139135,
+          -18.597369956787134,
+          -18.410930911858806,
+          -18.231242534459156,
+          -18.06110239829404,
+          -17.897775262904467,
+          -17.745062648250197,
+          -17.60254516774228,
+          -17.474467895719517,
+          -17.35978374091184,
+          -17.2590229435953,
+          -17.170976312920452,
+          -17.09485819004631,
+          -17.02928151050868,
+          -16.97307951725429,
+          -16.92509569188055,
+          -16.884119406397822,
+          -16.847819697383922,
+          -16.817140344752183,
+          -16.790486286017945
+        ],
+        "success": false,
+        "status": "iteration limit reached",
+        "optimizations": [
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1392,
+            "log_likelihood": 28.615541194723928
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 2199,
+            "log_likelihood": 22.38530575530136
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1156,
+            "log_likelihood": 19.36685060806556
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1429,
+            "log_likelihood": 17.792649893564743
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1450,
+            "log_likelihood": 16.857917648155578
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 958,
+            "log_likelihood": 16.344991482026963
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1386,
+            "log_likelihood": 15.794180554185147
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 768,
+            "log_likelihood": 14.993340505641434
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1108,
+            "log_likelihood": 13.93082728360991
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1006,
+            "log_likelihood": 12.6705153650587
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 893,
+            "log_likelihood": 11.309757965143849
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 650,
+            "log_likelihood": 10.10607112295453
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 854,
+            "log_likelihood": 9.044835560722808
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 637,
+            "log_likelihood": 7.905027195559714
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 556,
+            "log_likelihood": 6.684109353036273
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 834,
+            "log_likelihood": 5.418942408099581
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1048,
+            "log_likelihood": 4.194526551978581
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1884,
+            "log_likelihood": 3.0559193802268565
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 822,
+            "log_likelihood": 2.076033249190713
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 932,
+            "log_likelihood": 1.1894735057448997
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1295,
+            "log_likelihood": 0.3870319251002723
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 481,
+            "log_likelihood": -0.32275464342237825
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 946,
+            "log_likelihood": -0.9472385477165943
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 768,
+            "log_likelihood": -1.4741164666204405
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 705,
+            "log_likelihood": -1.931737760453287
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 814,
+            "log_likelihood": -2.31645630015798
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1870,
+            "log_likelihood": -2.656110602527061
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 187,
+            "log_likelihood": -2.937117870504533
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 812,
+            "log_likelihood": -3.1673958914646
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 806,
+            "log_likelihood": -3.331798076181273
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 463,
+            "log_likelihood": -3.4666477217802285
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 677,
+            "log_likelihood": -3.5536814485586152
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 664,
+            "log_likelihood": -3.613894468124143
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 522,
+            "log_likelihood": -3.651889414297054
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 1179,
+            "log_likelihood": -3.67578153898088
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 327,
+            "log_likelihood": -3.6894206075561478
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 561,
+            "log_likelihood": -3.6939027519816907
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 440,
+            "log_likelihood": -3.6929126237694057
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 549,
+            "log_likelihood": -3.705698965925585
+          },
+          {
+            "success": true,
+            "message": "Optimization terminated successfully.",
+            "evaluations": 327,
+            "log_likelihood": -3.7025376292634427
+          }
+        ],
+        "guess_updates": [
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated",
+          "updated"
+        ]
+      }
+    ],
+    "success": false,
+    "status": "iteration limit reached",
+    "estimates": {
+      "drift": 1.4887165292854458,
+      "a_speed": 1.019106309870903,
+      "a_accuracy": 1.4760261504768624,
+      "t0_speed": 0.3021621480226042,
+      "t0_accuracy": 0.29367086566905315,
+      "delta_t0": -0.008491282353551066,
+      "delta_a": 0.45691984060595936,
+      "pi_speed": 0.09872023516206398,
+      "pi_accuracy": 4.571564923431163e-08,
+      "mu": -1.1611227028703706,
+      "sigma": 0.2809556625356474
+    },
+    "bounds": {
+      "ddm": [
+        [
+          -4.0,
+          4.0
+        ],
+        [
+          0.25,
+          2.5
+        ],
+        [
+          0.25,
+          2.5
+        ],
+        [
+          0.0,
+          0.8
+        ],
+        [
+          0.0,
+          0.8
+        ]
+      ],
+      "rates": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "mu": [
+        -2.995732273553991,
+        -0.2231435513142097
+      ],
+      "sigma": [
+        0.08,
+        1.0
+      ]
+    },
+    "log_likelihood": -16.575923112098444,
+    "iterations": 40,
+    "fitted_distribution": {
+      "quantile_probabilities": [
+        0.05,
+        0.25,
+        0.5,
+        0.75,
+        0.95
+      ],
+      "quantile_s": [
+        0.19725585364855788,
+        0.25907843701580374,
+        0.3131344265422584,
+        0.3784690467310786,
+        0.49708623228310406
+      ],
+      "mean_s": 0.32574035867960416,
+      "sd_s": 0.0933546831582346,
+      "mass_below_true_onsets": {
+        "speed": 0.43939017173058315,
+        "accuracy": 0.43939017173058315
+      }
+    },
+    "classification": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 195,
+      "fn": 0,
+      "mean_posterior_guesses": 1.0,
+      "mean_posterior_ordinary": 0.023711228752415704,
+      "auc": 1.0
+    },
+    "guess_posteriors": [
+      0.07378011078586873,
+      0.02106906408169816,
+      3.693048093466135e-09,
+      2.6877999226781498e-08,
+      0.01580334183259204,
+      2.3798136263361675e-14,
+      0.002275313679817706,
+      8.552127353704276e-10,
+      0.0382762636446319,
+      3.212082898039903e-09,
+      2.703114068402679e-09,
+      0.271110281731971,
+      1.3614157721703595e-11,
+      0.02993187698934704,
+      0.13366708188078374,
+      0.0003647479407356297,
+      1.528248783064356e-08,
+      0.225771857120885,
+      1.5651807492434808e-08,
+      1.0,
+      5.5607143550460546e-08,
+      2.299733041983076e-15,
+      0.03469071908603235,
+      0.03241058184603663,
+      1.5233254414363654e-08,
+      3.376342711005546e-09,
+      0.016276339122284027,
+      2.378454590444147e-09,
+      0.008308600136301914,
+      0.1621970986013904,
+      3.697196814933043e-13,
+      3.14959160073822e-10,
+      0.028865608688765053,
+      8.304404769803194e-11,
+      2.957034147059369e-13,
+      0.03878498675989746,
+      6.369671028470437e-10,
+      2.398387823647979e-11,
+      2.2949185687578432e-07,
+      3.831980385805354e-09,
+      4.0446679680602936e-05,
+      0.0006259043476137464,
+      0.019371356654576947,
+      2.2442439641198314e-10,
+      0.021450728210456547,
+      1.0,
+      6.139254705002597e-09,
+      0.06378530078162607,
+      2.2261305163739328e-08,
+      6.42426182336565e-14,
+      1.0285000887948004e-09,
+      6.407749887510472e-09,
+      0.026672372755711615,
+      1.5735003366279282e-12,
+      1.6815783095215374e-08,
+      6.471064157201577e-14,
+      4.355980910938538e-09,
+      0.00486393444961829,
+      0.01239286398044667,
+      9.181075261555741e-09,
+      7.894192656311035e-10,
+      0.20449352395460338,
+      7.6499530838898e-11,
+      0.00023795725781832283,
+      0.19441288637872972,
+      2.914402959454791e-10,
+      8.399208691253141e-10,
+      0.024098822375635466,
+      0.03212967046477469,
+      0.04148792137528783,
+      1.290627887663891e-09,
+      0.010093754213836438,
+      6.814618794027637e-09,
+      0.04827019700084217,
+      3.715739360401068e-09,
+      2.215881882799513e-08,
+      1.3388710875232922e-10,
+      1.0,
+      5.496788579465523e-09,
+      0.01356382743622447,
+      1.135845539166095e-07,
+      0.014138519325143682,
+      0.005599668411523009,
+      2.1436178324736995e-09,
+      0.016313347331284124,
+      3.2707732956839186e-08,
+      0.036795382729757894,
+      0.18354198418214412,
+      0.04741660590112158,
+      1.4177636500110955e-10,
+      1.3034115730117486e-10,
+      1.4129105671579215e-09,
+      3.829606787271378e-10,
+      0.012563500193408583,
+      1.1548549638875677e-08,
+      1.4395728682296899e-08,
+      0.037112836080869314,
+      7.787531155940988e-10,
+      0.021626826733801553,
+      1.0780215716462142e-11,
+      5.748796576860712e-11,
+      0.011528214594109012,
+      5.782167926205291e-10,
+      0.08407009273434422,
+      0.21821375741057633,
+      0.1051504342147487,
+      3.1173129861043123e-12,
+      1.7342191471853219e-09,
+      7.019791098660941e-08,
+      0.006526619221954654,
+      8.612428345132585e-08,
+      1.4659981089268831e-08,
+      0.03557126424539614,
+      0.07270737919697673,
+      1.8562736060615105e-08,
+      3.9643781448343646e-07,
+      3.554123397035074e-10,
+      9.915138729728296e-09,
+      0.030431986102500818,
+      0.029144636557115505,
+      3.525629871287933e-10,
+      0.047139201368015624,
+      1.9276039216354535e-09,
+      1.851692052951042e-10,
+      0.05629199580848379,
+      0.43366478282526877,
+      1.7199967517268657e-10,
+      0.029963616989376277,
+      1.269601393828545e-08,
+      0.03716025479747402,
+      2.5184412100458725e-12,
+      1.1918786692664459e-07,
+      0.010366615617562311,
+      2.8532484467529652e-11,
+      2.1978399879329535e-10,
+      1.1482242178505885e-08,
+      1.1284879280639126e-08,
+      5.8353062897722154e-12,
+      1.0,
+      2.6379059761930505e-09,
+      0.021210362085679734,
+      0.07901722678875808,
+      0.010180508403644418,
+      1.1530284519596575e-07,
+      2.5229839888066435e-05,
+      2.8676074173624713e-08,
+      0.02379387450679888,
+      1.1917354385073614e-08,
+      0.01888816481608064,
+      9.654443149892603e-12,
+      0.03500118350675669,
+      1.0,
+      8.398237599940947e-09,
+      1.387670191114195e-08,
+      5.26714782445224e-10,
+      0.013145724283556356,
+      0.004865726412614999,
+      0.03627386859126257,
+      0.16279659660284812,
+      5.778846711620781e-09,
+      0.10407518881295055,
+      0.0366046493304852,
+      3.3159226884175215e-11,
+      0.0428248415562686,
+      0.03862617120165048,
+      1.4131026866203663e-08,
+      1.1333974323197244e-10,
+      1.0566922616161791e-09,
+      0.025719918501626533,
+      1.7547680182375498e-08,
+      0.006261602956102493,
+      7.626191124746158e-10,
+      0.03785197306709106,
+      0.013649068657202735,
+      3.5598559040618626e-09,
+      0.009321762586105556,
+      0.020362620387181306,
+      6.755300622612606e-05,
+      0.05124857185254943,
+      4.00729311881041e-09,
+      0.03994292608732236,
+      0.005291520577952994,
+      0.01744691077387683,
+      0.0412350186299904,
+      4.59829689702851e-09,
+      0.006478104449843905,
+      0.014435286399915113,
+      2.7197853019808593e-11,
+      0.022583634093954277,
+      0.02479303854697906,
+      7.794267966957199e-08,
+      0.046698993232279745,
+      0.01959320035837346,
+      0.09124352121666288,
+      0.017354816419149852,
+      2.1145990430163527e-10,
+      1.264369447803638e-08,
+      0.027499943229166792,
+      3.829189074149312e-07,
+      0.022663312753936623
+    ],
+    "bound_hits": {
+      "pi_accuracy": "lower"
+    },
+    "median_error_s": 0.08813442654225842,
+    "quantile_errors_s": [
+      0.040571608271633586,
+      0.0651066623313323,
+      0.08813442654225842,
+      0.11747746647487739,
+      0.17398418792494297
+    ]
+  },
+  "reference": {
+    "log_likelihood": -37.07973189587002,
+    "success": true,
+    "status": "Optimization terminated successfully.",
+    "evaluations": 1,
+    "reused": true,
+    "seconds": 0.014395253965631127,
+    "estimate": [
+      1.3611796598506434,
+      1.2513264237254083,
+      1.4542837418444956,
+      0.19576430865297886,
+      0.29428381196761405,
+      0.0,
+      0.0,
+      -1.6094379124341003,
+      0.54
+    ],
+    "delta_t0_ms": 98.51950331463519,
+    "delta_a": 0.20295731811908735
+  },
+  "summary": {
+    "state": "finite_incumbent",
+    "log_likelihood": -16.575923112098444,
+    "gain_over_nested": 20.503808783771575,
+    "estimate": {
+      "drift": 1.4887165292854458,
+      "a_speed": 1.019106309870903,
+      "a_accuracy": 1.4760261504768624,
+      "t0_speed": 0.3021621480226042,
+      "t0_accuracy": 0.29367086566905315,
+      "pi_speed": 0.09872023516206398,
+      "pi_accuracy": 4.571564923431163e-08,
+      "mu": -1.1611227028703706,
+      "sigma": 0.2809556625356474
+    },
+    "bound_hits": {
+      "pi_accuracy": "lower"
+    },
+    "delta_t0_ms": -8.491282353551066,
+    "delta_a": 0.45691984060595936,
+    "ddm_errors": {
+      "drift": -0.011283470714554156,
+      "a_speed": 0.019106309870903004,
+      "a_accuracy": 0.02602615047686241,
+      "t0_speed": 0.0021621480226042267,
+      "t0_accuracy": -0.0063291343309468395
+    },
+    "t0_error_ms": -8.491282353551066,
+    "delta_a_error": 0.006919840605959404,
+    "distribution": {
+      "quantile_probabilities": [
+        0.05,
+        0.25,
+        0.5,
+        0.75,
+        0.95
+      ],
+      "quantile_s": [
+        0.19725585364855788,
+        0.25907843701580374,
+        0.3131344265422584,
+        0.3784690467310786,
+        0.49708623228310406
+      ],
+      "mean_s": 0.32574035867960416,
+      "sd_s": 0.0933546831582346,
+      "mass_below_true_onsets": {
+        "speed": 0.43939017173058315,
+        "accuracy": 0.43939017173058315
+      }
+    },
+    "posterior": [
+      0.07378011078586873,
+      0.02106906408169816,
+      3.693048093466135e-09,
+      2.6877999226781498e-08,
+      0.01580334183259204,
+      2.3798136263361675e-14,
+      0.002275313679817706,
+      8.552127353704276e-10,
+      0.0382762636446319,
+      3.212082898039903e-09,
+      2.703114068402679e-09,
+      0.271110281731971,
+      1.3614157721703595e-11,
+      0.02993187698934704,
+      0.13366708188078374,
+      0.0003647479407356297,
+      1.528248783064356e-08,
+      0.225771857120885,
+      1.5651807492434808e-08,
+      1.0,
+      5.5607143550460546e-08,
+      2.299733041983076e-15,
+      0.03469071908603235,
+      0.03241058184603663,
+      1.5233254414363654e-08,
+      3.376342711005546e-09,
+      0.016276339122284027,
+      2.378454590444147e-09,
+      0.008308600136301914,
+      0.1621970986013904,
+      3.697196814933043e-13,
+      3.14959160073822e-10,
+      0.028865608688765053,
+      8.304404769803194e-11,
+      2.957034147059369e-13,
+      0.03878498675989746,
+      6.369671028470437e-10,
+      2.398387823647979e-11,
+      2.2949185687578432e-07,
+      3.831980385805354e-09,
+      4.0446679680602936e-05,
+      0.0006259043476137464,
+      0.019371356654576947,
+      2.2442439641198314e-10,
+      0.021450728210456547,
+      1.0,
+      6.139254705002597e-09,
+      0.06378530078162607,
+      2.2261305163739328e-08,
+      6.42426182336565e-14,
+      1.0285000887948004e-09,
+      6.407749887510472e-09,
+      0.026672372755711615,
+      1.5735003366279282e-12,
+      1.6815783095215374e-08,
+      6.471064157201577e-14,
+      4.355980910938538e-09,
+      0.00486393444961829,
+      0.01239286398044667,
+      9.181075261555741e-09,
+      7.894192656311035e-10,
+      0.20449352395460338,
+      7.6499530838898e-11,
+      0.00023795725781832283,
+      0.19441288637872972,
+      2.914402959454791e-10,
+      8.399208691253141e-10,
+      0.024098822375635466,
+      0.03212967046477469,
+      0.04148792137528783,
+      1.290627887663891e-09,
+      0.010093754213836438,
+      6.814618794027637e-09,
+      0.04827019700084217,
+      3.715739360401068e-09,
+      2.215881882799513e-08,
+      1.3388710875232922e-10,
+      1.0,
+      5.496788579465523e-09,
+      0.01356382743622447,
+      1.135845539166095e-07,
+      0.014138519325143682,
+      0.005599668411523009,
+      2.1436178324736995e-09,
+      0.016313347331284124,
+      3.2707732956839186e-08,
+      0.036795382729757894,
+      0.18354198418214412,
+      0.04741660590112158,
+      1.4177636500110955e-10,
+      1.3034115730117486e-10,
+      1.4129105671579215e-09,
+      3.829606787271378e-10,
+      0.012563500193408583,
+      1.1548549638875677e-08,
+      1.4395728682296899e-08,
+      0.037112836080869314,
+      7.787531155940988e-10,
+      0.021626826733801553,
+      1.0780215716462142e-11,
+      5.748796576860712e-11,
+      0.011528214594109012,
+      5.782167926205291e-10,
+      0.08407009273434422,
+      0.21821375741057633,
+      0.1051504342147487,
+      3.1173129861043123e-12,
+      1.7342191471853219e-09,
+      7.019791098660941e-08,
+      0.006526619221954654,
+      8.612428345132585e-08,
+      1.4659981089268831e-08,
+      0.03557126424539614,
+      0.07270737919697673,
+      1.8562736060615105e-08,
+      3.9643781448343646e-07,
+      3.554123397035074e-10,
+      9.915138729728296e-09,
+      0.030431986102500818,
+      0.029144636557115505,
+      3.525629871287933e-10,
+      0.047139201368015624,
+      1.9276039216354535e-09,
+      1.851692052951042e-10,
+      0.05629199580848379,
+      0.43366478282526877,
+      1.7199967517268657e-10,
+      0.029963616989376277,
+      1.269601393828545e-08,
+      0.03716025479747402,
+      2.5184412100458725e-12,
+      1.1918786692664459e-07,
+      0.010366615617562311,
+      2.8532484467529652e-11,
+      2.1978399879329535e-10,
+      1.1482242178505885e-08,
+      1.1284879280639126e-08,
+      5.8353062897722154e-12,
+      1.0,
+      2.6379059761930505e-09,
+      0.021210362085679734,
+      0.07901722678875808,
+      0.010180508403644418,
+      1.1530284519596575e-07,
+      2.5229839888066435e-05,
+      2.8676074173624713e-08,
+      0.02379387450679888,
+      1.1917354385073614e-08,
+      0.01888816481608064,
+      9.654443149892603e-12,
+      0.03500118350675669,
+      1.0,
+      8.398237599940947e-09,
+      1.387670191114195e-08,
+      5.26714782445224e-10,
+      0.013145724283556356,
+      0.004865726412614999,
+      0.03627386859126257,
+      0.16279659660284812,
+      5.778846711620781e-09,
+      0.10407518881295055,
+      0.0366046493304852,
+      3.3159226884175215e-11,
+      0.0428248415562686,
+      0.03862617120165048,
+      1.4131026866203663e-08,
+      1.1333974323197244e-10,
+      1.0566922616161791e-09,
+      0.025719918501626533,
+      1.7547680182375498e-08,
+      0.006261602956102493,
+      7.626191124746158e-10,
+      0.03785197306709106,
+      0.013649068657202735,
+      3.5598559040618626e-09,
+      0.009321762586105556,
+      0.020362620387181306,
+      6.755300622612606e-05,
+      0.05124857185254943,
+      4.00729311881041e-09,
+      0.03994292608732236,
+      0.005291520577952994,
+      0.01744691077387683,
+      0.0412350186299904,
+      4.59829689702851e-09,
+      0.006478104449843905,
+      0.014435286399915113,
+      2.7197853019808593e-11,
+      0.022583634093954277,
+      0.02479303854697906,
+      7.794267966957199e-08,
+      0.046698993232279745,
+      0.01959320035837346,
+      0.09124352121666288,
+      0.017354816419149852,
+      2.1145990430163527e-10,
+      1.264369447803638e-08,
+      0.027499943229166792,
+      3.829189074149312e-07,
+      0.022663312753936623
+    ],
+    "classification": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 195,
+      "fn": 0,
+      "mean_posterior_guesses": 1.0,
+      "mean_posterior_ordinary": 0.023711228752415704,
+      "auc": 1.0
+    },
+    "seconds": 603.4981217019958,
+    "reused": true,
+    "status": "iteration limit reached"
+  },
+  "load_finish": [
+    14.28759765625,
+    9.88427734375,
+    4.9892578125
+  ]
+}
