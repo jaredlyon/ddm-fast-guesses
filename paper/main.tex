@@ -1,0 +1,98 @@
+\documentclass{article}
+
+% Preprint mode displays the author blocks.
+\usepackage[preprint]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\title{Fast guesses and non-decision time in the drift-diffusion model}
+% Replace the affiliation and email placeholders with each author's details.
+\author{%
+  Leo Zheng \\
+  Affiliation \\
+  \texttt{email@example.com} \\
+  \And
+  Wonjae Lee \\
+  Affiliation \\
+  \texttt{email@example.com} \\
+  \And
+  Jichuan Wu \\
+  Affiliation \\
+  \texttt{email@example.com} \\
+  \AND
+  Jared Lyon \\
+  Affiliation \\
+  \texttt{email@example.com} \\
+  \And
+  Haesung Becker \\
+  Affiliation \\
+  \texttt{email@example.com} \\
+}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+A participant judging the direction of moving dots can respond sooner by requiring less evidence before choosing left or right. A few trials on which the participant presses a key before the motion is clear can also shorten the fastest response times. These two changes have different implications for what speed instructions do. The first concerns the amount of evidence required for a decision. The second can alter how much time a model assigns to processes such as encoding the stimulus and executing the response, even if those processes take just as long under both instructions.
+
+The drift-diffusion model (DDM) makes this ambiguity precise. Noisy evidence accumulates until it reaches one of two choice boundaries. Boundary separation represents response caution, drift rate describes the average rate of evidence accumulation, and an additive non-decision time, \(t_0\), shifts the response-time distribution. Consider a participant whose non-decision time is 300 ms in both conditions and who makes a single 180 ms guess under speed emphasis. In a DDM with one fixed \(t_0\) per condition, a speed-condition estimate of 300 ms assigns that observation zero likelihood. A fit that treats every trial as an ordinary decision must place speed-condition \(t_0\) below 180 ms. The accuracy-condition estimate faces no corresponding constraint from that trial. A positive estimate of \(\Delta t_0\), defined here as accuracy minus speed, can therefore arise from a guess in the faster condition.
+
+We ask how often this mechanism produces a false detection, whether accounting for guesses preserves sensitivity to a genuine 40 ms difference, and when a simple response-time cutoff achieves comparable recovery. We first compare estimators on the same simulated decisions, where the true contrast and the timing of guesses are known. We then ask how much the inferred contrast changes in human motion judgments when the fit accommodates both fast responses and variation across ordinary trials. The distinction matters because a simulation can establish the cause of an estimation error, whereas the human data reveal how strongly a psychological interpretation depends on the fitted model.
+
+\section{Literature review}
+
+\subsection{What changes under speed instructions?}
+
+Speed--accuracy experiments provide a direct test of the interpretation of DDM parameters. Wider boundaries under accuracy emphasis have a straightforward behavioral interpretation: the participant waits for more evidence. \citet{lerche2018} examined a less straightforward finding in validation studies, where accuracy emphasis also increased estimated non-decision time. They used parameter-recovery simulations to investigate whether estimation bias could account for that pattern. \citet{dutilh2019} approached the problem through a blinded analysis of experimental data. Analysts often inferred a non-decision-time difference alongside a change in caution. The experimental manipulation was known, but the participants' latent processing times were not observable. This leaves room for both a genuine change in processing and an error induced by the assumptions of the fit.
+
+The perceptual task itself supplies a competing explanation for early responses. In a reanalysis of the Dutilh data, \citet{smith2020} allowed the quality of motion evidence to develop gradually after stimulus onset. Their model accounted for fast errors under speed emphasis through diffusion noise acting before a reliable motion signal had developed. A fast error can thus occur within an accumulation process. In our empirical analysis, the probability assigned to the guess component describes compatibility with a fitted response-time and choice distribution. Establishing that a particular participant deliberately guessed would require additional evidence.
+
+\subsection{When can trimming substitute for a mixture?}
+
+\citet{ratcliff2002} showed that contaminant reaction times and across-trial variability can distort diffusion parameter estimates, and investigated recovery when contaminants were incorporated into fitting. Their work motivates modeling a second response process. Here the inferential target is a \emph{difference between conditions}. Even a low overall contamination rate can matter if the fastest contaminants concentrate in the speed condition. The analytical EZ estimator offers a complementary baseline. It derives parameters from accuracy and the mean and variance of correct reaction times \citep{wagenmakers2007}. A single very fast observation can affect those summaries, but it does not impose the trial-level likelihood constraint illustrated above.
+
+Whether a mixture adds value depends on where guesses fall. If every guess precedes 250 ms and every ordinary response follows it, a 250 ms cutoff separates the two processes exactly. If their response times overlap, the same cutoff retains some guesses. A mixture can instead assign each observation a probability of belonging to either process, although that probability depends on the assumed timing of guesses. We examine separated and overlapping windows, then shift the fitted window away from the generating window in an exploratory sensitivity analysis. We calibrate each estimator on independent clean data and assess false detections alongside power, since a method that frequently reports a difference under the null can also appear highly sensitive when an effect is present.
+
+The comparison identifies a consequential boundary condition. With 400 trials per condition and speed-condition guesses spanning 150--350 ms, a 250 ms trim followed by standard maximum likelihood detected a difference in all 100 null datasets. The mixture supplied with the generating window did so in four. In the human data, the directly fitted mixture allowing across-trial variability retained a mean \(\Delta t_0\) of +57.2 ms across 20 participants (95% interval +33.8 to +80.6 ms). When data were generated from those fitted models with equal non-decision times, the same procedure recovered a mean of \(-1.4\) ms. The residual human contrast therefore warrants explanation even after accounting for the forms of guessing and variability examined here. Its size alone cannot identify which perceptual, decisional, or motor processes changed.
+
+\begin{thebibliography}{9}
+
+\bibitem[Dutilh et~al.(2019)]{dutilh2019}
+G.~Dutilh et~al.
+\newblock The quality of response time data inference: A blinded, collaborative
+assessment of the validity of cognitive models.
+\newblock \emph{Psychonomic Bulletin \& Review}, 26:1051--1069, 2019.
+\newblock \href{https://doi.org/10.3758/s13423-017-1417-2}{Article}.
+
+\bibitem[Lerche and Voss(2018)]{lerche2018}
+V.~Lerche and A.~Voss.
+\newblock Speed--accuracy manipulations and diffusion modeling:
+Lack of discriminant validity of the manipulation or of the parameter estimates?
+\newblock \emph{Behavior Research Methods}, 50:2568--2585, 2018.
+\newblock \href{https://doi.org/10.3758/s13428-018-1034-7}{Article}.
+
+\bibitem[Ratcliff and Tuerlinckx(2002)]{ratcliff2002}
+R.~Ratcliff and F.~Tuerlinckx.
+\newblock Estimating parameters of the diffusion model:
+Approaches to dealing with contaminant reaction times and parameter variability.
+\newblock \emph{Psychonomic Bulletin \& Review}, 9:438--481, 2002.
+\newblock \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC2474747/}{Article}.
+
+\bibitem[Smith and Lilburn(2020)]{smith2020}
+P.~L. Smith and S.~D. Lilburn.
+\newblock Vision for the blind: Visual psychophysics and blinded inference for decision models.
+\newblock \emph{Psychonomic Bulletin \& Review}, 2020.
+\newblock \href{https://doi.org/10.3758/s13423-020-01742-7}{Article}.
+
+\bibitem[Wagenmakers et~al.(2007)]{wagenmakers2007}
+E.-J. Wagenmakers, H.~L.~J. van der Maas, and R.~P.~P.~P. Grasman.
+\newblock An EZ-diffusion model for response time and accuracy.
+\newblock \emph{Psychonomic Bulletin \& Review}, 14:3--22, 2007.
+\newblock \href{https://doi.org/10.3758/BF03194023}{Article}.
+
+\end{thebibliography}
+
+\end{document}
