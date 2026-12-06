@@ -37,6 +37,11 @@ Details: [`ddm-milestone-3/FINDINGS_trimming_dutilh.md`](ddm-milestone-3/FINDING
 | `ddm-milestone-3/report/` | Report draft, final figures and tables, and the script that regenerates them |
 | `ddm-milestone-3/data/dutilh/` | The Dutilh et al. trial-level data (see [Data](#data)) |
 | `ddm-milestone-3/MILESTONE_3_1.md`, `README.md` | The benchmark design and audit notes |
+| `ddm-milestone-4/` | Milestone 4: adaptive mixture with a fitted lognormal guess distribution, piloted on six contamination scenarios |
+| `ddm-milestone-4-1/` | Milestone 4.1: optimization paths (EM, direct, hybrids) and constraint sensitivity for the adaptive mixture |
+| `ddm-milestone-4-2/` | Milestone 4.2: regularized (MAP) adaptive mixture and an independent seven-scenario panel |
+| `ddm-milestone-4-3/` | Milestone 4.3: replicated evaluation of six estimators at n = 100 and 400 with clean-null calibration ([`MILESTONE_4_3.md`](ddm-milestone-4-3/MILESTONE_4_3.md)) |
+| `paper/` | Paper draft (introduction and literature review), exported from Overleaf |
 
 ## Reproduce
 
