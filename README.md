@@ -12,6 +12,8 @@ Course project for DATA 275P (Fall 2026) by Leo Zheng, Wonjae Lee, Jichuan Wu, [
 
 ## Headline results
 
+### Fixed-window mixture (Milestone 3)
+
 | Study | Standard MLE | MLE, 250 ms trim | Mixture EM |
 |---|---:|---:|---:|
 | Guesses 150–250 ms, n = 400, true Δt₀ = 0 | +175.1 ms, 100% false positives | −0.7 ms, 5% | −0.7 ms, 5% |
@@ -23,6 +25,28 @@ Course project for DATA 275P (Fall 2026) by Leo Zheng, Wonjae Lee, Jichuan Wu, [
 - On the Dutilh data (20 participants, hard unbiased trials), the mixture with across-trial variability estimates a mean Δt₀ of +57 ms (95% CI +34 to +81). It recovers −1.4 ms on matched simulations with no true difference. Most of that difference is not a fast-guess artifact.
 
 Details: [`ddm-milestone-3/FINDINGS_trimming_dutilh.md`](ddm-milestone-3/FINDINGS_trimming_dutilh.md) and the methods and results draft [`ddm-milestone-3/report/REPORT_DRAFT.md`](ddm-milestone-3/report/REPORT_DRAFT.md).
+
+### Adaptive mixture (Milestone 4.3)
+
+Milestone 4 lets the mixture fit the guess distribution, a lognormal with free location, spread and per-condition rates, instead of assuming a fixed window. Milestone 4.3 compares it with the other estimators on 20 simulated datasets per cell: 6 guess scenarios × 2 true contrasts × 2 sample sizes. Each method's significance threshold is calibrated on 200 independent clean datasets per sample size. The mixtures are fitted by direct likelihood maximization (three Powell starts), not EM.
+
+Mean estimated Δt₀ with n = 400 trials per condition and true Δt₀ = 0, with significant results out of 20 in parentheses:
+
+| Guesses | Standard MLE | MLE, 250 ms trim | Fixed mixture, 170–270 ms | Adaptive mixture |
+|---|---:|---:|---:|---:|
+| None | +0.9 ms (1) | +0.9 ms (1) | +0.9 ms (1) | −1.8 ms (2) |
+| 5% of speed trials, 150–250 ms | +174.5 ms (20) | +0.8 ms (1) | +173.8 ms (20) | +0.8 ms (1) |
+| 10% of speed trials, 150–350 ms | +174.9 ms (20) | +70.0 ms (20) | +169.7 ms (20) | +6.9 ms (2) |
+| 12% of speed trials, lognormal, median 290 ms | +179.9 ms (20) | +63.3 ms (20) | +174.5 ms (20) | −1.5 ms (0) |
+| 22% of speed trials, gamma, mean 301 ms | +177.3 ms (20) | +70.9 ms (20) | +167.1 ms (20) | +2.3 ms (2) |
+| 23% of speed and 8% of accuracy trials, 330–500 ms | −10.6 ms (6) | −10.6 ms (6) | −10.6 ms (6) | −5.0 ms (5) |
+
+- The adaptive mixture removes nearly all of the fast-guess bias, including for guess distributions that no fixed window or cutoff describes. Across both sample sizes and true contrasts, its Δt₀ RMSE was lower than the fixed 170–270 ms mixture's in 18 of 20 contaminated cells.
+- A fixed window that misses some guesses (here, those faster than 170 ms) is almost as biased as standard MLE.
+- At n = 400, slow guesses (330–500 ms, among genuine responses) hide a true +40 ms difference from standard MLE, trimming and the fixed window: all three estimate −9.3 ms and detect it in 5 of 20 datasets. The adaptive mixture estimates +41.3 ms and detects it in 19. With no true difference it still flags 5 of 20, because the thresholds were calibrated on clean data.
+- The flexibility costs power at n = 100: on clean data with a true +40 ms difference, the adaptive mixture detects it in 9 of 20 datasets and standard MLE in 15. A weak prior on the guess rate and shape (MAP) restores 14 of 20 and otherwise performs about like the adaptive mixture.
+
+Details: [`ddm-milestone-4-3/MILESTONE_4_3.md`](ddm-milestone-4-3/MILESTONE_4_3.md) and the full findings in [`ddm-milestone-4-3/m43/results/all/FINDINGS.md`](ddm-milestone-4-3/m43/results/all/FINDINGS.md).
 
 ## Repository map
 
