@@ -1,0 +1,34 @@
+{
+  "cognitive": {
+    "full_matched_fits": 280,
+    "historical_fits": 260,
+    "ez_fits": 20,
+    "trial_posteriors": 171292,
+    "full_fit_failures": 0
+  },
+  "prediction": {
+    "methods": [
+      "adaptive_flat",
+      "beta_1_9",
+      "combined_9",
+      "fixed_broad",
+      "mix_wide_var",
+      "ordinary",
+      "trim250"
+    ],
+    "fold_records": 420,
+    "heldout_trial_scores": 109004
+  },
+  "figures": {
+    "figure-1-participant-contrasts.pdf": "fe560c402cf11686986638fbab4f5af86aabea18610b36ac52ef020a4b230bb5",
+    "figure-1-participant-contrasts.png": "979a3d430f3816ac6d83ac50bce4407cdf2bb299dc38cbf3128e8390374a5dc9",
+    "figure-2-group-contrasts.pdf": "0a2c0cff7df377ae1aa28423c5546772d7977b9b8e7ebb46e777a77d96a9e6ab",
+    "figure-2-group-contrasts.png": "a9b4fc0e34e2873b9db1f6ebde31ede71e8905d313e49615d12f69bef9a3dfec",
+    "figure-3-learned-density.pdf": "dbe9893811b0ea6609298ce4eeea773d6c80d3d049769b8bc05ee5fa44de7e43",
+    "figure-3-learned-density.png": "631071c9cdf05f65cf4aa8caaaba89797bdacd60207793cb8853ac4969b6dcb2",
+    "figure-4-prediction.pdf": "c61c712489bd819fe4bd9a6366031d7282bf3ffb4bdbdc545e3db781f822c80c",
+    "figure-4-prediction.png": "e8fd8e04c7a244fa502ad7a8857d8910f4d2154fbd3e415b6cbe02a0314c8a64",
+    "figure-5-identifiability.pdf": "c04d65ddd845f608c295bc0efdeba9c495b4b223ec7819df9334a8f7325d7671",
+    "figure-5-identifiability.png": "6052e7ecd7288dccdad975d01eb28dabd291f0c8c1f2b83f082b69382367cbb1"
+  }
+}

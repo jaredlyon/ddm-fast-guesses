@@ -1,0 +1,51 @@
+{
+  "shared_revision": "470511f31eee6b0916e00419ce55a7e4f6d7cd80",
+  "raw_csv_sha256": "9e653b85936ae7061139ded6b70792b6e1b45d35e8cafb945934d88616961283",
+  "codebook_sha256": "6696e82ef68564c5ed661abb84e7fd783ee92e7f21ead2e5b41de51c6e496f9f",
+  "plan_43_sha256": "32b10b99e2c01864e967cdf8a3de98ff0c74f30cde401c5f2f9797fa9d40b750",
+  "design_sha256": "c4e8878bb8447e8a51b6b1ddc4a16f60924f6db1dc7a775006eddba92dd66ce1",
+  "historical_loader_sha256": "05cae73eca37151cd902eec9e4b80b5f7ba091f4d491948a8ba79cea972686ad",
+  "starting_snapshot_sha256": "471fa427049b0fe568e3dd33f395a87296097c494121b2ebeae1121b5c016592",
+  "raw_rows": 56097,
+  "selected_rows": 15572,
+  "excluded_other_conditions": 40525,
+  "selected_missing": 0,
+  "selected_rt_exclusions": 0,
+  "participants": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "preflight_participants": [
+    1,
+    20
+  ],
+  "rt_units": "seconds, unscaled",
+  "choice": {
+    "error": 0,
+    "correct": 1
+  },
+  "min_validation_condition_n": 102,
+  "min_training_condition_n": 205,
+  "trial_id": "one-based source data row, excluding header",
+  "observations_sha256": "96b54f95252f4e2a1708c3ef53eab31e5ca0e7c29157c1a9ef004c7425c76e5d",
+  "folds_sha256": "6b8656510190475132fc92696cc84d6f89621bc8999a5bc1a08362c8a01ffbf2",
+  "trial-counts_sha256": "309f4b9d1e541e071869e90ea109914f13dcf8cdfee3c2c46b3367b97a8133ce"
+}

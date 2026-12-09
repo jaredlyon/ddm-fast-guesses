@@ -1,0 +1,22 @@
+{
+  "phase": "stage",
+  "plan_sha256": "32b10b99e2c01864e967cdf8a3de98ff0c74f30cde401c5f2f9797fa9d40b750",
+  "provenance_sha256": "89eb8f34f80a2e0063dad097d6dfec610f1483ae502c4fedfb292b30ed389cfa",
+  "inherited_files_verified": 777,
+  "datasets": 440,
+  "fits": 2900,
+  "complete_failures": [],
+  "selected_finite_incumbents": 0,
+  "nested": 692,
+  "optimizer_terminated": 2900,
+  "timing": null,
+  "timing_budget": {
+    "100": {
+      "primary_mean_seconds": 342.6151167732037,
+      "stop_above_seconds": 586.6635932114991,
+      "secondary_mean_seconds": 29.65113236873195
+    }
+  },
+  "issues": [],
+  "passed": true
+}

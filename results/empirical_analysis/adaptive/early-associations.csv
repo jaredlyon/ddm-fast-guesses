@@ -1,0 +1,9 @@
+method,drift,n,spearman_rho,rt_threshold_s
+fixed_broad,shared,20,-0.8170630104444178,0.25
+adaptive_flat,shared,20,-0.40643508672776374,0.25
+beta_1_9,shared,20,-0.4149834346321718,0.25
+combined_9,shared,20,-0.4149834346321718,0.25
+fixed_broad,free,20,-0.6663604864209826,0.25
+adaptive_flat,free,20,-0.48492446294096475,0.25
+beta_1_9,free,20,-0.40721220926452817,0.25
+combined_9,free,20,-0.4219775374630511,0.25

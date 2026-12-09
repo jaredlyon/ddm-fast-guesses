@@ -1,0 +1,14 @@
+Variables in raw_factorial_data.csv and raw_factorial_data.csv
+
+pp		participant
+trial		trial number in the entire experimental session
+block		the number of the trial block
+block.trial	trial number within the trial block
+ease		1: hard trials, 2: easy trials
+sa		1: speed instructions, 2: accuracy instructions
+bias		direction of eventual manipulated bias: left, right or no bias
+fix.dur		duration of the presentation of the fixation cross before stimulus
+stim		direction of the moving dots stimulus
+resp		button pressed
+correct		redundant: 1 if stim == resp, 0 otherwise
+rt		response time

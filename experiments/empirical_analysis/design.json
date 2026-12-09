@@ -1,0 +1,18 @@
+{
+  "subset": {"ease": 1, "bias": "no"},
+  "preflight": "lowest and highest numeric participant IDs",
+  "folds": 3,
+  "fold_seed": 2754401,
+  "bootstrap_seed": 2754402,
+  "bootstrap_replicates": 10000,
+  "drifts": ["shared", "free"],
+  "full_methods": ["ordinary", "trim250", "fixed_broad", "adaptive_flat", "beta_1_9", "combined_9", "fixed_narrow"],
+  "cv_drift": "shared",
+  "cv_primary": ["ordinary", "trim250", "fixed_broad", "adaptive_flat", "combined_9"],
+  "cv_extension": ["beta_1_9"],
+  "cv_optional": ["mix_wide_var"],
+  "windows": {"fixed_narrow": [0.15, 0.25], "fixed_broad": [0.001, 0.3]},
+  "illustrations": ["lower median shared adaptive MLE contrast", "largest absolute shared adaptive MLE vs combined MAP contrast difference"],
+  "early_threshold_s": 0.25,
+  "near_objective_gap": 1.0
+}

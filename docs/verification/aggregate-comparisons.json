@@ -1,0 +1,142 @@
+{
+  "table_comparisons": {
+    "early_benchmark": {
+      "paired_comparisons.csv": "byte-identical",
+      "summary.csv": "matching numerical and text values"
+    },
+    "fixed_window": {
+      "paired_comparisons.csv": "byte-identical",
+      "summary.csv": "byte-identical"
+    },
+    "fixed_window_robustness": {
+      "paired_comparisons.csv": "byte-identical",
+      "summary.csv": "byte-identical"
+    },
+    "adaptive_pilot": {
+      "fits.csv": "byte-identical",
+      "fixed_nuisance_slices.csv": "byte-identical",
+      "summary.csv": "byte-identical"
+    },
+    "adaptive_empirical": {
+      "adaptive-candidates.csv": "byte-identical",
+      "adaptive-cross-prior-objectives.csv": "byte-identical",
+      "adaptive-near-optimal.csv": "byte-identical",
+      "cognitive-group.csv": "byte-identical",
+      "cognitive-paired.csv": "byte-identical",
+      "cv-common-finite-by-participant.csv": "byte-identical",
+      "cv-common-finite-folds.csv": "byte-identical",
+      "cv-cross-prior-objectives.csv": "byte-identical",
+      "cv-folds.csv": "byte-identical",
+      "cv-paired.csv": "byte-identical",
+      "cv-participants.csv": "byte-identical",
+      "cv-summary.csv": "byte-identical",
+      "drift-objectives.csv": "byte-identical",
+      "early-associations.csv": "byte-identical",
+      "fixed-nuisance-slices.csv": "byte-identical",
+      "historical-participants.csv": "byte-identical",
+      "numerical-summary.csv": "byte-identical",
+      "participants.csv": "matching numerical and text values",
+      "posterior-by-condition.csv": "byte-identical",
+      "posterior-paired.csv": "byte-identical",
+      "posterior-rt-bins.csv": "byte-identical",
+      "trial-posteriors.csv": "byte-identical",
+      "cv-trial-scores.csv": "byte-identical"
+    },
+    "optimization": {
+      "em-final-step-diagnostics.csv": "byte-identical",
+      "m41-pilot-em-traces.csv": "byte-identical",
+      "m41-pilot-fits.csv": "byte-identical",
+      "m41-sensitivity-fits.csv": "byte-identical",
+      "m41-sensitivity-posteriors.csv": "byte-identical",
+      "m41-sensitivity-starts.csv": "byte-identical",
+      "m41-tiny-fits.csv": "byte-identical"
+    },
+    "regularization": {
+      "corrected-sensitivity.csv": "byte-identical",
+      "independent-aggregate.csv": "byte-identical",
+      "independent-fits.csv": "byte-identical",
+      "nested-inequalities.csv": "byte-identical",
+      "original-aggregate.csv": "byte-identical",
+      "original-fits.csv": "byte-identical"
+    },
+    "draft_claims": {
+      "detection.csv": "byte-identical",
+      "dutilh.csv": "byte-identical",
+      "numeric_claims.csv": "matching numerical and text values",
+      "recovery.csv": "byte-identical"
+    },
+    "historical_fits": {
+      "estimates.csv": "byte-identical",
+      "fit_check.csv": "byte-identical",
+      "participants.csv": "byte-identical",
+      "summary.csv": "byte-identical"
+    },
+    "historical_ordinary_null": {
+      "null_participants.csv": "byte-identical",
+      "null_summary.csv": "byte-identical"
+    },
+    "historical_variability_null": {
+      "null_participants.csv": "byte-identical",
+      "null_summary.csv": "byte-identical"
+    },
+    "replicated_all": {
+      "calibration-thresholds.csv": "byte-identical",
+      "contamination-recovery.csv": "byte-identical",
+      "detection.csv": "byte-identical",
+      "numerical.csv": "byte-identical",
+      "paired-detection.csv": "byte-identical",
+      "paired-errors.csv": "byte-identical",
+      "paired-prediction.csv": "byte-identical",
+      "parameter-recovery-terminated-only.csv": "byte-identical",
+      "parameter-recovery.csv": "byte-identical",
+      "prediction.csv": "byte-identical",
+      "calibration-fits.jsonl": "byte-identical",
+      "evaluation-fits.jsonl": "byte-identical",
+      "empirical-p-values.csv": "byte-identical"
+    },
+    "replicated_n100": {
+      "calibration-thresholds.csv": "byte-identical",
+      "contamination-recovery.csv": "byte-identical",
+      "detection.csv": "byte-identical",
+      "numerical.csv": "byte-identical",
+      "paired-detection.csv": "byte-identical",
+      "paired-errors.csv": "byte-identical",
+      "paired-prediction.csv": "byte-identical",
+      "parameter-recovery-terminated-only.csv": "byte-identical",
+      "parameter-recovery.csv": "byte-identical",
+      "prediction.csv": "byte-identical",
+      "calibration-fits.jsonl": "byte-identical",
+      "evaluation-fits.jsonl": "byte-identical",
+      "empirical-p-values.csv": "byte-identical"
+    },
+    "replicated_n400": {
+      "calibration-thresholds.csv": "byte-identical",
+      "contamination-recovery.csv": "byte-identical",
+      "detection.csv": "byte-identical",
+      "numerical.csv": "byte-identical",
+      "paired-detection.csv": "byte-identical",
+      "paired-errors.csv": "byte-identical",
+      "paired-prediction.csv": "byte-identical",
+      "parameter-recovery-terminated-only.csv": "byte-identical",
+      "parameter-recovery.csv": "byte-identical",
+      "prediction.csv": "byte-identical",
+      "calibration-fits.jsonl": "byte-identical",
+      "evaluation-fits.jsonl": "byte-identical",
+      "empirical-p-values.csv": "byte-identical"
+    }
+  },
+  "sqlite_integrity_checks": {
+    "main": {
+      "datasets": 1400,
+      "fits": 12600
+    },
+    "robustness": {
+      "datasets": 160,
+      "fits": 1440
+    },
+    "pilot": {
+      "datasets": 18,
+      "fits": 54
+    }
+  }
+}
