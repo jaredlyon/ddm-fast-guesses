@@ -4,3 +4,14 @@ __pycache__/
 *.pyc
 .benchmark.lock
 .matplotlib/
+
+# Materialized evidence and new experiment outputs
+/archive/
+/generated/
+/dutilh_results/
+/dutilh_null/
+/dutilh_var_null/
+/experiments/parameter_recovery/configs/benchmark_*/
+/experiments/distribution_misspecification/configs/benchmark_*/
+/experiments/parameter_recovery/configs/pilot/
+/.mplconfig/

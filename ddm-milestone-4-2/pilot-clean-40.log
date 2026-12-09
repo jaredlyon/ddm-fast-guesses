@@ -1,5 +1,0 @@
-clean 40 adaptive 626.33 converged
-clean 40 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
-clean 40 mle 25.93 Optimization terminated successfully.
-clean 40 mle_trim250 26.12 Optimization terminated successfully.
-clean 40 fixed_common 29.96 converged

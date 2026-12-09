@@ -1,103 +1,55 @@
 # Fast guesses and non-decision time in the drift-diffusion model
 
-Can a few fast guesses under speed instructions make a drift-diffusion model (DDM) report a difference in non-decision time (Δt₀ = accuracy − speed) when there is none? Does a model with an explicit guess component fix it, and does a plain RT cutoff do just as well? We test this on simulated data with known parameters and on the trial-level data of Dutilh et al. (2019).
+Can a small fraction of fast guesses under speed instructions make a drift-diffusion model (DDM) estimate a non-decision-time difference when the true difference is zero? We compare response-time trimming and explicit contaminant models on simulations with known parameters, then examine how modeling choices affect a reanalysis of Dutilh et al.’s speed–accuracy data. Throughout, Δt₀ is accuracy minus speed.
 
-Course project for DATA 275P (Fall 2026) by Leo Zheng, Wonjae Lee, Jichuan Wu, [Jared Lyon](https://github.com/jaredlyon) and [Haesung Becker](https://github.com/snedpie).
+Course project for 275P (Fall 2026) by Leo Zheng, Wonjae Lee, Jichuan Wu, Jared Lyon, and Haesung Becker. See [CITATION.cff](CITATION.cff) and the Git history for attribution.
 
-> **Status:** course project in progress. Results and the report are drafts and may change.
+## Models and results
 
-<img src="ddm-milestone-3/report/figures/detection.png" alt="False-positive rate and power by estimator, main and overlapping-guess studies" width="520">
+The package implements the midpoint DDM likelihood and simulator, EZ moment estimation, ordinary and trimmed maximum likelihood, a fixed-uniform mixture fitted by generalized EM or direct optimization, and a lognormal mixture fitted by direct maximum likelihood or regularized MAP. It also includes an empirical comparator with across-trial variability in drift and non-decision time. Both shared and condition-specific drift are available for the primary empirical fits. [Numerical methods](docs/numerical_methods.md)
 
-*False positives (true Δt₀ = 0) and power (true Δt₀ = +40 ms) with 5% speed-condition guesses. Top row: guesses at 150–250 ms. Bottom row: guesses at 150–350 ms, overlapping genuine responses.*
+- **Fixed-window simulations.** With 400 trials per condition, 5% speed-condition guesses at 150–250 ms, and true Δt₀ of zero, ordinary MLE estimated +175.1 ms on average and flagged 100 of 100 datasets. A 250 ms trim and the matched uniform EM mixture each estimated −0.7 ms and flagged 5 of 100. With guesses at 150–350 ms, the trim still estimated +55.2 ms while the matched mixture estimated +1.0 ms. A misspecified fixed window can leave fast guesses unexplained. [Fixed-window results](results/parameter_recovery/fixed_window/summary.csv) · [Misspecification results](results/distribution_misspecification/fixed_window/summary.csv)
+- **Replicated adaptive benchmark.** The adaptive lognormal mixture had lower Δt₀ RMSE than the 170–270 ms mixture in 18 of 20 contaminated cells across the two sample sizes and contrasts. In the high-overlap lognormal scenario at 400 trials per condition and true Δt₀ of zero, adaptive MLE estimated −1.5 ms, versus +174.5 ms for the fixed mixture. Clean-null calibration and power varied by estimator and sample size. [Benchmark findings](results/adaptive_mixture/replicated/all/FINDINGS.md)
+- **Dutilh reanalysis.** The historical variability mixture estimated mean Δt₀ of about +57 ms. In the adaptive analysis of 20 participants, adaptive MLE estimated +34.6 ms with shared drift (participant-bootstrap 95% interval +9.0 to +60.4) and +67.5 ms with condition-specific drift (+42.0 to +92.7). Each shared-drift model in three-fold within-participant cross-validation assigned zero joint density to at least one held-out trial, giving an exact pooled log score of −∞. The analysis also reports paired scores on common finite trials and the zero-density counts. [Adaptive findings](docs/history/4-4/MILESTONE_4_4.md) · [Predictive summaries](results/empirical_analysis/adaptive/cv-summary.csv)
 
-## Headline results
-
-### Fixed-window mixture (Milestone 3)
-
-| Study | Standard MLE | MLE, 250 ms trim | Mixture EM |
-|---|---:|---:|---:|
-| Guesses 150–250 ms, n = 400, true Δt₀ = 0 | +175.1 ms, 100% false positives | −0.7 ms, 5% | −0.7 ms, 5% |
-| Guesses 150–350 ms (overlapping), n = 400 | +159.6 ms, 100% | +55.2 ms, 100% | +1.0 ms, 4% |
-| Guesses 150–250 ms, EM told 170–270 ms, n = 100 | +166.7 ms, 10/10 | +7.5 ms, 1/10 | +97.5 ms, 5/10 |
-
-- A few fast guesses badly bias standard maximum likelihood, because it must place t₀ below the fastest response.
-- A 250 ms cutoff works exactly like the mixture model when every guess is faster than every genuine response. The mixture wins when guesses overlap genuine responses. The cutoff wins when the mixture's assumed guess window misses some guesses.
-- On the Dutilh data (20 participants, hard unbiased trials), the mixture with across-trial variability estimates a mean Δt₀ of +57 ms (95% CI +34 to +81). It recovers −1.4 ms on matched simulations with no true difference. Most of that difference is not a fast-guess artifact.
-
-Details: [`ddm-milestone-3/FINDINGS_trimming_dutilh.md`](ddm-milestone-3/FINDINGS_trimming_dutilh.md) and the methods and results draft [`ddm-milestone-3/report/REPORT_DRAFT.md`](ddm-milestone-3/report/REPORT_DRAFT.md).
-
-### Adaptive mixture (Milestone 4.3)
-
-Milestone 4 lets the mixture fit the guess distribution, a lognormal with free location, spread and per-condition rates, instead of assuming a fixed window. Milestone 4.3 compares it with the other estimators on 20 simulated datasets per cell: 6 guess scenarios × 2 true contrasts × 2 sample sizes. Each method's significance threshold is calibrated on 200 independent clean datasets per sample size. The mixtures are fitted by direct likelihood maximization (three Powell starts), not EM.
-
-Mean estimated Δt₀ with n = 400 trials per condition and true Δt₀ = 0, with significant results out of 20 in parentheses:
-
-| Guesses | Standard MLE | MLE, 250 ms trim | Fixed mixture, 170–270 ms | Adaptive mixture |
-|---|---:|---:|---:|---:|
-| None | +0.9 ms (1) | +0.9 ms (1) | +0.9 ms (1) | −1.8 ms (2) |
-| 5% of speed trials, 150–250 ms | +174.5 ms (20) | +0.8 ms (1) | +173.8 ms (20) | +0.8 ms (1) |
-| 10% of speed trials, 150–350 ms | +174.9 ms (20) | +70.0 ms (20) | +169.7 ms (20) | +6.9 ms (2) |
-| 12% of speed trials, lognormal, median 290 ms | +179.9 ms (20) | +63.3 ms (20) | +174.5 ms (20) | −1.5 ms (0) |
-| 22% of speed trials, gamma, mean 301 ms | +177.3 ms (20) | +70.9 ms (20) | +167.1 ms (20) | +2.3 ms (2) |
-| 23% of speed and 8% of accuracy trials, 330–500 ms | −10.6 ms (6) | −10.6 ms (6) | −10.6 ms (6) | −5.0 ms (5) |
-
-- The adaptive mixture removes nearly all of the fast-guess bias, including for guess distributions that no fixed window or cutoff describes. Across both sample sizes and true contrasts, its Δt₀ RMSE was lower than the fixed 170–270 ms mixture's in 18 of 20 contaminated cells.
-- A fixed window that misses some guesses (here, those faster than 170 ms) is almost as biased as standard MLE.
-- At n = 400, slow guesses (330–500 ms, among genuine responses) hide a true +40 ms difference from standard MLE, trimming and the fixed window: all three estimate −9.3 ms and detect it in 5 of 20 datasets. The adaptive mixture estimates +41.3 ms and detects it in 19. With no true difference it still flags 5 of 20, because the thresholds were calibrated on clean data.
-- The flexibility costs power at n = 100: on clean data with a true +40 ms difference, the adaptive mixture detects it in 9 of 20 datasets and standard MLE in 15. A weak prior on the guess rate and shape (MAP) restores 14 of 20 and otherwise performs about like the adaptive mixture.
-
-Details: [`ddm-milestone-4-3/MILESTONE_4_3.md`](ddm-milestone-4-3/MILESTONE_4_3.md) and the full findings in [`ddm-milestone-4-3/m43/results/all/FINDINGS.md`](ddm-milestone-4-3/m43/results/all/FINDINGS.md).
-
-## Repository map
+## Repository
 
 | Path | Contents |
-|---|---|
-| `ddm-milestone-1/` | Milestones 1–2: first simulator, EZ, MLE and mixture EM, with pilots. Superseded by `ddm-milestone-3`; kept for history. |
-| `ddm-milestone-3/ddm_project/` | Current code. `ddm.py` (DDM and likelihood), `ez.py`, `mle.py`, `mixture.py` (fixed-window EM), `benchmark.py` (simulation benchmark), `benchmark_report.py` (summaries and figures), `dutilh.py` (real-data analysis, null simulations, variability models) |
-| `ddm-milestone-3/tests/` | Unit tests |
-| `ddm-milestone-3/*_config.json` | Benchmark designs: `initial` (main and overlapping-guess studies), `robustness`, and larger staged designs |
-| `ddm-milestone-3/benchmark_initial/`, `benchmark_robustness/` | Resumable SQLite checkpoints of every fit, plus summary CSVs and figures |
-| `ddm-milestone-3/dutilh_results/`, `dutilh_null/`, `dutilh_var_null/` | Dutilh fits, and the two participant-calibrated null simulations |
-| `ddm-milestone-3/report/` | Report draft, final figures and tables, and the script that regenerates them |
-| `ddm-milestone-3/data/dutilh/` | The Dutilh et al. trial-level data (see [Data](#data)) |
-| `ddm-milestone-3/MILESTONE_3_1.md`, `README.md` | The benchmark design and audit notes |
-| `ddm-milestone-4/` | Milestone 4: adaptive mixture with a fitted lognormal guess distribution, piloted on six contamination scenarios |
-| `ddm-milestone-4-1/` | Milestone 4.1: optimization paths (EM, direct, hybrids) and constraint sensitivity for the adaptive mixture |
-| `ddm-milestone-4-2/` | Milestone 4.2: regularized (MAP) adaptive mixture and an independent seven-scenario panel |
-| `ddm-milestone-4-3/` | Milestone 4.3: replicated evaluation of six estimators at n = 100 and 400 with clean-null calibration ([`MILESTONE_4_3.md`](ddm-milestone-4-3/MILESTONE_4_3.md)) |
-| `paper/` | Paper draft (introduction and literature review), exported from Overleaf |
+| --- | --- |
+| [ddm_project/](ddm_project/) | Working Python package, including likelihoods, estimators, simulation, and shared study utilities |
+| [experiments/](docs/experiments.md) | Frozen study configurations and experiment and analysis entry points |
+| [results/](results/) | Original tables, participant summaries, and figures |
+| [docs/](docs/provenance.md) | Development history, source and artifact inventories, and integration notes |
+| [paper/](paper/) | Existing Overleaf source awaiting the revised manuscript, plus the report figure entry point |
+| [tests/](tests/) | Consolidated unit and regression tests |
+| `archive/records/` | Raw checkpoints, fit exports, and trial diagnostics restored from the verification archive |
 
-## Reproduce
+## Run from the repository root
 
-Python 3.12 with the pinned packages in [`requirements.txt`](requirements.txt):
+On the Spark, use the existing Python 3.12 environment. The commands use the same package versions as the research runs.
 
 ```sh
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-cd ddm-milestone-3
-export OPENBLAS_NUM_THREADS=1   # one thread per worker process
-
-python -B -m unittest tests.test_benchmark tests.test_dutilh                                # about a minute
-python -B -m ddm_project.benchmark initial_config.json --allow-large-run --extend --jobs 12
-python -B -m ddm_project.benchmark robustness_config.json --allow-large-run --extend --jobs 12
-python -B -m ddm_project.benchmark_report benchmark_initial
-python -B -m ddm_project.benchmark_report benchmark_robustness
-python -B -m ddm_project.dutilh --jobs 12
-python -B -m ddm_project.dutilh --jobs 12 --null-repetitions 10
-python -B -m ddm_project.dutilh --jobs 12 --var-null-repetitions 5
-python -B report/make_figures.py
+source /srv/project/.venv/bin/activate
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B -m unittest discover -s tests -v
+python -B -m ddm_project.experiments --repetitions 1 --n-per-condition 100 --seed 275
+python -B -m experiments.adaptive_mixture.replicated.runner design
 ```
 
-Every run is resumable and skips fits already in its checkpoint, so these commands only regenerate reports from the committed results. To refit from scratch, run them in a fresh copy without the result directories.
+On another machine, create a Python 3.12 virtual environment and install [the pinned requirements](requirements.txt) there. Run the same commands from the repository root. [Environment and replay instructions](docs/reproducibility.md)
 
-Fits are slow: standard MLE takes 10–20 s and mixture EM 25–60 s per dataset on one core, more with overlapping guesses. Haesung's original 3,000 benchmark fits took about 15 CPU-hours. The later extensions and Dutilh runs each took from under an hour to several hours on 12–16 cores.
+Start with the archived checkpoints to reproduce aggregates and the empirical analysis. The replay commands write to `generated/`. For a complete refit, use the frozen plans and new output directories. [Experiment commands](docs/experiments.md) · [Figure commands](docs/reproducibility.md#regenerate-figures-and-claim-tables)
 
-## Data
+## Data and evidence
 
-`ddm-milestone-3/data/dutilh/raw_factorial_data.csv` and its codebook are from Dutilh et al. (2019). The original files are public on OSF: [osf.io/jy7pi](https://osf.io/jy7pi/), files [`ktmhu`](https://osf.io/download/ktmhu/) and [`utkjf`](https://osf.io/download/utkjf/). The loader checks the CSV's SHA-256 (`9e653b85936ae7061139ded6b70792b6e1b45d35e8cafb945934d88616961283`). The data belong to their authors and are **not** covered by this repository's license. Please cite:
+The Dutilh CSV and codebook are from the Dutilh et al. (2019) OSF project. Their hashes and the frozen trial and fold assignments are under [empirical manifests](experiments/empirical_analysis/manifests/). The existing data copy is included under `data/dutilh/`. [Dutilh et al. (2019)](https://doi.org/10.3758/s13423-017-1417-2) · [OSF project](https://osf.io/jy7pi/) · [CSV](https://osf.io/download/ktmhu/) · [Codebook](https://osf.io/download/utkjf/)
 
-> Dutilh, G., Annis, J., Brown, S. D., Cassey, P., Evans, N. J., Grasman, R. P. P. P., … Donkin, C. (2019). The quality of response time data inference: A blinded, collaborative assessment of the validity of cognitive models. *Psychonomic Bulletin & Review, 26*, 1051–1069.
+The project review archive, `ddm-fast-guesses-final-review.tar.gz`, includes a SHA-256-addressed evidence store and the Git history. Use it to recover the paired simulation and empirical checkpoints, the full trial-level diagnostics, and source snapshots at their original paths. The evidence store is external to the Git working tree. [Archive access and integrity checks](docs/reproducibility.md#restore-original-evidence)
 
-## License
+## License and references
 
-Code and documentation: [MIT](LICENSE). The Dutilh data are excluded, as above.
+Project code and documentation are under the [MIT license](LICENSE). The Dutilh dataset and original codebook are covered by their source terms. Please credit the dataset authors when reusing them. The manuscript’s bundled style file retains its original notices.
+
+- EZ moment equations follow Wagenmakers, van der Maas, and Grasman (2007). [EZ-diffusion paper](https://doi.org/10.3758/BF03194023)
+- The project uses PyDDM for the underlying DDM solutions and its native solver comparison. [Shinn, Lam, and Murray (2020)](https://doi.org/10.7554/eLife.56938)
+- NumPy, SciPy, pandas, Matplotlib, and joblib support numerical computing, optimization, data handling, plotting, and parallel evaluation. [Pinned versions](requirements.txt)

@@ -1,6 +1,0 @@
-separated 0 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
-separated 0 mle 23.09 Optimization terminated successfully.
-separated 0 mle_trim250 34.95 Optimization terminated successfully.
-separated 0 fixed_common 90.2 converged
-separated 0 fixed_oracle 36.08 converged
-separated 0 adaptive_direct 113.22 Optimization terminated successfully.

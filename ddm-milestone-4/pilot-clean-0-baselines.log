@@ -1,4 +1,0 @@
-clean 0 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
-clean 0 mle 16.68 Optimization terminated successfully.
-clean 0 mle_trim250 16.65 Optimization terminated successfully.
-clean 0 fixed_common 27.54 converged

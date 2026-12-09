@@ -1,4 +1,0 @@
-gamma 0 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
-gamma 0 mle 8.42 Optimization terminated successfully.
-gamma 0 mle_trim250 7.9 Optimization terminated successfully.
-gamma 0 fixed_common 105.23 converged

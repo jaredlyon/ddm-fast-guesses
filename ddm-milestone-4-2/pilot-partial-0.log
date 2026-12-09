@@ -1,5 +1,0 @@
-partial 0 ez 0.0 {'speed': 'ok', 'accuracy': 'ok'}
-partial 0 mle 21.74 Optimization terminated successfully.
-partial 0 mle_trim250 8.07 Optimization terminated successfully.
-partial 0 fixed_common 60.37 converged
-partial 0 fixed_oracle 249.68 converged
