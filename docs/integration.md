@@ -34,7 +34,7 @@ All 92 tests passed under the pinned Spark environment. The original checkpoints
 
 The evidence store contains 16,074 unique files totaling 379,924,257 bytes. The largest groups materialized under `archive/records/` are the replicated adaptive checkpoint and export records (about 241 MB), empirical fit and trial records (49 MB), fixed-window SQLite databases (27 MB), prior-sensitivity and independent panel records (15 MB), and optimization checkpoints (8 MB). The file inventory gives precise sizes and hashes. Historic large objects already in Git remain reachable through the preserved history.
 
-The latest revised manuscript and any claim-verification materials specific to it were unavailable. The existing Overleaf export is preserved and marked as awaiting replacement. The Spark has no LaTeX executable, so verification covered the source files and generated assets. Pinned pandas emits a deprecation warning for the original precision option used to verify the frozen observations. Its behavior was retained for this replay.
+The latest revised manuscript and any claim-verification materials specific to it were unavailable at integration time, so the existing Overleaf export was preserved and marked as awaiting replacement. The final report source and PDF replaced it in `paper/` on 2026-12-11. The Spark has no LaTeX executable, so verification covered the source files and generated assets. Pinned pandas emits a deprecation warning for the original precision option used to verify the frozen observations. Its behavior was retained for this replay.
 
 ## Review, commit and merge
 

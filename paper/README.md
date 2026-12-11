@@ -1,7 +1,5 @@
 # Manuscript and report figures
 
-`main.tex`, `neurips_2025.sty`, and `introduction.md` are the existing Overleaf draft from the shared Git repository. The separately revised ChatGPT Work manuscript was unavailable at integration time, so this draft is awaiting replacement. The historical compiled PDF and original Overleaf ZIP are preserved in the evidence archive.
+[report.pdf](report.pdf) is the submitted project report. Its LaTeX source is `main.tex` with `references.tex`, the figures in `figures/`, and the NeurIPS 2025 style file (`preprint` option). Upload these files to Overleaf, or compile `main.tex` with any LaTeX distribution, to rebuild the PDF.
 
-Upload `main.tex` and the adjacent style file to Overleaf to work with the existing draft. The empirical results text is preserved as a research record. [Empirical report material](../docs/history/4-4/REPORT_EMPIRICAL_RESULTS.md)
-
-Generate the historical report figures and claim ledger from the repository root with `python -B -m paper.make_figures`. This command checks the numeric claims against the historical methods and results draft and writes new figures and tables under `generated/report_draft/`. The empirical and replicated simulation figure commands have separate output directories. [Regeneration instructions](../docs/reproducibility.md#regenerate-figures-and-claim-tables) · [Original claim verification](../results/report_draft/tables/numeric_claims.md)
+`make_figures.py` renders the figures of the earlier hand-edited methods and results draft and checks its numeric claims. Run it from the repository root with `python -B -m paper.make_figures`. It writes new figures and tables under `generated/report_draft/`. [Regeneration instructions](../docs/reproducibility.md#regenerate-figures-and-claim-tables) · [Original claim verification](../results/report_draft/tables/numeric_claims.md) · [Empirical report material](../docs/history/4-4/REPORT_EMPIRICAL_RESULTS.md)

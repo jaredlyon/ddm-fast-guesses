@@ -94,7 +94,7 @@ python -B -m experiments.empirical_analysis.historical_report
 | Optimization constraints | `python -B -m experiments.optimization.plot_sensitivity` | `generated/optimization/constraint-sensitivity.png` |
 | Independent prior panel | `python -B -m experiments.regularization.plot_panel` | `generated/regularization/independent-panel.pdf` |
 
-The draft figure script checks the historical claim text against its inputs and writes a fresh claim ledger and asset hashes. For the existing manuscript and the outstanding replacement, see [paper/README.md](../paper/README.md).
+The draft figure script checks the historical claim text against its inputs and writes a fresh claim ledger and asset hashes. For the final report and its source, see [paper/README.md](../paper/README.md).
 
 ## Checkpoint identity
 

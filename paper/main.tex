@@ -1,98 +1,163 @@
 \documentclass{article}
-
-% Preprint mode displays the author blocks.
 \usepackage[preprint]{neurips_2025}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{hyperref}
-\usepackage{microtype}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
 
 \title{Fast guesses and non-decision time in the drift-diffusion model}
-% Replace the affiliation and email placeholders with each author's details.
 \author{%
-  Leo Zheng \\
-  Affiliation \\
-  \texttt{email@example.com} \\
-  \And
-  Wonjae Lee \\
-  Affiliation \\
-  \texttt{email@example.com} \\
-  \And
-  Jichuan Wu \\
-  Affiliation \\
-  \texttt{email@example.com} \\
-  \AND
-  Jared Lyon \\
-  Affiliation \\
-  \texttt{email@example.com} \\
-  \And
-  Haesung Becker \\
-  Affiliation \\
-  \texttt{email@example.com} \\
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}ccccc@{}}
+    \textbf{Leo Zheng} &
+    \textbf{Wonjae Lee} &
+    \textbf{Jichuan Wu} &
+    \textbf{Jared Lyon} &
+    \textbf{Haesung Becker} \\[2pt]
+    \footnotesize\texttt{leoz5@uci.edu} &
+    \footnotesize\texttt{wonjael4@uci.edu} &
+    \footnotesize\texttt{jichuaw@uci.edu} &
+    \footnotesize\texttt{lyonj1@uci.edu} &
+    \footnotesize\texttt{hwbecker@uci.edu} \\[4pt]
+    \multicolumn{5}{c}{University of California, Irvine}
+  \end{tabular}
 }
+\newcommand{\dt}{\Delta t_0}
+\newcommand{\da}{\Delta a}
 
 \begin{document}
 \maketitle
 
-\section{Introduction}
+\begin{abstract}
+Can a few fast guesses make a drift-diffusion model estimate a difference in non-decision time when there is none? We use simulated responses to compare a standard fit, trimming, and models that allow some trials to come from a separate guess distribution. A 250 ms cutoff recovered the contrast when it separated all guesses from ordinary responses. Learning the guess distribution reduced contrast error relative to a narrow fixed window in 18 of 20 contaminated settings. In human motion judgments, the adaptive model estimated that non-decision time was 35 ms longer under accuracy instructions when drift was shared and 68 ms longer when drift could differ. The corresponding mean boundary difference fell from 0.49 to nearly zero. The adaptive and across-trial variability models had similar average log scores on held-out trials to which both assigned positive density.
+\end{abstract}
 
+\section{Introduction}
 A participant judging the direction of moving dots can respond sooner by requiring less evidence before choosing left or right. A few trials on which the participant presses a key before the motion is clear can also shorten the fastest response times. These two changes have different implications for what speed instructions do. The first concerns the amount of evidence required for a decision. The second can alter how much time a model assigns to processes such as encoding the stimulus and executing the response, even if those processes take just as long under both instructions.
 
 The drift-diffusion model (DDM) makes this ambiguity precise. Noisy evidence accumulates until it reaches one of two choice boundaries. Boundary separation represents response caution, drift rate describes the average rate of evidence accumulation, and an additive non-decision time, \(t_0\), shifts the response-time distribution. Consider a participant whose non-decision time is 300 ms in both conditions and who makes a single 180 ms guess under speed emphasis. In a DDM with one fixed \(t_0\) per condition, a speed-condition estimate of 300 ms assigns that observation zero likelihood. A fit that treats every trial as an ordinary decision must place speed-condition \(t_0\) below 180 ms. The accuracy-condition estimate faces no corresponding constraint from that trial. A positive estimate of \(\Delta t_0\), defined here as accuracy minus speed, can therefore arise from a guess in the faster condition.
 
-We ask how often this mechanism produces a false detection, whether accounting for guesses preserves sensitivity to a genuine 40 ms difference, and when a simple response-time cutoff achieves comparable recovery. We first compare estimators on the same simulated decisions, where the true contrast and the timing of guesses are known. We then ask how much the inferred contrast changes in human motion judgments when the fit accommodates both fast responses and variation across ordinary trials. The distinction matters because a simulation can establish the cause of an estimation error, whereas the human data reveal how strongly a psychological interpretation depends on the fitted model.
+We ask how often this mechanism produces a false detection, whether accounting for guesses preserves sensitivity to a genuine 40 ms difference, and when a simple response-time cutoff achieves comparable recovery. Since guess times are usually unknown, we also test whether learning their distribution improves recovery and whether regularization reduces false guess assignments. We first compare estimators on the same simulated decisions, where the true contrast and the timing of guesses are known. We then ask how much the inferred contrast changes in human motion judgments when the fit accommodates both fast responses and variation across ordinary trials. The distinction matters because a simulation can establish the cause of an estimation error, whereas the human data reveal how strongly a psychological interpretation depends on the fitted model.
 
 \section{Literature review}
 
 \subsection{What changes under speed instructions?}
+\citet{lerche2018} examined a less straightforward finding, where accuracy emphasis also increased estimated non-decision time. They tested whether estimation bias could explain it. In a blinded analysis of experimental data, \citet{dutilh2019} found that analysts often inferred a non-decision-time difference alongside a change in caution. The participants' underlying processing times were unobserved.
 
-Speed--accuracy experiments provide a direct test of the interpretation of DDM parameters. Wider boundaries under accuracy emphasis have a straightforward behavioral interpretation: the participant waits for more evidence. \citet{lerche2018} examined a less straightforward finding in validation studies, where accuracy emphasis also increased estimated non-decision time. They used parameter-recovery simulations to investigate whether estimation bias could account for that pattern. \citet{dutilh2019} approached the problem through a blinded analysis of experimental data. Analysts often inferred a non-decision-time difference alongside a change in caution. The experimental manipulation was known, but the participants' latent processing times were not observable. This leaves room for both a genuine change in processing and an error induced by the assumptions of the fit.
-
-The perceptual task itself supplies a competing explanation for early responses. In a reanalysis of the Dutilh data, \citet{smith2020} allowed the quality of motion evidence to develop gradually after stimulus onset. Their model accounted for fast errors under speed emphasis through diffusion noise acting before a reliable motion signal had developed. A fast error can thus occur within an accumulation process. In our empirical analysis, the probability assigned to the guess component describes compatibility with a fitted response-time and choice distribution. Establishing that a particular participant deliberately guessed would require additional evidence.
+The task itself supplies another explanation for early responses. In a reanalysis of the Dutilh data, \citet{smith2020} allowed the quality of motion evidence to develop gradually after stimulus onset. In their model, noise can cause a fast error before a reliable motion signal develops.
 
 \subsection{When can trimming substitute for a mixture?}
+\citet{ratcliff2002} showed that contaminant reaction times and across-trial variability can distort diffusion parameter estimates. Even a low overall contamination rate can matter if the fastest contaminants concentrate in the speed condition. The analytical EZ estimator \citep{wagenmakers2007} uses aggregate summaries, so an early trial can change its inputs without imposing the same likelihood constraint as in the opening example.
 
-\citet{ratcliff2002} showed that contaminant reaction times and across-trial variability can distort diffusion parameter estimates, and investigated recovery when contaminants were incorporated into fitting. Their work motivates modeling a second response process. Here the inferential target is a \emph{difference between conditions}. Even a low overall contamination rate can matter if the fastest contaminants concentrate in the speed condition. The analytical EZ estimator offers a complementary baseline. It derives parameters from accuracy and the mean and variance of correct reaction times \citep{wagenmakers2007}. A single very fast observation can affect those summaries, but it does not impose the trial-level likelihood constraint illustrated above.
+If every guess precedes 250 ms and every ordinary response follows it, a 250 ms cutoff separates the two processes exactly. When the two processes overlap, a mixture can assign each observation a probability of coming from either process, based in part on the assumed timing of guesses.
 
-Whether a mixture adds value depends on where guesses fall. If every guess precedes 250 ms and every ordinary response follows it, a 250 ms cutoff separates the two processes exactly. If their response times overlap, the same cutoff retains some guesses. A mixture can instead assign each observation a probability of belonging to either process, although that probability depends on the assumed timing of guesses. We examine separated and overlapping windows, then shift the fitted window away from the generating window in an exploratory sensitivity analysis. We calibrate each estimator on independent clean data and assess false detections alongside power, since a method that frequently reports a difference under the null can also appear highly sensitive when an effect is present.
+\section{Models and inference}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/generative_model.pdf}
+  \caption{A. The time and choice of an ordinary decision come from the first boundary hit. B. The mixture allows each trial to come from the ordinary DDM or the guess process.}
+  \label{fig:model}
+\end{figure}
 
-The comparison identifies a consequential boundary condition. With 400 trials per condition and speed-condition guesses spanning 150--350 ms, a 250 ms trim followed by standard maximum likelihood detected a difference in all 100 null datasets. The mixture supplied with the generating window did so in four. In the human data, the directly fitted mixture allowing across-trial variability retained a mean \(\Delta t_0\) of +57.2 ms across 20 participants (95% interval +33.8 to +80.6 ms). When data were generated from those fitted models with equal non-decision times, the same procedure recovered a mean of \(-1.4\) ms. The residual human contrast therefore warrants explanation even after accounting for the forms of guessing and variability examined here. Its size alone cannot identify which perceptual, decisional, or motor processes changed.
+\paragraph{Drift-diffusion model.}
+In Figure~\ref{fig:model}A, evidence starts halfway between two boundaries and drifts at average rate \(v_c\) under instruction condition \(c\). Its path follows \(dX(u)=v_c\,du+dW(u)\), with unit diffusion noise. The first boundary hit, at \(\pm a_c/2\), determines the choice, and its hitting time \(T\) is the decision time. The observed reaction time (RT) is \(t_{0c}+T\). We use PyDDM's analytic solver \citep{shinn2020} on a 1 ms grid up to 16 s to compute the joint density \(f_c(t,y)\) of RT \(t\) and choice \(y\). The density is zero at or below \(t_{0c}\). The simulations and all estimators (EZ, MLEs, EM, \& adaptive MAP) are our own Python implementations; density is supplied by PyDDM. Drift is shared in the simulations. We fit shared and separate drifts to the human data. All contrasts are accuracy minus speed.
 
-\begin{thebibliography}{9}
+\paragraph{Fitting with and without a guess component.}
+EZ estimates the DDM parameters from the proportion correct and the mean and variance of correct RTs \citep{wagenmakers2007}. Ordinary maximum likelihood (MLE) uses the joint density of the choices and RTs. A trimmed fit removes RTs below 250 ms before fitting that same model. The mixture in Figure~\ref{fig:model}B assigns probability \(\pi_c\) to a separate response process. This process draws an RT from \(g\) and gives either choice probability \(1/2\). The resulting density is
+\begin{equation}
+p(t,y\mid c)=(1-\pi_c)f_c(t,y)+\pi_c g(t)/2 .
+\label{eq:mixture}
+\end{equation}
+The two conditions can have different guess rates but share the same guess RT distribution within a fit. We use either a fixed uniform window or a fitted lognormal distribution with mean \(\mu\) and standard deviation \(\sigma\) on the log-RT scale (RT measured in seconds). An early response outside a fixed window has to be explained by the ordinary DDM, so it can still force the fitted non-decision time down.
 
-\bibitem[Dutilh et~al.(2019)]{dutilh2019}
-G.~Dutilh et~al.
-\newblock The quality of response time data inference: A blinded, collaborative
-assessment of the validity of cognitive models.
-\newblock \emph{Psychonomic Bulletin \& Review}, 26:1051--1069, 2019.
-\newblock \href{https://doi.org/10.3758/s13423-017-1417-2}{Article}.
+\paragraph{How we fit the mixtures.}
+Expectation-maximization (EM) alternates between estimating how likely each response is to have come from the guess component and updating the model \citep{dempster1977}. For trial \(i\) that probability is \(r_i=\pi_{c_i}g(t_i)/(2p(t_i,y_i\mid c_i))\). We average \(r_i\) within each condition to update the guess rate and weight the DDM likelihood by \(1-r_i\). In the adaptive model the weighted mean and standard deviation of log RT update the guess distribution, subject to the parameter bounds. Even a tiny positive weight for the DDM requires that it give the response positive density. This can keep the fitted non-decision time below an early RT that the mixture could otherwise assign almost entirely to the guess component.
 
-\bibitem[Lerche and Voss(2018)]{lerche2018}
-V.~Lerche and A.~Voss.
-\newblock Speed--accuracy manipulations and diffusion modeling:
-Lack of discriminant validity of the manipulation or of the parameter estimates?
-\newblock \emph{Behavior Research Methods}, 50:2568--2585, 2018.
-\newblock \href{https://doi.org/10.3758/s13428-018-1034-7}{Article}.
+In the larger simulation and human fits, we used Powell's method to search the likelihood directly from several starting points. Adaptive starts used the ordinary fit, the trimmed fit, or a larger initial non-decision time based on early RTs. We included the ordinary fit as a candidate at a guess rate of zero. Maximum a posteriori (MAP) fitting maximizes \(\ell(\theta)+\log p(\theta)\), where \(\ell(\theta)\) is the joint log-likelihood and \(p(\theta)\) is the prior on the model parameters. Rate MAP adds a \(\mathrm{Beta}(1,9)\) prior to each guess rate. Combined MAP also adds normal priors on \(\mu\) and \(\sigma\), favoring a median near 250 ms and a log-scale standard deviation near 0.35. The reproduction notes give the exact settings.
 
-\bibitem[Ratcliff and Tuerlinckx(2002)]{ratcliff2002}
-R.~Ratcliff and F.~Tuerlinckx.
-\newblock Estimating parameters of the diffusion model:
-Approaches to dealing with contaminant reaction times and parameter variability.
-\newblock \emph{Psychonomic Bulletin \& Review}, 9:438--481, 2002.
-\newblock \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC2474747/}{Article}.
+\paragraph{An alternative model for the human data.}
+We also included a previously fitted model with a fixed 1--300 ms guess window and ordinary DDM trials whose drift and non-decision time can vary from trial to trial. Drift is normally distributed around a shared mean. Non-decision time is uniform from \(t_{0c}\) to \(t_{0c}+s_t\), with the same width \(s_t\) under both instructions. The difference in lower endpoints equals the difference in mean non-decision time.
 
-\bibitem[Smith and Lilburn(2020)]{smith2020}
-P.~L. Smith and S.~D. Lilburn.
-\newblock Vision for the blind: Visual psychophysics and blinded inference for decision models.
-\newblock \emph{Psychonomic Bulletin \& Review}, 2020.
-\newblock \href{https://doi.org/10.3758/s13423-020-01742-7}{Article}.
+\section{Experimental design}
+\paragraph{Simulations.}
+The ordinary generator used unit diffusion noise, \(v=1.5\), \(a_S=1.00\), \(a_A=1.45\), \(t_{0S}=300\) ms and \(t_{0A}=300\) or \(340\) ms. The original experiments compared EZ, ordinary MLE, trimmed MLE, and uniform EM using clean trials and 5\% speed-only guesses. Separate 150--250 ms and 150--350 ms generating windows had 100 replicates per sample size and true contrast. The mixture was given the generating window. A smaller window-misspecification study had 10 replicates per cell. The original cognitive test used the linearly interpolated 95th percentile of \(\lvert\widehat{\dt}\rvert\) among successful clean-null fits from 100 independent calibration datasets per size.
 
-\bibitem[Wagenmakers et~al.(2007)]{wagenmakers2007}
-E.-J. Wagenmakers, H.~L.~J. van der Maas, and R.~P.~P.~P. Grasman.
-\newblock An EZ-diffusion model for response time and accuracy.
-\newblock \emph{Psychonomic Bulletin \& Review}, 14:3--22, 2007.
-\newblock \href{https://doi.org/10.3758/BF03194023}{Article}.
+The adaptive benchmark used 100 or 400 trials per condition and a true \(\dt\) of 0 or \(+40\) ms. Each combination of size, contrast, and scenario in Table~\ref{tab:scenarios} had 20 independent evaluation datasets (480 total). Separated guesses give the cutoff a case where it can remove all guesses without losing ordinary responses. The two overlapping windows test what happens when guesses can remain after trimming. The lognormal and gamma scenarios test guess times without a sharp window.
 
-\end{thebibliography}
+\begin{table}[!htbp]
+  \centering
+  \caption{Adaptive simulation scenarios. Rates give the chance of a guess under each instruction.}
+  \label{tab:scenarios}
+  \begin{tabular}{@{}llrr@{}}
+    \hline
+    Scenario & Guess RT distribution & Speed & Accuracy \\
+    \hline
+    Clean & None & 0\% & 0\% \\
+    Separated & Uniform, 150--250 ms & 5\% & 0\% \\
+    Partial overlap & Uniform, 150--350 ms & 10\% & 0\% \\
+    Substantial overlap & Uniform, 330--500 ms & 23\% & 8\% \\
+    Lognormal & Median 290 ms, log SD 0.32 & 12\% & 0\% \\
+    Gamma & Shape 14, scale 21.5 ms & 22\% & 0\% \\
+    \hline
+  \end{tabular}
+\end{table}
 
+We compared ordinary MLE, the trim, a fixed 170--270 ms mixture, adaptive MLE, and the two MAP fits on the same datasets. The wider 150--350 ms fit used the first five matched replicates in each cell. To decide whether an estimated contrast was unusually large, we calibrated each method on 200 independent clean datasets per size with true \(\dt=0\). For \(d=\lvert\widehat{\dt}\rvert\), we rejected the null when \((1+\#\{d_b\geq d\})/201\leq .05\), where \(d_b\) are the absolute contrasts fitted on the calibration datasets. For each evaluation dataset, all methods scored the same 400 new holdout trials per condition.
+
+\paragraph{Human data.}
+We selected 15,572 hard, unbiased motion-discrimination trials from all 20 Dutilh participants \citep{dutilh2019}, retained all positive RTs (54--3,028 ms), coded correct/error, and fitted each participant separately. The empirical fixed windows were 150--250 ms and 1--300 ms. Group summaries weight participants equally and use 10,000 participant-bootstrap draws for pointwise 95\% intervals. The three-fold predictive comparison stratified by participant and instruction and refitted seven shared-drift models, including the historical variability specification, on common training splits. Every held-out trial was scored under its joint RT/choice density, including short observations excluded by training trims. This tests generalization to new trials from an observed participant.
+
+\section{Results}
+\paragraph{When does the cutoff work?}
+A rejection means the estimated difference passed the calibrated test. A rejection when the true difference is zero is a false positive. With separated 150--250 ms guesses and 400 trials per condition, ordinary MLE estimated a mean difference of \(+175.1\) ms and rejected in all 100 null datasets. It also nearly erased the real boundary difference, estimating 0.003 on average against a true value of 0.450. The trim and the mixture given the true guess window each rejected in 5 of 100 datasets.
+
+With 150--350 ms guesses, the cutoff left some guesses in the sample. The trim rejected in all 100 null datasets (95\% Wilson interval 96.3--100\%). The mixture given that wider window rejected in 4 of 100 (1.6--9.8\%). In a separate study with 100 trials per condition, the fitted window (170--270 ms) missed some generated guesses (150--250 ms), forcing the DDM to explain RTs below 170 ms. That mixture gave 5 false positives in 10 datasets, compared with 1 in 10 after trimming.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/learning_and_structure.pdf}
+  \caption{A. Recorded EM objectives and the direct result for the same unregularized model and gamma-contaminated null pilot. B. Shared-drift adaptive MLE for the lower-median empirical participant by fitted \(\dt\). Curves are weighted joint densities for correct responses under speed instructions. Histogram counts are divided by all speed trials and bin width.}
+  \label{fig:learning}
+\end{figure}
+
+\paragraph{How much did the fit depend on the starting point?}
+Figure~\ref{fig:learning}A shows EM from three starts on one simulated dataset. One start stalled at a much lower likelihood. In the 12-dataset pilot, a direct search improved on the best EM fit for nine datasets and tied for three. Small changes to individual parameters still improved 43 of 1,440 selected adaptive fits in the larger simulation. In one participant's fit with separate drifts, solutions within one log-likelihood unit gave time contrasts between \(-64.8\) and \(-1.3\) ms. Similar likelihoods can therefore leave quite different estimates of the time contrast.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/simulation_recovery.pdf}
+  \caption{Simulated contrast recovery. A. Root mean square error (RMSE) in \(\dt\), pooled over 240 evaluation datasets per size and method. Pointwise 95\% intervals resample datasets within each design cell. B. Error by scenario for 20 null datasets each at 400 trials per condition. Fixed denotes 170--270 ms.}
+  \label{fig:simulation}
+\end{figure}
+
+\paragraph{How well did the fitted guess distribution work?}
+Lower root mean square error (RMSE) means the estimates were closer to the true difference. At 400 trials per condition, pooling across scenarios gave errors of 145.4 ms for ordinary MLE, 51.2 ms for trimming, 140.95 ms for the narrow fixed mixture, and 9.75 ms for adaptive MLE (Figure~\ref{fig:simulation}A). Adaptive MLE had lower error than the narrow mixture in 18 of 20 contaminated cells. Both exceptions were null cells with substantial overlap, including the larger sample shown in Figure~\ref{fig:simulation}B.
+
+Estimating the right difference and detecting it are separate questions. Under substantial overlap with 400 trials per condition, adaptive MLE detected a real 40 ms difference in 19 of 20 datasets, compared with 5 of 20 for the narrow mixture. It also reported a difference in 5 of 20 datasets when there was none. The wider fixed window narrowed the gap for separated and partially overlapping guesses in the five matched replicates per cell.
+
+\paragraph{What changed with regularization?}
+We counted a response as a flagged guess if its fitted guess probability was at least 0.5. Adaptive MLE flagged 432 of 40,000 clean observations, compared with 33 for combined MAP. Combined MAP also flagged fewer genuine contaminants. Its contrast RMSE improved in all four clean cells and nine of 20 contaminated cells. For the gamma null with 100 trials per condition, combined MAP increased RMSE by 8.0 ms (paired 95\% bootstrap interval 0.4--17.7 ms). Fewer false flags did not consistently make the time estimates more accurate.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/empirical_contrasts.pdf}
+  \caption{Dutilh participant means and pointwise 95\% participant-bootstrap intervals (\(n=20\)). The archived across-trial variability mixture used a shared drift. Contrasts are accuracy minus speed.}
+  \label{fig:empirical}
+\end{figure}
+
+\paragraph{What difference did the models estimate in the human data?}
+Figure~\ref{fig:empirical} shows how the estimated time and boundary differences changed with the model. Ordinary MLE estimated a mean \(\dt\) of \(+126.2\) ms under shared drift. Adaptive MLE estimated \(+34.6\) ms [9.0, 60.4] with shared drift and \(+67.5\) ms [42.0, 92.7] with free drift. At the same time, its mean \(\da\) moved from \(+0.486\) [0.335, 0.634] to \(-0.011\) [\(-0.251\), 0.229]. The variability mixture estimated a mean \(\dt\) of \(+57.2\) ms. In a recovery check, we simulated five datasets per participant from their fitted variability mixture with zero true contrast. Refitting that model gave a mean of \(-1.4\) ms across 100 datasets. This check is conditional on the assumed generating model. Some fits put as much probability on guesses as the fit allowed (50\%). The fitted guess times could overlap with ordinary RTs. In Figure~\ref{fig:learning}B both components contribute to some of the same correct-response times.
+
+\paragraph{How well did the models predict new trials?}
+All seven models assigned zero density to at least one held-out trial, giving summed log scores of \(-\infty\). The variability mixture did so for one trial and adaptive MLE for two. Comparing scores participant by participant, adaptive MLE beat each of the ordinary, trimmed, and broad uniform fits for 18 of 20 participants. Each comparison had two ties at \(-\infty\). The variability mixture beat adaptive MLE for 11 participants and lost for nine. On the 15,569 observations to which both models gave positive density, the variability mixture gained 0.0074 nats per observation [\(-0.0022\), 0.0177], averaging within participants first. On those trials the predictive difference was small.
+
+\section{Discussion}
+Even a few fast guesses distorted the estimated time difference. Trimming worked when the processes were separated, while learning the guess distribution helped when the fixed window was wrong. However, a better fit did not always identify guesses correctly. Our scenarios varied both guess rates and timing, with only 20 adaptive evaluation datasets per cell. Calibration on clean data does not guarantee low false-positive rates under contamination, and optimizer termination does not guarantee a global maximum.
+
+The mean human time difference stayed positive, but its size and the estimated boundary difference depended on the drift specification. The two shared-drift mixtures had similar log scores on trials to which both assigned positive density. The fitted guess rates describe how the model divided up the trials. Identifying deliberate guesses or linking the time difference to encoding or motor response would require other evidence.
+
+\paragraph{Code and data.}
+The \href{https://github.com/jaredlyon/ddm-fast-guesses}{public repository} contains the simulation code and results, the Dutilh analysis code, and participant-level and cross-validation summaries. The \href{https://github.com/jaredlyon/ddm-fast-guesses/blob/main/docs/reproducibility.md}{reproduction instructions} describe how to obtain the separate verification archive from the team and replay the saved fits. The Dutilh data and codebook are at \href{https://osf.io/jy7pi/}{OSF}.
+
+\input{references}
 \end{document}
