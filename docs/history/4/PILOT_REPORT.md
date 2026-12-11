@@ -39,8 +39,8 @@ wall-clock times reflect host load.
 
 ## Reading the records
 
-[Individual fit results](pilot/fits.csv) give signed errors and individual
-parameters. [Scenario-level summaries](pilot/summary.csv) give the mean
+[Individual fit results](../../../results/adaptive_mixture/pilot/fits.csv) give signed errors and individual
+parameters. [Scenario-level summaries](../../../results/adaptive_mixture/pilot/summary.csv) give the mean
 signed error and RMSE across the available contrasts for each method, with
 separate denominators for converged results and all finite incumbents. The
 boundary contrast is in total boundary-separation units. Non-decision errors
@@ -197,8 +197,8 @@ The rate, onset and boundary differences show the assignment ambiguity under
 overlap, where changing the DDM onset can move early responses into the
 contaminant component. The winning component's near-zero speed weight leaves
 its median and scale weakly constrained by speed observations. Inspect
-[the two-dimensional slices](pilot/fixed_nuisance_slices.png) and
-[their numerical values](pilot/fixed_nuisance_slices.csv).
+[the two-dimensional slices](../../../results/adaptive_mixture/pilot/fixed_nuisance_slices.png) and
+[their numerical values](../../../results/adaptive_mixture/pilot/fixed_nuisance_slices.csv).
 
 ## Known limitations
 
@@ -234,7 +234,7 @@ solver normalization. They check parameter recovery and monotonicity,
 and the lognormal subcase checks agreement with direct optimization of
 the same likelihood. A separate zero-rate test uses the original default
 solver and confirms exact agreement with the standard DDM fit.
-See [the test log](tests.log).
+See the test log (`tests.log`, review archive).
 
 ## Larger evaluation design for review
 

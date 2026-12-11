@@ -55,7 +55,7 @@ Clean cognitive rejections at 0 ms estimate false-positive rates. Rejections at 
 
 The calibration table records 0 unresolved calibration statistics across the method-specific cognitive and contamination distributions.
 The contamination test uses the selected fit’s observed log likelihood gain over its ordinary reference. The cell-level tables report nominal and realized rate recovery, false assignments in uncontaminated conditions, and shape recovery conditional on an active fitted contaminant.
-[Calibration thresholds](calibration-thresholds.csv) · [Empirical p-values](empirical-p-values.csv)
+[Calibration thresholds](calibration-thresholds.csv) · Empirical p-values (`empirical-p-values.csv`, review archive)
 
 ## Prediction and numerical performance
 

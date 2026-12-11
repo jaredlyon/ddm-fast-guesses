@@ -19,12 +19,12 @@ Calibration and main repetition counts apply to each size and factorial cell, re
 
 | Configuration | Calibration datasets | Evaluation datasets | Fits | Calibration | Evaluation | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| [Initial](initial_config.json) | 200 | 800 | 3,000 | 2.09 h | 10.03 h | 12.12 h |
-| [Expanded](expanded_config.json) | 400 | 1,600 | 6,000 | 4.17 h | 20.06 h | 24.23 h |
-| [Full](full_config.json) | 800 | 3,200 | 12,000 | 8.35 h | 40.12 h | 48.47 h |
-| [Exploratory robustness](robustness_config.json) | 100 | 60 | 480 | 1.00 h | 4.08 h | 5.08 h |
+| [Initial](../../../experiments/parameter_recovery/configs/initial_config.json) | 200 | 800 | 3,000 | 2.09 h | 10.03 h | 12.12 h |
+| [Expanded](../../../experiments/parameter_recovery/configs/expanded_config.json) | 400 | 1,600 | 6,000 | 4.17 h | 20.06 h | 24.23 h |
+| [Full](../../../experiments/parameter_recovery/configs/full_config.json) | 800 | 3,200 | 12,000 | 8.35 h | 40.12 h | 48.47 h |
+| [Exploratory robustness](../../../experiments/distribution_misspecification/configs/robustness_config.json) | 100 | 60 | 480 | 1.00 h | 4.08 h | 5.08 h |
 
-These are standalone serial projections. Each uses the pilot's sum of elapsed fit times per cell, divided by the pilot repetitions in that cell and multiplied by the staged count. Calibration had two pilot datasets per size and every evaluation cell had one. Generation took about half a second across the whole pilot. Projections exclude report rendering and checkpoint overhead, and can move with server load and optimizer behavior. Overlap alone accounts for 3.43 hours of the exploratory fit projection. [Pilot timing details](pilot/RESULTS.md)
+These are standalone serial projections. Each uses the pilot's sum of elapsed fit times per cell, divided by the pilot repetitions in that cell and multiplied by the staged count. Calibration had two pilot datasets per size and every evaluation cell had one. Generation took about half a second across the whole pilot. Projections exclude report rendering and checkpoint overhead, and can move with server load and optimizer behavior. Overlap alone accounts for 3.43 hours of the exploratory fit projection. [Pilot timing details](../../../results/parameter_recovery/benchmark_pilot/RESULTS.md)
 
 The fitting loop spends nearly all measured time in the optimizers and already caches the last exact analytic decision density per condition. Independent datasets could run in separate single-threaded workers with a single SQLite writer. Before adopting this, check available CPU and memory and verify that a fixed set of cases produces identical estimates, statuses, and likelihoods. Configurations here use the existing serial path. Another candidate is a bounded cache keyed by the exact separation, drift, and solver settings, with profiling to establish hit rate and memory cost. Neither option requires a coarser grid, altered likelihoods, fewer starts, changed tolerances, or early termination. No speedup is included in the projections.
 

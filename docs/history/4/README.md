@@ -1,9 +1,9 @@
 # Milestone 4 — Adaptive contaminant DDM
 
 See [source provenance](SOURCE.md), [the pilot report](PILOT_REPORT.md),
-[individual fits](pilot/fits.csv), [contrast summaries](pilot/summary.csv),
-[fixed-nuisance likelihood slices](pilot/fixed_nuisance_slices.csv) and
-[automated test results](tests.log). The per-cell JSON checkpoints contain the
+[individual fits](../../../results/adaptive_mixture/pilot/fits.csv), [contrast summaries](../../../results/adaptive_mixture/pilot/summary.csv),
+[fixed-nuisance likelihood slices](../../../results/adaptive_mixture/pilot/fixed_nuisance_slices.csv) and
+automated test results (`tests.log`, review archive). The per-cell JSON checkpoints contain the
 observations, row-aligned truth labels, fitted posteriors, per-start results and
 optimizer diagnostics.
 
